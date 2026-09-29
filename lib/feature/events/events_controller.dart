@@ -1,7 +1,6 @@
 import 'package:diamond_club/config/imagesUrl.dart';
 import 'package:diamond_club/data/models/content_models.dart';
 import 'package:diamond_club/routes/routes.dart';
-import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
 class EventsController extends GetxController {
@@ -29,7 +28,6 @@ class EventsController extends GetxController {
   void onInquire() => Get.toNamed(AppRoutes.INQUIRYSCREEN);
 
   void onProgramTap(ProgramModel program) {
-    // TODO: program details screen
-    debugPrint('Tapped: ${program.title}');
+    Get.toNamed(AppRoutes.EVENTDETAILS, arguments: program);
   }
 }

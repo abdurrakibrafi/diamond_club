@@ -346,14 +346,14 @@ class ImageChoiceCard extends StatelessWidget {
       child: Container(
         height: 220,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(22),
           border: Border.all(
             color: selected ? InquiryStyle.primary : Colors.transparent,
             width: 2.5,
           ),
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(18),
           child: Stack(
             fit: StackFit.expand,
             children: [

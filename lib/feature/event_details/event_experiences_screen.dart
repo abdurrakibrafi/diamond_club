@@ -1,0 +1,121 @@
+import 'package:diamond_club/config/app_text.dart';
+import 'package:diamond_club/config/dc_colors.dart';
+import 'package:diamond_club/data/models/event_detail_models.dart';
+import 'package:diamond_club/feature/event_details/event_details_controller.dart';
+import 'package:diamond_club/feature/event_details/widgets/details_widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+
+class EventExperiencesScreen extends GetView<EventDetailsController> {
+  const EventExperiencesScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final e = controller.event;
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        body: SafeArea(
+          child: Column(
+            children: [
+              const DetailsTopBar(),
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+                  children: [
+                    Text(
+                      e.title,
+                      style: AppText.sans(
+                        size: 22,
+                        weight: FontWeight.w700,
+                        color: DcColors.textDark,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      e.subtitle,
+                      style: AppText.sans(size: 13, color: DcColors.textGrey),
+                    ),
+                    const SizedBox(height: 12),
+                    const SectionTitle("Where you'll stay"),
+                    for (final stay in e.stays)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: ImageTileCard(
+                          image: stay.heroImage,
+                          label: stay.name,
+                          height: 100,
+                          onTap: () => controller.onResortTap(stay),
+                        ),
+                      ),
+                    const SectionTitle('Experiences'),
+                    ..._experiences(e.experiences),
+                    const SectionTitle('Explore'),
+                    for (final tile in e.explore)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: ImageTileCard(
+                          image: tile.image,
+                          label: tile.label,
+                          height: 100,
+                          onTap: () => controller.onTileTap(tile),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Prothom 2 ta half-width (side by side), baki gulo full width
+  List<Widget> _experiences(List<ImageTile> items) {
+    final widgets = <Widget>[];
+    final firstTwo = items.take(2).toList();
+
+    if (firstTwo.isNotEmpty) {
+      widgets.add(
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Row(
+            children: [
+              for (int i = 0; i < firstTwo.length; i++) ...[
+                if (i > 0) const SizedBox(width: 12),
+                Expanded(
+                  child: ImageTileCard(
+                    image: firstTwo[i].image,
+                    label: firstTwo[i].label,
+                    height: 80,
+                    onTap: () => controller.onTileTap(firstTwo[i]),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      );
+    }
+
+    for (final tile in items.skip(2)) {
+      widgets.add(
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: ImageTileCard(
+            image: tile.image,
+            label: tile.label,
+            height: 96,
+            onTap: () => controller.onTileTap(tile),
+          ),
+        ),
+      );
+    }
+
+    return widgets;
+  }
+}
