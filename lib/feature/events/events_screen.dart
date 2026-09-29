@@ -7,6 +7,7 @@ import 'package:diamond_club/widgets/asset_backdrop.dart';
 import 'package:diamond_club/widgets/hero_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 class EventsScreen extends GetView<EventsController> {
@@ -28,11 +29,11 @@ class EventsScreen extends GetView<EventsController> {
               onInquire: controller.onInquire,
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
               child: Text(
                 'Passover Programs - 2027',
                 style: AppText.sans(
-                  size: 18,
+                  size: 20,
                   weight: FontWeight.w700,
                   color: AppColors.textDark,
                 ),
@@ -61,13 +62,13 @@ class _ProgramCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
       child: GestureDetector(
         onTap: onTap,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(16),
           child: SizedBox(
-            height: 150,
+            height: 220,
             child: Stack(
               fit: StackFit.expand,
               children: [
@@ -87,26 +88,30 @@ class _ProgramCard extends StatelessWidget {
                         Text(
                           program.title.toUpperCase(),
                           style: AppText.serif(
-                            size: 20,
+                            size: 22,
+                            weight: FontWeight.w700,
                             letterSpacing: 0.5,
                           ),
                         ),
                         const SizedBox(height: 2),
-                        Text(program.subtitle, style: AppText.sans(size: 12)),
+                        Text(
+                          program.subtitle,
+                          style: AppText.sans(size: 14),
+                        ),
                         const SizedBox(height: 8),
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(
-                              Icons.location_on_outlined,
-                              color: Colors.white,
-                              size: 14,
+                            SvgPicture.asset(
+                              ImagesLink.map,
+                              width: 16,
+                              height: 16,
                             ),
-                            const SizedBox(width: 4),
+                            const SizedBox(width: 2),
                             Text(
                               program.location.toUpperCase(),
                               style: AppText.sans(
-                                size: 11,
+                                size: 12,
                                 weight: FontWeight.w500,
                                 letterSpacing: 0.5,
                               ),

@@ -1,8 +1,9 @@
+import 'package:diamond_club/config/imagesUrl.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ProfileMenuItem {
-  final IconData icon;
+  final String icon; // svg asset path
   final String title;
   final VoidCallback onTap;
 
@@ -16,22 +17,22 @@ class ProfileMenuItem {
 class ProfileController extends GetxController {
   late final List<ProfileMenuItem> menu = [
     ProfileMenuItem(
-      icon: Icons.star_border,
+      icon: ImagesLink.starIcon,
       title: 'Rate Us',
       onTap: onRateUs,
     ),
     ProfileMenuItem(
-      icon: Icons.ios_share,
+      icon: ImagesLink.shareIcon,
       title: 'Share this App',
       onTap: onShareApp,
     ),
     ProfileMenuItem(
-      icon: Icons.info_outline,
+      icon: ImagesLink.termsIcon,
       title: 'Terms of Services',
       onTap: onTerms,
     ),
     ProfileMenuItem(
-      icon: Icons.description_outlined,
+      icon: ImagesLink.privacyIcon,
       title: 'Privacy Policy',
       onTap: onPrivacy,
     ),

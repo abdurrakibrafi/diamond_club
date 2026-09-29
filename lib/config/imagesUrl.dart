@@ -8,6 +8,12 @@ class ImagesLink{
   static const String exploreActive = "assets/icons/explore_active.svg";
   static const String profile = "assets/icons/profile.svg";
   static const String profileActive = "assets/icons/profile_active.svg";
+  static const String map = "assets/icons/map.svg";
+  //profile
+  static const String privacyIcon = "assets/icons/privacy_icon.svg";
+  static const String shareIcon = "assets/icons/share_icon.svg";
+  static const String starIcon = "assets/icons/star_icon.svg";
+  static const String termsIcon = "assets/icons/terms_icon.svg";
 
 
   //images

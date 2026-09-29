@@ -58,14 +58,14 @@ class HeroHeader extends StatelessWidget {
                 onTap: onInquire,
                 child: Container(
                   padding:
-                  const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.25),
+                    color: Colors.black.withValues(alpha: 0.50),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
                     'Inquire',
-                    style: AppText.sans(size: 12, weight: FontWeight.w500),
+                    style: AppText.sans(size: 16, weight: FontWeight.w500),
                   ),
                 ),
               ),

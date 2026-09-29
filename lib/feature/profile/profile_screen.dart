@@ -1,8 +1,9 @@
-import 'package:diamond_club/config/app_colors.dart';
 import 'package:diamond_club/config/app_text.dart';
+import 'package:diamond_club/config/dc_colors.dart';
 import 'package:diamond_club/feature/profile/profile_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 class ProfileScreen extends GetView<ProfileController> {
@@ -18,7 +19,7 @@ class ProfileScreen extends GetView<ProfileController> {
         backgroundColor: Colors.white,
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(16, 48, 16, 24),
+            padding: const EdgeInsets.fromLTRB(20, 48, 20, 24),
             child: Column(
               children: [
                 Text(
@@ -27,16 +28,16 @@ class ProfileScreen extends GetView<ProfileController> {
                   style: AppText.serif(
                     size: 32,
                     weight: FontWeight.w700,
-                    color: AppColors.textDark,
+                    color: DcColors.textDark,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 4),
                 Text(
                   'Sign in to access your personalized luxury\nexperience.',
                   textAlign: TextAlign.center,
                   style: AppText.sans(
-                    size: 13,
-                    color: AppColors.textGrey,
+                    size: 16,
+                    color: DcColors.textGrey,
                     height: 1.4,
                   ),
                 ),
@@ -47,7 +48,7 @@ class ProfileScreen extends GetView<ProfileController> {
                   child: ElevatedButton(
                     onPressed: controller.onSignIn,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary,
+                      backgroundColor: DcColors.primary,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: const StadiumBorder(),
@@ -64,7 +65,7 @@ class ProfileScreen extends GetView<ProfileController> {
                 const SizedBox(height: 24),
                 Container(
                   decoration: BoxDecoration(
-                    color: AppColors.surface,
+                    color: DcColors.surface,
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Column(
@@ -72,22 +73,22 @@ class ProfileScreen extends GetView<ProfileController> {
                       for (int i = 0; i < menu.length; i++) ...[
                         ListTile(
                           onTap: menu[i].onTap,
-                          leading: Icon(
+                          leading: SvgPicture.asset(
                             menu[i].icon,
-                            color: AppColors.textDark,
-                            size: 20,
+                            width: 20,
+                            height: 20,
                           ),
                           title: Text(
                             menu[i].title,
                             style: AppText.sans(
-                              size: 14,
+                              size: 16,
                               weight: FontWeight.w500,
-                              color: AppColors.textDark,
+                              color: DcColors.textDark,
                             ),
                           ),
                           trailing: const Icon(
                             Icons.chevron_right,
-                            color: AppColors.textGrey,
+                            color: DcColors.textGrey,
                             size: 20,
                           ),
                         ),
@@ -96,7 +97,7 @@ class ProfileScreen extends GetView<ProfileController> {
                             height: 1,
                             indent: 16,
                             endIndent: 16,
-                            color: AppColors.divider,
+                            color: DcColors.divider,
                           ),
                       ],
                     ],
