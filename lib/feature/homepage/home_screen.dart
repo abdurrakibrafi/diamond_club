@@ -69,7 +69,7 @@ class HomeScreen extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: AssetImage(ImagesLink.homeBack),
+          image: AssetImage(ImagesLink.logo),
           fit: BoxFit.cover,
           alignment: Alignment.topCenter,
         ),
@@ -124,7 +124,7 @@ class HomeScreen extends StatelessWidget {
                 ),
                 child: IconButton(
                   padding: EdgeInsets.zero,
-                  icon: SvgPicture.asset(ImagesLink.notification),
+                  icon: SvgPicture.asset(ImagesLink.logo),
                   onPressed: () {
                     //Get.toNamed(AppRoutes.NOTIFICATION_SETTINGS);
                   },
@@ -163,7 +163,7 @@ class HomeScreen extends StatelessWidget {
               style: GoogleFonts.onest(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
-                color: AppColors.primaryColor,
+                color: AppColors.primary,
               ),
             ),
             GestureDetector(
@@ -175,7 +175,7 @@ class HomeScreen extends StatelessWidget {
                 style: GoogleFonts.onest(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.primaryColor,
+                  color: AppColors.primary,
                 ),
               ),
             ),
@@ -197,7 +197,7 @@ class HomeScreen extends StatelessWidget {
               // Pool image
               GestureDetector(
                 onTap: () {
-                  Get.toNamed(AppRoutes.WELCOMESCREEN);
+                  Get.toNamed(AppRoutes.NAVIGATIONBAR);
                 },
                 child: Obx(() => ClipRRect(
                   borderRadius: BorderRadius.circular(7),
@@ -265,7 +265,7 @@ class HomeScreen extends StatelessWidget {
                 style: GoogleFonts.onest(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.primaryColor,
+                  color: AppColors.primary,
                 ),
               ),
               const SizedBox(height: 8),
@@ -368,7 +368,7 @@ class HomeScreen extends StatelessWidget {
           style: GoogleFonts.onest(
             fontSize: 16,
             fontWeight: FontWeight.w700,
-            color: AppColors.primaryColor,
+            color: AppColors.primary,
           ),
         ),
         const SizedBox(height: 4),
@@ -461,7 +461,7 @@ class HomeScreen extends StatelessWidget {
           style: GoogleFonts.onest(
             fontSize: 16,
             fontWeight: FontWeight.w700,
-            color: AppColors.primaryColor,
+            color: AppColors.primary,
           ),
         ),
         const SizedBox(height: 4),
@@ -554,7 +554,7 @@ class HomeScreen extends StatelessWidget {
               style: GoogleFonts.onest(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
-                color: AppColors.primaryColor,
+                color: AppColors.primary,
               ),
             ),
             GestureDetector(
@@ -566,7 +566,7 @@ class HomeScreen extends StatelessWidget {
                 style: GoogleFonts.onest(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.primaryColor,
+                  color: AppColors.primary,
                 ),
               ),
             ),
@@ -685,7 +685,7 @@ class HomeScreen extends StatelessWidget {
           style: GoogleFonts.onest(
             fontSize: 16,
             fontWeight: FontWeight.w700,
-            color: AppColors.primaryColor,
+            color: AppColors.primary,
           ),
         ),
         const SizedBox(height: 4),
@@ -717,13 +717,13 @@ class HomeScreen extends StatelessWidget {
             _buildQuickAction(
               icon: Icons.description_outlined,
               label: 'Documents',
-              onTap: () => Get.toNamed(AppRoutes.WELCOMESCREEN),
+              onTap: () => Get.toNamed(AppRoutes.NAVIGATIONBAR),
             ),
             _buildQuickAction(
               icon: Icons.assignment_outlined,
               label: 'My Request',
               onTap: () {
-                Get.toNamed(AppRoutes.WELCOMESCREEN);
+                Get.toNamed(AppRoutes.NAVIGATIONBAR);
               },
             ),
           ],
@@ -750,7 +750,7 @@ class HomeScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Icon(icon, color: AppColors.primaryColor, size: 24),
+            Icon(icon, color: AppColors.primary, size: 24),
             Text(
               label,
               style: GoogleFonts.onest(

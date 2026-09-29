@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:diamond_club/config/imagesUrl.dart';
 import 'package:diamond_club/routes/routes.dart';
 import 'package:flutter/material.dart';
@@ -60,7 +59,7 @@ class _SplashScreenState extends State<SplashScreen>
       // } else {
       //   Get.offAllNamed(AppRoutes.WELCOMESCREEN);
       // }
-      if (mounted) Get.offAllNamed(AppRoutes.WELCOMESCREEN);
+      if (mounted) Get.offAllNamed(AppRoutes.NAVIGATIONBAR);
     });
   }
 
@@ -135,7 +134,7 @@ class _SplashScreenState extends State<SplashScreen>
                         height: _logoSize,
                         fit: BoxFit.contain,
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 26),
                       Opacity(
                         opacity: _taglineFade.value,
                         child: Text(
@@ -143,9 +142,9 @@ class _SplashScreenState extends State<SplashScreen>
                           textAlign: TextAlign.center,
                           style: GoogleFonts.cormorantGaramond(
                             color: Colors.white,
-                            fontSize: 28,
+                            fontSize: 38,
                             fontStyle: FontStyle.italic,
-                            fontWeight: FontWeight.w500,
+                            fontWeight: FontWeight.w700,
                             height: 1.2,
                           ),
                         ),
