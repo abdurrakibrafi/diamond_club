@@ -9,35 +9,33 @@ import 'package:get/get.dart';
 class DetailsTopBar extends StatelessWidget {
   const DetailsTopBar({super.key});
 
-  static final Color _bg = const Color(0xFF5A5A5A).withValues(alpha: 0.85);
-
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           GestureDetector(
             onTap: Get.back,
             child: Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(color: _bg, shape: BoxShape.circle),
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.52), shape: BoxShape.circle),
               child: const Icon(Icons.chevron_left, color: Colors.white, size: 22),
             ),
           ),
           GestureDetector(
             onTap: () => Get.toNamed(AppRoutes.INQUIRYSCREEN),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: _bg,
+                color: Colors.black.withValues(alpha: 0.52),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
                 'Inquire',
-                style: AppText.sans(size: 12, weight: FontWeight.w500),
+                style: AppText.sans(size: 16, weight: FontWeight.w500),
               ),
             ),
           ),
@@ -53,7 +51,7 @@ class DetailsHero extends StatelessWidget {
     super.key,
     required this.image,
     required this.child,
-    this.height = 230,
+    this.height = 250,
     this.alignment = Alignment.bottomLeft,
   });
 
@@ -83,7 +81,7 @@ class DetailsHero extends StatelessWidget {
             Align(
               alignment: alignment,
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(24),
                 child: child,
               ),
             ),
@@ -128,7 +126,7 @@ class ImageTileCard extends StatelessWidget {
                   alignment: Alignment.bottomLeft,
                   child: Text(
                     label,
-                    style: AppText.sans(size: 13, weight: FontWeight.w500),
+                    style: AppText.sans(size: 16, weight: FontWeight.w400),
                   ),
                 ),
               ),
@@ -152,8 +150,8 @@ class SectionTitle extends StatelessWidget {
       child: Text(
         text,
         style: AppText.sans(
-          size: 16,
-          weight: FontWeight.w700,
+          size: 20,
+          weight: FontWeight.w600,
           color: DcColors.textDark,
         ),
       ),

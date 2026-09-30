@@ -54,7 +54,7 @@ class EventDetailsScreen extends GetView<EventDetailsController> {
                 color: Colors.white,
                 border: Border(top: BorderSide(color: DcColors.divider)),
               ),
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 08),
               child: SafeArea(
                 top: false,
                 minimum: const EdgeInsets.only(bottom: 12),
@@ -88,7 +88,7 @@ class EventDetailsScreen extends GetView<EventDetailsController> {
     final items = <Widget>[];
     for (int i = 0; i < partners.length; i++) {
       if (i > 0) {
-        items.add(Container(width: 1, height: 32, color: DcColors.divider));
+        items.add(Container(width: 1, height: 48, color: DcColors.divider));
       }
       items.add(
         Expanded(
@@ -98,7 +98,7 @@ class EventDetailsScreen extends GetView<EventDetailsController> {
               textAlign: TextAlign.center,
               style: AppText.serif(
                 size: 14,
-                weight: FontWeight.w600,
+                weight: FontWeight.w700,
                 color: DcColors.textDark,
                 letterSpacing: 1,
               ),
@@ -127,13 +127,13 @@ class EventDetailsScreen extends GetView<EventDetailsController> {
                 const Icon(
                   Icons.keyboard_double_arrow_right,
                   color: DcColors.primary,
-                  size: 18,
+                  size: 20,
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     text,
-                    style: AppText.sans(size: 13, color: DcColors.textDark),
+                    style: AppText.sans(size: 14, color: DcColors.textDark),
                   ),
                 ),
               ],
@@ -155,18 +155,18 @@ class EventDetailsScreen extends GetView<EventDetailsController> {
             'About This Event',
             style: AppText.sans(
               size: 16,
-              weight: FontWeight.w700,
+              weight: FontWeight.w600,
               color: DcColors.textDark,
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 6),
           for (final p in paragraphs)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: Text(
                 p,
                 style: AppText.sans(
-                  size: 13,
+                  size: 14,
                   color: DcColors.textDark,
                   height: 1.5,
                 ),

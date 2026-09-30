@@ -29,7 +29,7 @@ class EventExperiencesScreen extends GetView<EventDetailsController> {
                     Text(
                       e.title,
                       style: AppText.sans(
-                        size: 22,
+                        size: 24,
                         weight: FontWeight.w700,
                         color: DcColors.textDark,
                       ),
@@ -37,7 +37,7 @@ class EventExperiencesScreen extends GetView<EventDetailsController> {
                     const SizedBox(height: 4),
                     Text(
                       e.subtitle,
-                      style: AppText.sans(size: 13, color: DcColors.textGrey),
+                      style: AppText.sans(size: 14, color: DcColors.textGrey),
                     ),
                     const SizedBox(height: 12),
                     const SectionTitle("Where you'll stay"),
@@ -47,7 +47,7 @@ class EventExperiencesScreen extends GetView<EventDetailsController> {
                         child: ImageTileCard(
                           image: stay.heroImage,
                           label: stay.name,
-                          height: 100,
+                          height: 160,
                           onTap: () => controller.onResortTap(stay),
                         ),
                       ),
@@ -60,7 +60,7 @@ class EventExperiencesScreen extends GetView<EventDetailsController> {
                         child: ImageTileCard(
                           image: tile.image,
                           label: tile.label,
-                          height: 100,
+                          height: 160,
                           onTap: () => controller.onTileTap(tile),
                         ),
                       ),
@@ -82,16 +82,16 @@ class EventExperiencesScreen extends GetView<EventDetailsController> {
     if (firstTwo.isNotEmpty) {
       widgets.add(
         Padding(
-          padding: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.only(bottom: 16),
           child: Row(
             children: [
               for (int i = 0; i < firstTwo.length; i++) ...[
-                if (i > 0) const SizedBox(width: 12),
+                if (i > 0) const SizedBox(width: 16),
                 Expanded(
                   child: ImageTileCard(
                     image: firstTwo[i].image,
                     label: firstTwo[i].label,
-                    height: 80,
+                    height: 120,
                     onTap: () => controller.onTileTap(firstTwo[i]),
                   ),
                 ),
@@ -105,11 +105,11 @@ class EventExperiencesScreen extends GetView<EventDetailsController> {
     for (final tile in items.skip(2)) {
       widgets.add(
         Padding(
-          padding: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.only(bottom: 16),
           child: ImageTileCard(
             image: tile.image,
             label: tile.label,
-            height: 96,
+            height: 120,
             onTap: () => controller.onTileTap(tile),
           ),
         ),

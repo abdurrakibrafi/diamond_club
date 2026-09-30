@@ -1,3 +1,8 @@
+import 'package:diamond_club/feature/event_details/event_details_binding.dart';
+import 'package:diamond_club/feature/event_details/event_details_screen.dart';
+import 'package:diamond_club/feature/event_details/event_experiences_screen.dart';
+import 'package:diamond_club/feature/event_details/resort_details_binding.dart';
+import 'package:diamond_club/feature/event_details/resort_details_screen.dart';
 import 'package:diamond_club/feature/inquiry/inquiry_binding.dart';
 import 'package:diamond_club/feature/inquiry/inquiry_screen.dart';
 import 'package:diamond_club/feature/navigation/navigation_binding.dart';
@@ -10,6 +15,9 @@ final List<GetPage> routes =[
   GetPage( name: AppRoutes.SPLASHSCREEN, page: ()=>  const SplashScreen()),
   GetPage(name: AppRoutes.NAVIGATIONBAR, page: () => const NavigationScreen(), binding: NavigationBinding(),),
   GetPage(name: AppRoutes.INQUIRYSCREEN, page: () => const InquiryScreen(), binding: InquiryBinding(),),
+  GetPage(name: AppRoutes.EVENTDETAILS, page: () => const EventDetailsScreen(), binding: EventDetailsBinding(),),
+  GetPage(name: AppRoutes.EVENTEXPERIENCES, page: () => const EventExperiencesScreen(),),
+  GetPage(name: AppRoutes.RESORTDETAILS, page: () => const ResortDetailsScreen(), binding: ResortDetailsBinding(),),
 ];
 
 class AppRoutes {
@@ -17,4 +25,7 @@ class AppRoutes {
   static const String SPLASHSCREEN = "/";
   static const String NAVIGATIONBAR = '/navigation';
   static const String INQUIRYSCREEN = '/inquiry';
+  static const String EVENTDETAILS = '/event-details';
+  static const String EVENTEXPERIENCES = '/event-experiences';
+  static const String RESORTDETAILS = '/resort-details';
 }

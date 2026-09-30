@@ -21,26 +21,26 @@ class ResortDetailsScreen extends GetView<ResortDetailsController> {
           children: [
             DetailsHero(
               image: resort.heroImage,
-              height: 200,
+              height: 240,
               alignment: Alignment.bottomCenter,
               // TODO: resort logo (St. Regis etc.) title er upore boshabo
               child: Text(
                 resort.name,
                 textAlign: TextAlign.center,
-                style: AppText.serif(size: 22, weight: FontWeight.w700),
+                style: AppText.sans(size: 24, weight: FontWeight.w500),
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+              padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
               child: Column(
                 children: [
                   for (final section in resort.sections)
                     Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.only(bottom: 16),
                       child: ImageTileCard(
                         image: section.image,
                         label: section.label,
-                        height: 88,
+                        height: 148,
                         onTap: () => controller.onSectionTap(section),
                       ),
                     ),
