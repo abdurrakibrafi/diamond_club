@@ -10,12 +10,17 @@ import 'package:diamond_club/feature/inquiry/inquiry_binding.dart';
 import 'package:diamond_club/feature/inquiry/inquiry_screen.dart';
 import 'package:diamond_club/feature/navigation/navigation_binding.dart';
 import 'package:diamond_club/feature/navigation/navigation_screen.dart';
+import 'package:diamond_club/feature/pools/pool_details_screen.dart';
+import 'package:diamond_club/feature/pools/pools_bindings.dart';
+import 'package:diamond_club/feature/pools/pools_screen.dart';
 import 'package:diamond_club/feature/rooms/room_details_screen.dart';
 import 'package:diamond_club/feature/rooms/room_gallery_screen.dart';
 import 'package:diamond_club/feature/rooms/room_preview_screen.dart';
 import 'package:diamond_club/feature/rooms/rooms_bindings.dart';
 import 'package:diamond_club/feature/rooms/rooms_suits_screen.dart';
 import 'package:diamond_club/feature/splash_screen/splash_screen.dart';
+import 'package:diamond_club/feature/wellness/wellness_binding.dart';
+import 'package:diamond_club/feature/wellness/wellness_screen.dart';
 import 'package:get/get.dart';
 
 
@@ -32,6 +37,9 @@ final List<GetPage> routes =[
   GetPage(name: AppRoutes.ROOMPREVIEW, page: () => const RoomPreviewScreen(), binding: RoomPreviewBinding(),),
   GetPage(name: AppRoutes.DINING, page: () => const DiningScreen(), binding: DiningBinding(),),
   GetPage(name: AppRoutes.RESTAURANTDETAILS, page: () => const RestaurantDetailsScreen(), binding: RestaurantDetailsBinding(),),
+  GetPage(name: AppRoutes.POOLS, page: () => const PoolsScreen(), binding: PoolsBinding(),),
+  GetPage(name: AppRoutes.POOLDETAILS, page: () => const PoolDetailsScreen(), binding: PoolDetailsBinding(),),
+  GetPage(name: AppRoutes.WELLNESS, page: () => const WellnessScreen(), binding: WellnessBinding(),),
 ];
 
 class AppRoutes {
@@ -48,4 +56,7 @@ class AppRoutes {
   static const String ROOMPREVIEW = '/room-preview';
   static const String DINING = '/dining';
   static const String RESTAURANTDETAILS = '/restaurant-details';
+  static const String POOLS = '/pools';
+  static const String POOLDETAILS = '/pool-details';
+  static const String WELLNESS = '/wellness';
 }
