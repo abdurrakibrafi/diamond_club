@@ -7,6 +7,11 @@ import 'package:diamond_club/feature/inquiry/inquiry_binding.dart';
 import 'package:diamond_club/feature/inquiry/inquiry_screen.dart';
 import 'package:diamond_club/feature/navigation/navigation_binding.dart';
 import 'package:diamond_club/feature/navigation/navigation_screen.dart';
+import 'package:diamond_club/feature/rooms/room_details_screen.dart';
+import 'package:diamond_club/feature/rooms/room_gallery_screen.dart';
+import 'package:diamond_club/feature/rooms/room_preview_screen.dart';
+import 'package:diamond_club/feature/rooms/rooms_bindings.dart';
+import 'package:diamond_club/feature/rooms/rooms_suits_screen.dart';
 import 'package:diamond_club/feature/splash_screen/splash_screen.dart';
 import 'package:get/get.dart';
 
@@ -18,6 +23,10 @@ final List<GetPage> routes =[
   GetPage(name: AppRoutes.EVENTDETAILS, page: () => const EventDetailsScreen(), binding: EventDetailsBinding(),),
   GetPage(name: AppRoutes.EVENTEXPERIENCES, page: () => const EventExperiencesScreen(),),
   GetPage(name: AppRoutes.RESORTDETAILS, page: () => const ResortDetailsScreen(), binding: ResortDetailsBinding(),),
+  GetPage(name: AppRoutes.ROOMSSUITS, page: () => const RoomsSuitsScreen(), binding: RoomsBinding(),),
+  GetPage(name: AppRoutes.ROOMDETAILS, page: () => const RoomDetailsScreen(), binding: RoomDetailsBinding(),),
+  GetPage(name: AppRoutes.ROOMGALLERY, page: () => const RoomGalleryScreen(), binding: RoomGalleryBinding(),),
+  GetPage(name: AppRoutes.ROOMPREVIEW, page: () => const RoomPreviewScreen(), binding: RoomPreviewBinding(),),
 ];
 
 class AppRoutes {
@@ -28,4 +37,8 @@ class AppRoutes {
   static const String EVENTDETAILS = '/event-details';
   static const String EVENTEXPERIENCES = '/event-experiences';
   static const String RESORTDETAILS = '/resort-details';
+  static const String ROOMSSUITS = '/rooms-suits';
+  static const String ROOMDETAILS = '/room-details';
+  static const String ROOMGALLERY = '/room-gallery';
+  static const String ROOMPREVIEW = '/room-preview';
 }
