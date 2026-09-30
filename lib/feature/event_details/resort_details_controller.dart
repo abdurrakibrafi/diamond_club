@@ -11,8 +11,11 @@ class ResortDetailsController extends GetxController {
       case 'Rooms & Suits':
         Get.toNamed(AppRoutes.ROOMSSUITS);
         break;
+      case 'Dining':
+        Get.toNamed(AppRoutes.DINING);
+        break;
       default:
-      // TODO: Dining, Pools & Beach, Wellness, Spa, Gallery screen
+      // TODO: Pools & Beach, Wellness & Fitness, Spa, Gallery screen
         debugPrint('Tapped: ${tile.label}');
     }
   }
