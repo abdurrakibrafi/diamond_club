@@ -24,11 +24,13 @@ class WellnessItem {
   final String title;
   final String description;
   final String image;
+  final PoolModel detail; // See details e ei data jabe
 
   WellnessItem({
     required this.title,
     required this.description,
     required this.image,
+    required this.detail,
   });
 }
 

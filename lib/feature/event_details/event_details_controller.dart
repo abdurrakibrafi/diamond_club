@@ -35,8 +35,17 @@ class EventDetailsController extends GetxController {
   }
 
   void onTileTap(ImageTile tile) {
-    // TODO: tile details screen (Entertainment, Kids Program etc.)
-    debugPrint('Tapped: ${tile.label}');
+    switch (tile.label) {
+      case 'Entertainment':
+        Get.toNamed(AppRoutes.ENTERTAINMENT);
+        break;
+      case 'Kids Program':
+        Get.toNamed(AppRoutes.KIDSPROGRAM);
+        break;
+      default:
+      // TODO: Scholars, Our Chefs, Kosher Supervision, Attractions
+        debugPrint('Tapped: ${tile.label}');
+    }
   }
 
   List<ImageTile> _resortSections(List<String> images) {

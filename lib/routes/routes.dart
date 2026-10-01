@@ -26,6 +26,12 @@ import 'package:diamond_club/feature/gallery/gallery_preview_screen.dart';
 import 'package:diamond_club/feature/gallery/resort_gallery_screen.dart';
 import 'package:diamond_club/feature/spa/spa_binding.dart';
 import 'package:diamond_club/feature/spa/spa_screen.dart';
+import 'package:diamond_club/feature/entertainment/entertainment_bindings.dart';
+import 'package:diamond_club/feature/entertainment/entertainment_details_screen.dart';
+import 'package:diamond_club/feature/entertainment/entertainment_screen.dart';
+import 'package:diamond_club/feature/kids_program/kids_bindings.dart';
+import 'package:diamond_club/feature/kids_program/kids_details_screen.dart';
+import 'package:diamond_club/feature/kids_program/kids_program_screen.dart';
 import 'package:get/get.dart';
 
 
@@ -48,6 +54,10 @@ final List<GetPage> routes =[
   GetPage(name: AppRoutes.SPA, page: () => const SpaScreen(), binding: SpaBinding(),),
   GetPage(name: AppRoutes.RESORTGALLERY, page: () => const ResortGalleryScreen(), binding: ResortGalleryBinding(),),
   GetPage(name: AppRoutes.GALLERYPREVIEW, page: () => const GalleryPreviewScreen(), binding: GalleryPreviewBinding(),),
+  GetPage(name: AppRoutes.ENTERTAINMENT, page: () => const EntertainmentScreen(), binding: EntertainmentBinding(),),
+  GetPage(name: AppRoutes.ENTERTAINMENTDETAILS, page: () => const EntertainmentDetailsScreen(), binding: EntertainmentDetailsBinding(),),
+  GetPage(name: AppRoutes.KIDSPROGRAM, page: () => const KidsProgramScreen(), binding: KidsProgramBinding(),),
+  GetPage(name: AppRoutes.KIDSDETAILS, page: () => const KidsDetailsScreen(), binding: KidsDetailsBinding(),),
 ];
 
 class AppRoutes {
@@ -70,4 +80,8 @@ class AppRoutes {
   static const String SPA = '/spa';
   static const String RESORTGALLERY = '/resort-gallery';
   static const String GALLERYPREVIEW = '/gallery-preview';
+  static const String ENTERTAINMENT = '/entertainment';
+  static const String ENTERTAINMENTDETAILS = '/entertainment-details';
+  static const String KIDSPROGRAM = '/kids-program';
+  static const String KIDSDETAILS = '/kids-details';
 }

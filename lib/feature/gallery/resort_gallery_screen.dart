@@ -87,8 +87,8 @@ class _TopBar extends StatelessWidget {
                 child: Icon(Icons.arrow_back, color: DcColors.textDark),
               )
                   : Container(
-                width: 40,
-                height: 40,
+                width: 34,
+                height: 34,
                 decoration: BoxDecoration(
                   color: Colors.white,
                   shape: BoxShape.circle,
@@ -108,7 +108,7 @@ class _TopBar extends StatelessWidget {
                 child: Text(
                   'Resort Gallery',
                   style: AppText.sans(
-                    size: 18,
+                    size: 14,
                     weight: FontWeight.w500,
                     color: DcColors.textDark,
                   ),
@@ -119,14 +119,14 @@ class _TopBar extends StatelessWidget {
               onTap: () => Get.toNamed(AppRoutes.INQUIRYSCREEN),
               child: Container(
                 padding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                 decoration: BoxDecoration(
                   color: const Color(0xFF6B6B6B),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
                   'Inquire',
-                  style: AppText.sans(size: 16, weight: FontWeight.w500),
+                  style: AppText.sans(size: 12, weight: FontWeight.w500),
                 ),
               ),
             ),
