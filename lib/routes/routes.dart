@@ -32,6 +32,12 @@ import 'package:diamond_club/feature/entertainment/entertainment_screen.dart';
 import 'package:diamond_club/feature/kids_program/kids_bindings.dart';
 import 'package:diamond_club/feature/kids_program/kids_details_screen.dart';
 import 'package:diamond_club/feature/kids_program/kids_program_screen.dart';
+import 'package:diamond_club/feature/attractions/attraction_details_screen.dart';
+import 'package:diamond_club/feature/attractions/attractions_bindings.dart';
+import 'package:diamond_club/feature/attractions/attractions_screen.dart';
+import 'package:diamond_club/feature/scholars/scholar_details_screen.dart';
+import 'package:diamond_club/feature/scholars/scholars_bindings.dart';
+import 'package:diamond_club/feature/scholars/scholars_screen.dart';
 import 'package:get/get.dart';
 
 
@@ -58,6 +64,10 @@ final List<GetPage> routes =[
   GetPage(name: AppRoutes.ENTERTAINMENTDETAILS, page: () => const EntertainmentDetailsScreen(), binding: EntertainmentDetailsBinding(),),
   GetPage(name: AppRoutes.KIDSPROGRAM, page: () => const KidsProgramScreen(), binding: KidsProgramBinding(),),
   GetPage(name: AppRoutes.KIDSDETAILS, page: () => const KidsDetailsScreen(), binding: KidsDetailsBinding(),),
+  GetPage(name: AppRoutes.SCHOLARS, page: () => const ScholarsScreen(), binding: ScholarsBinding(),),
+  GetPage(name: AppRoutes.SCHOLARDETAILS, page: () => const ScholarDetailsScreen(), binding: ScholarDetailsBinding(),),
+  GetPage(name: AppRoutes.ATTRACTIONS, page: () => const AttractionsScreen(), binding: AttractionsBinding(),),
+  GetPage(name: AppRoutes.ATTRACTIONDETAILS, page: () => const AttractionDetailsScreen(), binding: AttractionDetailsBinding(),),
 ];
 
 class AppRoutes {
@@ -84,4 +94,8 @@ class AppRoutes {
   static const String ENTERTAINMENTDETAILS = '/entertainment-details';
   static const String KIDSPROGRAM = '/kids-program';
   static const String KIDSDETAILS = '/kids-details';
+  static const String SCHOLARS = '/scholars';
+  static const String SCHOLARDETAILS = '/scholar-details';
+  static const String ATTRACTIONS = '/attractions';
+  static const String ATTRACTIONDETAILS = '/attraction-details';
 }
