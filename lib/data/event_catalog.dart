@@ -1,0 +1,161 @@
+import 'package:diamond_club/config/imagesUrl.dart';
+import 'package:diamond_club/data/models/content_models.dart';
+import 'package:diamond_club/data/models/event_detail_models.dart';
+
+/// Event Details screen er data. Tin ta event: Reserve, Gold (Guettaway), Blue.
+/// TODO: API ready hole ei pura file API response diye replace hobe.
+class EventCatalog {
+  EventCatalog._();
+
+  static const List<String> _pool = [
+    ImagesLink.programReserve,
+    ImagesLink.servicePassover,
+    ImagesLink.serviceCasaNizuc,
+    ImagesLink.serviceWeddings,
+    ImagesLink.servicePrivate,
+    ImagesLink.programGuettaway,
+    ImagesLink.programDiamondBlue,
+    ImagesLink.exploreHero,
+    ImagesLink.eventsHero,
+  ];
+
+  // Reserve (St. Regis) e Spa ache, Gold ar Blue te Figma flow te Spa nei
+  static const List<String> _reserveTiles = [
+    'Rooms & Suits',
+    'Dining',
+    'Pools & Beach',
+    'Wellness & Fitness',
+    'Spa',
+    'Gallery',
+  ];
+
+  static const List<String> _standardTiles = [
+    'Rooms & Suits',
+    'Pools & Beach',
+    'Dining',
+    'Wellness & Fitness',
+    'Gallery',
+  ];
+
+  static List<ImageTile> _tiles(List<String> labels, int shift) {
+    return List.generate(
+      labels.length,
+          (i) => ImageTile(label: labels[i], image: _pool[(i + shift) % _pool.length]),
+    );
+  }
+
+  static List<ImageTile> get _experiences => [
+    ImageTile(label: 'Entertainment', image: _pool[3]),
+    ImageTile(label: 'Kids Program', image: _pool[4]),
+    ImageTile(label: 'Scholars', image: _pool[5]),
+    ImageTile(label: 'Our Chefs', image: _pool[6]),
+    ImageTile(label: 'Kosher Supervision', image: _pool[7]),
+  ];
+
+  static List<ImageTile> get _explore => [
+    ImageTile(label: 'Attractions', image: _pool[8]),
+  ];
+
+  static EventDetailModel forProgram(ProgramModel? program) {
+    final title = (program?.title ?? '').toLowerCase();
+
+    if (title.contains('guettaway')) return _gold(program!);
+    if (title.contains('blue')) return _blue(program!);
+    return _reserve(program);
+  }
+
+  // ---------------- Diamond Club Reserve ----------------
+  static EventDetailModel _reserve(ProgramModel? program) {
+    return EventDetailModel(
+      title: program?.title ?? 'Diamond Club Reserve',
+      subtitle: program?.subtitle ?? 'Our most exclusive Passover experience',
+      heroImage: program?.image ?? _pool[0],
+      partners: const ['ST.REGIS', 'PASSOVER 2027', 'EDITION'],
+      highlights: const [
+        'The highest level of luxury accommodations',
+        'Exclusive service & personalized attention',
+        'Premium dining & signature experience',
+        'Limited availability',
+      ],
+      about: const [
+        'This Passover, Diamond Club will host its renowned program in Kanai at the Edition Resort & The St. Regis Luxe Tower C, exclusively reserved for our guests, creating a luxurious and intimate Five-Diamond experience.',
+        'Kanai provides an extraordinary luxury escape within a 680-acre gated sanctuary. This exclusive oasis is home to the prestigious St. Regis and Edition resorts, seamlessly blending opulence with the natural beauty of the Riviera Maya and a protected mangrove reserve. 91% of Kanai\'s landscape remains untouched, preserving local wildlife and the lush jungle environment.',
+        'With 2 miles of pristine white sand, Kanai\'s beaches sit just half a mile from one of the world\'s largest coral reefs—a vibrant underwater haven of diverse marine life and stunning coral formations, making it a true paradise of nature.',
+      ],
+      stays: [
+        ResortModel(
+          name: 'The St. Regis Kanai Resort',
+          heroImage: _pool[1],
+          sections: _tiles(_reserveTiles, 0),
+        ),
+        ResortModel(
+          name: 'The Edition Resort',
+          heroImage: _pool[2],
+          sections: _tiles(_reserveTiles, 4),
+        ),
+      ],
+      experiences: _experiences,
+      explore: _explore,
+    );
+  }
+
+  // ---------------- Diamond Club Gold (Guettaway a DCV Program) ----------------
+  static EventDetailModel _gold(ProgramModel program) {
+    return EventDetailModel(
+      title: program.title,
+      subtitle: program.subtitle,
+      heroImage: program.image,
+      partners: const ['PARK HYATT', 'PASSOVER 2027', 'WALDORF ASTORIA'],
+      // TODO: real text client er theke nite hobe (ekhon placeholder)
+      highlights: const [
+        'Elevated luxury accommodations',
+        'Personalized service & attention',
+        'Premium kosher dining experience',
+        'Limited availability',
+      ],
+      about: [
+        'Guettaway a DCV Program brings an elevated Pesach experience for the Heimish family to the Riviera Maya.',
+        'Join us for a luxurious and welcoming Passover program with exceptional hospitality, dining and activities for the whole family.',
+      ],
+      stays: [
+        ResortModel(
+          name: 'The Park Hyatt Resort',
+          heroImage: _pool[5],
+          sections: _tiles(_standardTiles, 2),
+        ),
+      ],
+      experiences: _experiences,
+      explore: _explore,
+    );
+  }
+
+  // ---------------- Diamond Club Blue (Diamond Blue by DCV) ----------------
+  static EventDetailModel _blue(ProgramModel program) {
+    return EventDetailModel(
+      title: program.title,
+      subtitle: program.subtitle,
+      heroImage: program.image,
+      partners: const ['CASA NIZUC', 'PASSOVER 2027'],
+      // TODO: real text client er theke nite hobe (ekhon placeholder)
+      highlights: const [
+        'Luxury made accessible',
+        'Personalized service & attention',
+        'Premium kosher dining experience',
+        'Limited availability',
+      ],
+      about: [
+        'Diamond Blue by DCV makes a luxury Passover in Cancun accessible, at Casa Nizuc Resort & Spa.',
+        'Enjoy a full Passover program with refined hospitality, kosher dining and activities for the whole family.',
+      ],
+      stays: [
+        ResortModel(
+          name: 'Casa Nizuc Resort & Spa',
+          heroImage: _pool[6],
+          sections: _tiles(_standardTiles, 5),
+        ),
+      ],
+      experiences: _experiences,
+      explore: _explore,
+    );
+  }
+}

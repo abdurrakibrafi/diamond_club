@@ -23,6 +23,7 @@ class ResortDetailsController extends GetxController {
         Get.toNamed(AppRoutes.SPA);
         break;
       case 'Gallery':
+      case 'Resort Gallery':
         Get.toNamed(AppRoutes.RESORTGALLERY);
         break;
     }
