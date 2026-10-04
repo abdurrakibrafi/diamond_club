@@ -108,14 +108,14 @@ class EventCatalog {
       partners: const ['PARK HYATT', 'PASSOVER 2027', 'WALDORF ASTORIA'],
       // TODO: real text client er theke nite hobe (ekhon placeholder)
       highlights: const [
-        'Elevated luxury accommodations',
-        'Personalized service & attention',
-        'Premium kosher dining experience',
-        'Limited availability',
+        'Luxury accommodations & amenities',
+        'Exceptional dining & entertainment',
+        'Family-oriented programs',
+        'Outstanding value',
       ],
       about: [
-        'Guettaway a DCV Program brings an elevated Pesach experience for the Heimish family to the Riviera Maya.',
-        'Join us for a luxurious and welcoming Passover program with exceptional hospitality, dining and activities for the whole family.',
+        'Guettaway × Diamond Club Vacations come together to create a first-of-its-kind, elevated Hamish Passover experience not simply a program, but a destination. Set across two spectacular five-diamond resorts, Waldorf Astoria Riviera Maya and Park Hyatt Riviera Maya, this extraordinary beachfront sanctuary spans hundreds of acres of pristine coastline and lush tropical jungle.',
+        'Guests will enjoy world-class accommodations, exceptional dining, pristine beaches, outstanding amenities and service, thoughtfully curated entertainment, and dedicated separate swimming options  all designed to deliver an uncompromising luxury Passover experience unlike anything before it, When two of the world’s leading luxury hotel brands and two of the most experienced names in kosher hospitality come together, it’s more than a program. It’s an experience.',
       ],
       stays: [
         ResortModel(
@@ -138,14 +138,14 @@ class EventCatalog {
       partners: const ['CASA NIZUC', 'PASSOVER 2027'],
       // TODO: real text client er theke nite hobe (ekhon placeholder)
       highlights: const [
-        'Luxury made accessible',
-        'Personalized service & attention',
-        'Premium kosher dining experience',
-        'Limited availability',
+        'Full Diamond Club Passover experience',
+        'Beautiful resort & excellent dining',
+        'Family-friendly atmosphere',
+        'Most accessible price point',
       ],
       about: [
-        'Diamond Blue by DCV makes a luxury Passover in Cancun accessible, at Casa Nizuc Resort & Spa.',
-        'Enjoy a full Passover program with refined hospitality, kosher dining and activities for the whole family.',
+        'Diamond Blue by DCV was created to make an exceptional Passover experience more accessible. Enjoy the hospitality, outstanding cuisine, attentive service and thoughtful programming you expect from Diamond Club Vacations — all at an exceptional value.',
+        'Set at the brand-new Casa Nizuc Resort, Diamond Blue brings together great food, entertainment and warm hospitality for a memorable Passover in the Riviera Maya.',
       ],
       stays: [
         ResortModel(
