@@ -19,6 +19,16 @@ class EventCatalog {
     ImagesLink.attractions,
   ];
 
+  /// St. Regis Kanai Resort er tile image (label -> image)
+  static const Map<String, String> _stRegisTileImages = {
+    'Rooms & Suits': ImagesLink.rooms_suits,
+    'Dining': ImagesLink.dining,
+    'Pools & Beach': ImagesLink.poolBeach,
+    'Wellness & Fitness': ImagesLink.wellness_fitness,
+    'Spa': ImagesLink.spa,
+    'Gallery': ImagesLink.gallery,
+  };
+
   // Reserve (St. Regis) e Spa ache, Gold ar Blue te Figma flow te Spa nei
   static const List<String> _reserveTiles = [
     'Rooms & Suits',
@@ -37,10 +47,18 @@ class EventCatalog {
     'Gallery',
   ];
 
-  static List<ImageTile> _tiles(List<String> labels, int shift) {
+  /// [images] dile label onujayi sothik image, na dile _pool theke placeholder
+  static List<ImageTile> _tiles(
+      List<String> labels,
+      int shift, {
+        Map<String, String>? images,
+      }) {
     return List.generate(
       labels.length,
-          (i) => ImageTile(label: labels[i], image: _pool[(i + shift) % _pool.length]),
+          (i) => ImageTile(
+        label: labels[i],
+        image: images?[labels[i]] ?? _pool[(i + shift) % _pool.length],
+      ),
     );
   }
 
@@ -86,11 +104,16 @@ class EventCatalog {
         ResortModel(
           name: 'The St. Regis Kanai Resort',
           heroImage: _pool[1],
-          sections: _tiles(_reserveTiles, 0),
+          sections: _tiles(
+            _reserveTiles,
+            0,
+            images: _stRegisTileImages,
+          ),
         ),
         ResortModel(
           name: 'The Edition Resort',
           heroImage: _pool[2],
+          // TODO: Edition er nijer tile image pele ekhane map dite hobe
           sections: _tiles(_reserveTiles, 4),
         ),
       ],
@@ -106,7 +129,6 @@ class EventCatalog {
       subtitle: program.subtitle,
       heroImage: program.image,
       partners: const ['PARK HYATT', 'PASSOVER 2027', 'WALDORF ASTORIA'],
-      // TODO: real text client er theke nite hobe (ekhon placeholder)
       highlights: const [
         'Luxury accommodations & amenities',
         'Exceptional dining & entertainment',
@@ -114,8 +136,8 @@ class EventCatalog {
         'Outstanding value',
       ],
       about: [
-        'Guettaway × Diamond Club Vacations come together to create a first-of-its-kind, elevated Hamish Passover experience not simply a program, but a destination. Set across two spectacular five-diamond resorts, Waldorf Astoria Riviera Maya and Park Hyatt Riviera Maya, this extraordinary beachfront sanctuary spans hundreds of acres of pristine coastline and lush tropical jungle.',
-        'Guests will enjoy world-class accommodations, exceptional dining, pristine beaches, outstanding amenities and service, thoughtfully curated entertainment, and dedicated separate swimming options  all designed to deliver an uncompromising luxury Passover experience unlike anything before it, When two of the world’s leading luxury hotel brands and two of the most experienced names in kosher hospitality come together, it’s more than a program. It’s an experience.',
+        'Guettaway × Diamond Club Vacations come together to create a first-of-its-kind, elevated Hamish Passover experience not simply a program, but a destination. Set across two spectacular five-diamond resorts, Waldorf Astoria Riviera Maya and Park Hyatt Riviera Maya, this extraordinary beachfront sanctuary spans hundreds of acres of pristine coastline and lush tropical jungle.',
+        'Guests will enjoy world-class accommodations, exceptional dining, pristine beaches, outstanding amenities and service, thoughtfully curated entertainment, and dedicated separate swimming options  all designed to deliver an uncompromising luxury Passover experience unlike anything before it, When two of the world’s leading luxury hotel brands and two of the most experienced names in kosher hospitality come together, it’s more than a program. It’s an experience.',
       ],
       stays: [
         ResortModel(
@@ -136,7 +158,6 @@ class EventCatalog {
       subtitle: program.subtitle,
       heroImage: program.image,
       partners: const ['CASA NIZUC', 'PASSOVER 2027'],
-      // TODO: real text client er theke nite hobe (ekhon placeholder)
       highlights: const [
         'Full Diamond Club Passover experience',
         'Beautiful resort & excellent dining',

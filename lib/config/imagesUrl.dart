@@ -44,4 +44,11 @@ class ImagesLink{
   static const String kid_program = 'assets/images/kid_program.png';
   static const String kosher_supervision = 'assets/images/kosher_supervision.png';
 
+  static const String dining = 'assets/images/dining.png';
+  static const String gallery = 'assets/images/gallery.png';
+  static const String poolBeach = 'assets/images/pool_beach.png';
+  static const String rooms_suits = 'assets/images/rooms_suits.png';
+  static const String spa = 'assets/images/spa.png';
+  static const String wellness_fitness = 'assets/images/wellness_fitness.png';
+
 }

@@ -14,12 +14,10 @@ class DetailsTopBar extends StatelessWidget {
 
   final bool newBackButton;
 
-  static final Color _bg = const Color(0xFF5A5A5A).withValues(alpha: 0.85);
-
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      padding: const EdgeInsets.fromLTRB(20, 8, 16, 0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -27,14 +25,14 @@ class DetailsTopBar extends StatelessWidget {
           GestureDetector(
             onTap: () => Get.toNamed(AppRoutes.INQUIRYSCREEN),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: _bg,
+                color: Colors.black.withValues(alpha: 0.50),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
                 'Inquire',
-                style: AppText.sans(size: 12, weight: FontWeight.w500),
+                style: AppText.sans(size: 16, weight: FontWeight.w500),
               ),
             ),
           ),
@@ -47,9 +45,12 @@ class DetailsTopBar extends StatelessWidget {
     return GestureDetector(
       onTap: Get.back,
       child: Container(
-        width: 32,
-        height: 32,
-        decoration: BoxDecoration(color: _bg, shape: BoxShape.circle),
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: Colors.black.withValues(alpha: 0.50),
+          shape: BoxShape.circle,
+        ),
         child: const Icon(Icons.chevron_left, color: Colors.white, size: 22),
       ),
     );
