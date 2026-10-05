@@ -104,4 +104,25 @@ class ImagesLink{
   static const String deluxe_room = 'assets/images/deluxe_room.png';
   static const String bathroom_1 = 'assets/images/bathroom_1.png';
   static const String bathroom_2 = 'assets/images/bathroom_2.png';
+
+  //dining
+  static const String fine_fusion = 'assets/images/fine_fusion.png';
+  static const String lobby_bar = 'assets/images/lobby_bar.png';
+  static const String mexican_cantina = 'assets/images/mexican_cantina.png';
+  static const String pizza = 'assets/images/pizza.png';
+  static const String pool_bar = 'assets/images/pool_bar.png';
+  static const String smokers = 'assets/images/smokers.png';
+  static const String steak_house = 'assets/images/steak_house.png';
+  static const String toro = 'assets/images/toro.png';
+
+  //pools
+  static const String beach_club_pool = 'assets/images/beach_club_pool.png';
+  static const String cabanas = 'assets/images/toro.png';
+  static const String edi_main_pool = 'assets/images/edi_main_pool.png';
+  static const String family_pool = 'assets/images/family_pool.png';
+  static const String family_pool_2 = 'assets/images/family_pool_2.png';
+  static const String lagoon_pool = 'assets/images/lagoon_pool.png';
+  static const String st_main_pool = 'assets/images/st_main_pool.png';
+  static const String whirlpool = 'assets/images/whirlpool.png';
+
 }
