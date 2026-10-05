@@ -3,9 +3,12 @@ import 'package:diamond_club/data/models/dining_models.dart';
 import 'package:diamond_club/routes/routes.dart';
 import 'package:get/get.dart';
 
-/// Screen 1: Dining list
+/// Screen 1: Dining list (resort onujayi alada)
 class DiningController extends GetxController {
-  final List<RestaurantModel> restaurants = DiningData.restaurants;
+  late final List<RestaurantModel> restaurants =
+  Get.arguments is List<RestaurantModel>
+      ? Get.arguments as List<RestaurantModel>
+      : DiningData.restaurants;
 
   void onRestaurantTap(RestaurantModel restaurant) {
     Get.toNamed(AppRoutes.RESTAURANTDETAILS, arguments: restaurant);

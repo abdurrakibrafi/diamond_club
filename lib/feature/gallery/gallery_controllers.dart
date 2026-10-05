@@ -6,7 +6,11 @@ import 'package:get/get.dart';
 
 /// Screen 1: Resort Gallery
 class ResortGalleryController extends GetxController {
-  final List<GallerySection> sections = GalleryData.sections;
+  /// Resort theke ashle oi resort er sections, na hole default
+  late final List<GallerySection> sections =
+  Get.arguments is List<GallerySection>
+      ? Get.arguments as List<GallerySection>
+      : GalleryData.defaults;
 
   final ScrollController scrollController = ScrollController();
   late final List<GlobalKey> sectionKeys =

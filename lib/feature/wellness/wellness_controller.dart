@@ -5,7 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class WellnessController extends GetxController {
-  final List<WellnessSection> sections = AmenityData.wellnessSections;
+  /// Resort onujayi alada sections (null hole default placeholder)
+  late final List<WellnessSection> sections =
+  Get.arguments is List<WellnessSection>
+      ? Get.arguments as List<WellnessSection>
+      : AmenityData.wellnessSections;
 
   final ScrollController scrollController = ScrollController();
   late final List<GlobalKey> sectionKeys =

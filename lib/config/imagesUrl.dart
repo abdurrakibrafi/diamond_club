@@ -117,12 +117,28 @@ class ImagesLink{
 
   //pools
   static const String beach_club_pool = 'assets/images/beach_club_pool.png';
-  static const String cabanas = 'assets/images/toro.png';
+  static const String cabanas = 'assets/images/cabanas.png';
   static const String edi_main_pool = 'assets/images/edi_main_pool.png';
   static const String family_pool = 'assets/images/family_pool.png';
   static const String family_pool_2 = 'assets/images/family_pool_2.png';
   static const String lagoon_pool = 'assets/images/lagoon_pool.png';
   static const String st_main_pool = 'assets/images/st_main_pool.png';
   static const String whirlpool = 'assets/images/whirlpool.png';
+
+  //Wellness & Fitness
+  static const String athletic_club = 'assets/images/athletic_club.png';
+  static const String beauty_salon = 'assets/images/beauty_salon.png';
+  static const String body_treatments = 'assets/images/body_treatments.png';
+  static const String rituals = 'assets/images/rituals.png';
+  static const String meditation = 'assets/images/meditation.png';
+  static const String soak_rituals = 'assets/images/soak_rituals.png';
+  static const String soul_yoga = 'assets/images/soul_yoga.png';
+  static const String spa_wellness = 'assets/images/spa_wellness.png';
+
+  //spa
+  static const String spa_1 = 'assets/images/spa_1.png';
+  static const String spa_2 = 'assets/images/spa_2.png';
+  static const String spa_3 = 'assets/images/spa_3.png';
+  static const String spa_4 = 'assets/images/spa_4.png';
 
 }

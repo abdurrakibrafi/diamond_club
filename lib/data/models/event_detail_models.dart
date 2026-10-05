@@ -1,3 +1,5 @@
+import 'package:diamond_club/data/models/amenity_models.dart';
+import 'package:diamond_club/data/models/dining_models.dart';
 import 'package:diamond_club/data/models/room_models.dart';
 
 class ImageTile {
@@ -18,8 +20,12 @@ class ResortModel {
 
   final List<ImageTile> sections; // Rooms & Suits, Dining, Spa...
 
-  /// Ei resort er Rooms & Suits data. Na dile default placeholder rooms dekhabe.
+  /// Resort-specific data. Null hole oi screen default placeholder dekhabe.
   final List<RoomModel>? rooms;
+  final List<RestaurantModel>? dining;
+  final List<PoolModel>? pools;
+  final List<WellnessSection>? wellness;
+  final PoolModel? spa;
 
   ResortModel({
     required this.name,
@@ -27,6 +33,10 @@ class ResortModel {
     this.detailHeroImage,
     required this.sections,
     this.rooms,
+    this.dining,
+    this.pools,
+    this.wellness,
+    this.spa,
   });
 
   String get detailImage => detailHeroImage ?? heroImage;
