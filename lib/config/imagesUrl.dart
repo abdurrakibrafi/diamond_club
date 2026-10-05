@@ -67,4 +67,11 @@ class ImagesLink{
   static const String fire_show = 'assets/images/fire_show.png';
   static const String nussi = 'assets/images/nussi.png';
 
+  static const String baby_sitting = 'assets/images/baby_sitting.png';
+  static const String day_camp = 'assets/images/day_camp.png';
+  static const String daycampfood = 'assets/images/daycampfood.png';
+
+  static const String mizrahi = 'assets/images/mizrahi.png';
+  static const String gordon = 'assets/images/gordon.png';
+
 }

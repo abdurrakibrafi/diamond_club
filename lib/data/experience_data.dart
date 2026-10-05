@@ -4,22 +4,6 @@ import 'package:diamond_club/data/models/experience_models.dart';
 class ExperienceData {
   ExperienceData._();
 
-  // Kids Program er placeholder image (real photo pele replace hobe)
-  static const List<String> _pool = [
-    ImagesLink.programReserve,
-    ImagesLink.servicePassover,
-    ImagesLink.serviceCasaNizuc,
-    ImagesLink.serviceWeddings,
-    ImagesLink.servicePrivate,
-    ImagesLink.programGuettaway,
-    ImagesLink.programDiamondBlue,
-    ImagesLink.exploreHero,
-    ImagesLink.eventsHero,
-  ];
-
-  static List<String> _imgs(int shift, int count) =>
-      List.generate(count, (i) => _pool[(i + shift) % _pool.length]);
-
   // TODO: API theke ashbe
   static List<EntertainmentItem> get entertainment => [
     EntertainmentItem(
@@ -75,7 +59,11 @@ class ExperienceData {
       detailTitle: 'DAY CAMP & TEEN PROGRAM',
       detailSummary:
       'An action-packed day camp schedule for all your kids, filled with exciting activities, events, sports, games, live shows, and entertainment, led by our incredible counselors.',
-      images: _imgs(0, 5),
+      // prothom image list er thumbnail ar details er main image hobe
+      images: [
+        ImagesLink.day_camp,
+        ImagesLink.daycampfood,
+      ],
       bodyTitle: 'Day Camp Program',
       body: const [
         TextBlock(
@@ -141,7 +129,7 @@ class ExperienceData {
       detailTitle: 'Babysitting',
       detailSummary:
       "A free, responsible babysitting service will be available during camp hours in our special Toddler's Camp. Private babysitting is available for a fee.",
-      images: _imgs(5, 1),
+      images: [ImagesLink.baby_sitting],
     ),
   ];
 }

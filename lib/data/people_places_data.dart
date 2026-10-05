@@ -4,6 +4,7 @@ import 'package:diamond_club/data/models/people_places_models.dart';
 class PeoplePlacesData {
   PeoplePlacesData._();
 
+  // Attractions er placeholder image (real photo pele replace hobe)
   static const List<String> _pool = [
     ImagesLink.programReserve,
     ImagesLink.servicePassover,
@@ -24,7 +25,7 @@ class PeoplePlacesData {
       'Rabbi Shalom Rubanowitz brings a unique blend of Los Angeles and Israeli Jewish influence to his rabbinics. He spent a number of years as a child...',
       detail:
       'Rabbi Shalom Rubanowitz brings a unique blend of Los Angeles and Israeli Jewish influence to his rabbinics. He spent a number of years as a child and teen studying in the holy cities of Tzefat and Jerusalem and was an active member of the Religious Zionist movement “Bnai-Akiva”.',
-      image: _pool[0],
+      image: ImagesLink.gordon,
     ),
     ScholarItem(
       name: 'Rabbi Michael Mizrahi',
@@ -32,7 +33,7 @@ class PeoplePlacesData {
       'With 17 years of experience as a chazzan and Ba\'al Koreh in South Florida, Michael Mizrahi has earned...',
       detail:
       'With 17 years of experience as a chazzan and Ba\'al Koreh in South Florida, Michael Mizrahi has earned a reputation for inspiring, heartfelt prayer leadership.',
-      image: _pool[1],
+      image: ImagesLink.mizrahi,
     ),
   ];
 
