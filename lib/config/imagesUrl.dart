@@ -28,4 +28,10 @@ class ImagesLink{
   static const String programGuettaway = 'assets/images/program_guettaway.png';
   static const String programDiamondBlue = 'assets/images/program_diamond_blue.png';
 
+  //inquire
+  static const String cancun = 'assets/images/cancun.png';
+  static const String jerusalem = 'assets/images/jerusalem.png';
+  static const String sls = 'assets/images/sls.png';
+  static const String sukkot = 'assets/images/sukkot.png';
+
 }
