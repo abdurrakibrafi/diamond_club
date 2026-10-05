@@ -15,7 +15,6 @@ class ImagesLink{
   static const String starIcon = "assets/icons/star_icon.svg";
   static const String termsIcon = "assets/icons/terms_icon.svg";
 
-
   //images
   static const String logo = "assets/images/logo.png";
   static const String exploreHero = 'assets/images/explore_hero.png';
@@ -73,5 +72,10 @@ class ImagesLink{
 
   static const String mizrahi = 'assets/images/mizrahi.png';
   static const String gordon = 'assets/images/gordon.png';
+
+  static const String chichen = 'assets/images/chichen.png';
+  static const String underwater = 'assets/images/underwater.png';
+  static const String xcaret_park = 'assets/images/xcaret_park.png';
+  static const String xplor_park = 'assets/images/xplor_park.png';
 
 }
