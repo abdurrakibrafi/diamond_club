@@ -20,7 +20,7 @@ class ResortDetailsScreen extends GetView<ResortDetailsController> {
           padding: EdgeInsets.zero,
           children: [
             DetailsHero(
-              image: resort.heroImage,
+              image: resort.detailImage,
               height: 240,
               alignment: Alignment.bottomCenter,
               // TODO: resort logo (St. Regis etc.) title er upore boshabo

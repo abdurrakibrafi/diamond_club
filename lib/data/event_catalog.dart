@@ -29,7 +29,17 @@ class EventCatalog {
     'Gallery': ImagesLink.gallery,
   };
 
-  // Reserve (St. Regis) e Spa ache, Gold ar Blue te Figma flow te Spa nei
+  /// The Edition Resort er tile image (label -> image)
+  static const Map<String, String> _editionTileImages = {
+    'Rooms & Suits': ImagesLink.edi_room,
+    'Dining': ImagesLink.edi_dining,
+    'Pools & Beach': ImagesLink.edi_pool,
+    'Spa': ImagesLink.edi_spa,
+    'Wellness & Fitness': ImagesLink.ediWellness,
+    'Gallery': ImagesLink.edi_gallery,
+  };
+
+  // St. Regis: Spa Wellness er pore (Figma order)
   static const List<String> _reserveTiles = [
     'Rooms & Suits',
     'Dining',
@@ -39,6 +49,17 @@ class EventCatalog {
     'Gallery',
   ];
 
+  // Edition: Spa Wellness er age (Figma order)
+  static const List<String> _editionTiles = [
+    'Rooms & Suits',
+    'Dining',
+    'Pools & Beach',
+    'Spa',
+    'Wellness & Fitness',
+    'Gallery',
+  ];
+
+  // Gold ar Blue te Figma flow te Spa nei
   static const List<String> _standardTiles = [
     'Rooms & Suits',
     'Pools & Beach',
@@ -103,7 +124,8 @@ class EventCatalog {
       stays: [
         ResortModel(
           name: 'The St. Regis Kanai Resort',
-          heroImage: _pool[1],
+          heroImage: _pool[1], // stay card er image
+          detailHeroImage: ImagesLink.kanai_resort_top, // resort details hero
           sections: _tiles(
             _reserveTiles,
             0,
@@ -112,9 +134,13 @@ class EventCatalog {
         ),
         ResortModel(
           name: 'The Edition Resort',
-          heroImage: _pool[2],
-          // TODO: Edition er nijer tile image pele ekhane map dite hobe
-          sections: _tiles(_reserveTiles, 4),
+          heroImage: _pool[2], // stay card er image
+          detailHeroImage: ImagesLink.edition_resort_top, // resort details hero
+          sections: _tiles(
+            _editionTiles,
+            4,
+            images: _editionTileImages,
+          ),
         ),
       ],
       experiences: _experiences,

@@ -44,11 +44,20 @@ class ImagesLink{
   static const String kid_program = 'assets/images/kid_program.png';
   static const String kosher_supervision = 'assets/images/kosher_supervision.png';
 
+  static const String kanai_resort_top = 'assets/images/kanai_resort_top.png';
   static const String dining = 'assets/images/dining.png';
   static const String gallery = 'assets/images/gallery.png';
   static const String poolBeach = 'assets/images/pool_beach.png';
   static const String rooms_suits = 'assets/images/rooms_suits.png';
   static const String spa = 'assets/images/spa.png';
   static const String wellness_fitness = 'assets/images/wellness_fitness.png';
+
+  static const String edition_resort_top = 'assets/images/edition_resort_top.png';
+  static const String edi_dining = 'assets/images/edi_dining.png';
+  static const String edi_gallery = 'assets/images/edi_gallery.png';
+  static const String edi_pool = 'assets/images/edi_pool.png';
+  static const String edi_room = 'assets/images/edi_room.png';
+  static const String edi_spa = 'assets/images/edi_spa.png';
+  static const String ediWellness = 'assets/images/edi_wellness.png';
 
 }

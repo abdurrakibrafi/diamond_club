@@ -7,14 +7,23 @@ class ImageTile {
 
 class ResortModel {
   final String name;
+
+  /// "Where you'll stay" card e dekhabe
   final String heroImage;
-  final List<ImageTile> sections;
+
+  /// Resort Details screen er hero te dekhabe. Na dile [heroImage] i use hoy.
+  final String? detailHeroImage;
+
+  final List<ImageTile> sections; // Rooms & Suits, Dining, Spa...
 
   ResortModel({
     required this.name,
     required this.heroImage,
+    this.detailHeroImage,
     required this.sections,
   });
+
+  String get detailImage => detailHeroImage ?? heroImage;
 }
 
 class EventDetailModel {
