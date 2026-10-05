@@ -7,11 +7,15 @@ class AssetBackdrop extends StatelessWidget {
     required this.image,
     this.topOpacity = 0.2,
     this.bottomOpacity = 0.6,
+    this.gradientStart = 0.0,
   });
 
   final String image;
   final double topOpacity;
   final double bottomOpacity;
+
+  /// 0.0 = pura image e gradient, 0.4 = image r 40% er niche theke gradient shuru
+  final double gradientStart;
 
   bool get _isNetwork => image.startsWith('http');
 
@@ -37,6 +41,9 @@ class AssetBackdrop extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final top = Colors.black.withValues(alpha: topOpacity);
+    final bottom = Colors.black.withValues(alpha: bottomOpacity);
+
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -46,10 +53,8 @@ class AssetBackdrop extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [
-                Colors.black.withValues(alpha: topOpacity),
-                Colors.black.withValues(alpha: bottomOpacity),
-              ],
+              colors: gradientStart > 0 ? [top, top, bottom] : [top, bottom],
+              stops: gradientStart > 0 ? [0.0, gradientStart, 1.0] : null,
             ),
           ),
         ),

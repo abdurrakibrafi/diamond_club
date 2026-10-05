@@ -9,14 +9,14 @@ class EventCatalog {
 
   static const List<String> _pool = [
     ImagesLink.programReserve,
-    ImagesLink.servicePassover,
-    ImagesLink.serviceCasaNizuc,
-    ImagesLink.serviceWeddings,
-    ImagesLink.servicePrivate,
-    ImagesLink.programGuettaway,
-    ImagesLink.programDiamondBlue,
-    ImagesLink.exploreHero,
-    ImagesLink.eventsHero,
+    ImagesLink.kanai_resort,
+    ImagesLink.edition_resort,
+    ImagesLink.entertainment,
+    ImagesLink.kid_program,
+    ImagesLink.scholars,
+    ImagesLink.chefs,
+    ImagesLink.kosher_supervision,
+    ImagesLink.attractions,
   ];
 
   // Reserve (St. Regis) e Spa ache, Gold ar Blue te Figma flow te Spa nei

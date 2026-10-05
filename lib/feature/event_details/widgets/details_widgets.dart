@@ -14,10 +14,12 @@ class DetailsTopBar extends StatelessWidget {
 
   final bool newBackButton;
 
+  static final Color _bg = const Color(0xFF5A5A5A).withValues(alpha: 0.85);
+
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 8, 16, 0),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -25,14 +27,14 @@ class DetailsTopBar extends StatelessWidget {
           GestureDetector(
             onTap: () => Get.toNamed(AppRoutes.INQUIRYSCREEN),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
               decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.50),
+                color: _bg,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
                 'Inquire',
-                style: AppText.sans(size: 16, weight: FontWeight.w500),
+                style: AppText.sans(size: 12, weight: FontWeight.w500),
               ),
             ),
           ),
@@ -45,9 +47,9 @@ class DetailsTopBar extends StatelessWidget {
     return GestureDetector(
       onTap: Get.back,
       child: Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.50), shape: BoxShape.circle),
+        width: 32,
+        height: 32,
+        decoration: BoxDecoration(color: _bg, shape: BoxShape.circle),
         child: const Icon(Icons.chevron_left, color: Colors.white, size: 22),
       ),
     );
@@ -106,7 +108,9 @@ class DetailsHero extends StatelessWidget {
   }
 }
 
-/// Image card, label niche-bame
+/// Image card, label niche-bame.
+/// aspectRatio dile (width / height) card er height width onujayi scale kore,
+/// na dile fixed [height] use hoy.
 class ImageTileCard extends StatelessWidget {
   const ImageTileCard({
     super.key,
@@ -114,38 +118,50 @@ class ImageTileCard extends StatelessWidget {
     required this.label,
     required this.onTap,
     this.height = 96,
+    this.aspectRatio,
   });
 
   final String image;
   final String label;
   final VoidCallback onTap;
   final double height;
+  final double? aspectRatio;
 
   @override
   Widget build(BuildContext context) {
+    final content = Stack(
+      fit: StackFit.expand,
+      children: [
+        // overlay shudhu niche er text er dike, jate upor er logo bright thake
+        AssetBackdrop(
+          image: image,
+          topOpacity: 0.0,
+          bottomOpacity: 0.75,
+          gradientStart: 0.4,
+        ),
+        Padding(
+          padding: const EdgeInsets.all(12),
+          child: Align(
+            alignment: Alignment.bottomLeft,
+            child: Text(
+              label,
+              style: AppText.sans(size: 13, weight: FontWeight.w500),
+            ),
+          ),
+        ),
+      ],
+    );
+
     return GestureDetector(
       onTap: onTap,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12),
-        child: SizedBox(
+        child: aspectRatio != null
+            ? AspectRatio(aspectRatio: aspectRatio!, child: content)
+            : SizedBox(
           height: height,
           width: double.infinity,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              AssetBackdrop(image: image, topOpacity: 0.05, bottomOpacity: 0.7),
-              Padding(
-                padding: const EdgeInsets.all(12),
-                child: Align(
-                  alignment: Alignment.bottomLeft,
-                  child: Text(
-                    label,
-                    style: AppText.sans(size: 13, weight: FontWeight.w500),
-                  ),
-                ),
-              ),
-            ],
-          ),
+          child: content,
         ),
       ),
     );

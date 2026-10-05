@@ -10,6 +10,12 @@ import 'package:get/get.dart';
 class EventExperiencesScreen extends GetView<EventDetailsController> {
   const EventExperiencesScreen({super.key});
 
+  /// Figma: full width card 257 x 116
+  static const double _fullRatio = 257 / 116;
+
+  /// Figma: half width card 122 x 80
+  static const double _halfRatio = 122 / 80;
+
   @override
   Widget build(BuildContext context) {
     final e = controller.event;
@@ -47,7 +53,7 @@ class EventExperiencesScreen extends GetView<EventDetailsController> {
                         child: ImageTileCard(
                           image: stay.heroImage,
                           label: stay.name,
-                          height: 160,
+                          aspectRatio: _fullRatio,
                           onTap: () => controller.onResortTap(stay),
                         ),
                       ),
@@ -60,7 +66,7 @@ class EventExperiencesScreen extends GetView<EventDetailsController> {
                         child: ImageTileCard(
                           image: tile.image,
                           label: tile.label,
-                          height: 160,
+                          aspectRatio: _fullRatio,
                           onTap: () => controller.onTileTap(tile),
                         ),
                       ),
@@ -91,7 +97,7 @@ class EventExperiencesScreen extends GetView<EventDetailsController> {
                   child: ImageTileCard(
                     image: firstTwo[i].image,
                     label: firstTwo[i].label,
-                    height: 120,
+                    aspectRatio: _halfRatio,
                     onTap: () => controller.onTileTap(firstTwo[i]),
                   ),
                 ),
@@ -109,7 +115,7 @@ class EventExperiencesScreen extends GetView<EventDetailsController> {
           child: ImageTileCard(
             image: tile.image,
             label: tile.label,
-            height: 120,
+            aspectRatio: _fullRatio,
             onTap: () => controller.onTileTap(tile),
           ),
         ),

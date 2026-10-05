@@ -34,4 +34,14 @@ class ImagesLink{
   static const String sls = 'assets/images/sls.png';
   static const String sukkot = 'assets/images/sukkot.png';
 
+  //event details
+  static const String attractions = 'assets/images/attractions.png';
+  static const String scholars = 'assets/images/scholars.png';
+  static const String edition_resort = 'assets/images/edition_resort.png';
+  static const String entertainment = 'assets/images/entertainment.png';
+  static const String chefs = 'assets/images/chefs.png';
+  static const String kanai_resort = 'assets/images/kanai_resort.png';
+  static const String kid_program = 'assets/images/kid_program.png';
+  static const String kosher_supervision = 'assets/images/kosher_supervision.png';
+
 }
