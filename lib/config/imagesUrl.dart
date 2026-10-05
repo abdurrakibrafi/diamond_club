@@ -78,4 +78,20 @@ class ImagesLink{
   static const String xcaret_park = 'assets/images/xcaret_park.png';
   static const String xplor_park = 'assets/images/xplor_park.png';
 
+  //the st. regis kanai eesort
+  static const String tarrace = 'assets/images/tarrace.png';
+  static const String overview = 'assets/images/overview.jpg';
+  static const String kitchen = 'assets/images/kitchen.png';
+  static const String bathroom_one = 'assets/images/bathroom_one.jpg';
+  static const String bathroom_two = 'assets/images/bathroom_two.jpg';
+  static const String bedroom_1 = 'assets/images/bedroom_1.jpg';
+  static const String bedroom_2 = 'assets/images/bedroom_2.jpg';
+  static const String bedroom_3 = 'assets/images/bedroom_3.jpg';
+  static const String bedroom_4 = 'assets/images/bedroom_4.jpg';
+  static const String bedroom_5 = 'assets/images/bedroom_5.jpg';
+  static const String bedroom_6 = 'assets/images/bedroom_6.jpg';
+  static const String bedroom_7 = 'assets/images/bedroom_7.jpg';
+
+  //The Edition Resort
+
 }
