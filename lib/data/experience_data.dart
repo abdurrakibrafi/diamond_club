@@ -4,6 +4,7 @@ import 'package:diamond_club/data/models/experience_models.dart';
 class ExperienceData {
   ExperienceData._();
 
+  // Kids Program er placeholder image (real photo pele replace hobe)
   static const List<String> _pool = [
     ImagesLink.programReserve,
     ImagesLink.servicePassover,
@@ -27,14 +28,14 @@ class ExperienceData {
       "As night falls, SO'OL beach club comes alive with vibrant DJ parties.",
       detail:
       'When the main event ends, the night is just beginning. DJ parties, hookah, disco, casino nights, and more await.',
-      image: _pool[0],
+      image: ImagesLink.after_party,
     ),
     EntertainmentItem(
       title: 'Fire Shows',
       summary: 'Incredible lineup of nightly entertainment',
       detail:
       'Feel the energy of the Riviera Maya with breathtaking fire performances.',
-      image: _pool[1],
+      image: ImagesLink.fire_show,
     ),
     EntertainmentItem(
       title: 'DJ Pinny & Yiddi',
@@ -42,13 +43,13 @@ class ExperienceData {
       'DJ Pinny & Yiddi are set to ignite the party and keep the celebration going.',
       detail:
       'DJ Pinny and DJ Yiddi are set to ignite the party and keep the celebration going all night long, with an unforgettable mix of music and energy.',
-      image: _pool[2],
+      image: ImagesLink.dj,
     ),
     EntertainmentItem(
       title: 'Kumzits with Nussi and Benyomin',
       summary: 'TBD',
       detail: 'Details coming soon.',
-      image: _pool[3],
+      image: ImagesLink.nussi,
     ),
     EntertainmentItem(
       title: 'Renowned Comedian Elon Gold',
@@ -56,13 +57,13 @@ class ExperienceData {
       'From his orthodox upbringing to being an NYU dropout, comedian Elon Gold brings a night of laughs.',
       detail:
       'From his orthodox upbringing to being an NYU dropout, comedian Elon Gold brings a night of laughs.',
-      image: _pool[4],
+      image: ImagesLink.comedian,
     ),
     EntertainmentItem(
       title: 'Concert',
       summary: 'TBD',
       detail: 'Details coming soon.',
-      image: _pool[5],
+      image: ImagesLink.concert,
     ),
   ];
 

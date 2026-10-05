@@ -60,4 +60,11 @@ class ImagesLink{
   static const String edi_spa = 'assets/images/edi_spa.png';
   static const String ediWellness = 'assets/images/edi_wellness.png';
 
+  static const String after_party = 'assets/images/after_party.png';
+  static const String comedian = 'assets/images/comedian.png';
+  static const String concert = 'assets/images/concert.png';
+  static const String dj = 'assets/images/dj.png';
+  static const String fire_show = 'assets/images/fire_show.png';
+  static const String nussi = 'assets/images/nussi.png';
+
 }
