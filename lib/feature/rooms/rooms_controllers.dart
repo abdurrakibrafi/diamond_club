@@ -4,10 +4,11 @@ import 'package:diamond_club/routes/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-/// Screen 1: Rooms & Suits list
+/// Screen 1: Rooms & Suits list (resort onujayi alada rooms)
 class RoomsController extends GetxController {
-  // TODO: API theke ashbe
-  final List<RoomModel> rooms = RoomData.rooms;
+  late final List<RoomModel> rooms = Get.arguments is List<RoomModel>
+      ? Get.arguments as List<RoomModel>
+      : RoomData.defaultRooms;
 
   void onRoomTap(RoomModel room) {
     Get.toNamed(AppRoutes.ROOMDETAILS, arguments: room);

@@ -1,6 +1,7 @@
 import 'package:diamond_club/config/imagesUrl.dart';
 import 'package:diamond_club/data/models/content_models.dart';
 import 'package:diamond_club/data/models/event_detail_models.dart';
+import 'package:diamond_club/data/room_data.dart';
 
 /// Event Details screen er data. Tin ta event: Reserve, Gold (Guettaway), Blue.
 /// TODO: API ready hole ei pura file API response diye replace hobe.
@@ -131,6 +132,7 @@ class EventCatalog {
             0,
             images: _stRegisTileImages,
           ),
+          rooms: RoomData.kanaiRooms,
         ),
         ResortModel(
           name: 'The Edition Resort',
@@ -141,6 +143,7 @@ class EventCatalog {
             4,
             images: _editionTileImages,
           ),
+          rooms: RoomData.editionRooms,
         ),
       ],
       experiences: _experiences,

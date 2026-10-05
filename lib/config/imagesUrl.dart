@@ -93,5 +93,15 @@ class ImagesLink{
   static const String bedroom_7 = 'assets/images/bedroom_7.jpg';
 
   //The Edition Resort
-
+  static const String tarrace_1 = 'assets/images/tarrace_1.png';
+  static const String premier_room = 'assets/images/premier_room.png';
+  static const String overview_1 = 'assets/images/overview_1.png';
+  static const String overview_2 = 'assets/images/overview_2.png';
+  static const String kitchen_1 = 'assets/images/kitchen_1.png';
+  static const String edi_bedroom_3 = 'assets/images/edi_bedroom_3.png';
+  static const String edi_bedroom_2 = 'assets/images/edi_bedroom_2.png';
+  static const String edi_bedroom_1 = 'assets/images/edi_bedroom_1.png';
+  static const String deluxe_room = 'assets/images/deluxe_room.png';
+  static const String bathroom_1 = 'assets/images/bathroom_1.png';
+  static const String bathroom_2 = 'assets/images/bathroom_2.png';
 }

@@ -8,7 +8,8 @@ class ResortDetailsController extends GetxController {
   void onSectionTap(ImageTile tile) {
     switch (tile.label) {
       case 'Rooms & Suits':
-        Get.toNamed(AppRoutes.ROOMSSUITS);
+      // resort.rooms null hole RoomsController default placeholder dekhabe
+        Get.toNamed(AppRoutes.ROOMSSUITS, arguments: resort.rooms);
         break;
       case 'Dining':
         Get.toNamed(AppRoutes.DINING);
