@@ -51,7 +51,11 @@ class EventDetailModel {
   final List<String> about;
   final List<ResortModel> stays;
 
-  /// Experiences screen e section er nam (Gold e "Programs")
+  /// "Where you'll stay" card er ratio (width / height).
+  /// Reserve: 257/116, Gold ar Blue: 339/173 (Figma)
+  final double stayAspectRatio;
+
+  /// Experiences screen e section er nam (Gold, Blue te "Programs")
   final String experiencesTitle;
   final List<ImageTile> experiences;
   final List<ImageTile> explore;
@@ -64,6 +68,7 @@ class EventDetailModel {
     required this.highlights,
     required this.about,
     required this.stays,
+    this.stayAspectRatio = 257 / 116,
     this.experiencesTitle = 'Experiences',
     required this.experiences,
     required this.explore,

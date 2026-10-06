@@ -146,7 +146,7 @@ class ImagesLink{
   static const String park_hyatt = 'assets/images/park_hyatt.png';
   static const String waldorf_astoria = 'assets/images/waldorf_astoria.png';
 
-  //
+  //nizuc
   static const String nizuc_blue_club = 'assets/images/nizuc_blue_club.png';
   static const String nizuc_diing = 'assets/images/nizuc_diing.png';
   static const String nizuc_gallery = 'assets/images/nizuc_gallery.png';
@@ -155,5 +155,22 @@ class ImagesLink{
   static const String nizuc_roomSuits = 'assets/images/nizuc_room&suits.png';
   static const String nizuc_scholars = 'assets/images/nizuc_scholars.png';
   static const String nizuc_wellness = 'assets/images/nizuc_wellness.png';
+
+  //waldorf
+  static const String waldorf_dining = 'assets/images/waldorf_dining.png';
+  static const String waldorf_gallery = 'assets/images/waldorf_gallery.png';
+  static const String waldorf_pool_beach = 'assets/images/waldorf_pool_beach.png';
+  static const String waldorf_room_suits = 'assets/images/waldorf_room_suits.png';
+  static const String waldorf_top_image = 'assets/images/waldorf_top_image.png';
+  static const String waldorf_wellness = 'assets/images/waldorf_wellness.png';
+
+  //Park Hyatt
+  static const String park_dining = 'assets/images/park_dining.png';
+  static const String park_gallery = 'assets/images/park_gallery.png';
+  static const String park_pool_beach = 'assets/images/park_pool_beach.png';
+  static const String park_top_image = 'assets/images/park_top_image.png';
+  static const String park_room_shits = 'assets/images/park_room_shits.png';
+  static const String park_spa = 'assets/images/park_spa.png';
+  static const String park_wellness = 'assets/images/park_wellness.png';
 
 }

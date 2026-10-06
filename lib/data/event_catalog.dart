@@ -10,6 +10,9 @@ import 'package:diamond_club/data/spa_data.dart';
 class EventCatalog {
   EventCatalog._();
 
+  /// Gold ar Blue er stay card ratio (Figma: 339 x 173)
+  static const double _wideStayRatio = 339 / 173;
+
   static const List<String> _pool = [
     ImagesLink.programReserve,
     ImagesLink.kanai_resort,
@@ -42,6 +45,25 @@ class EventCatalog {
     'Gallery': ImagesLink.edi_gallery,
   };
 
+  /// Waldorf Astoria Riviera Maya er tile image (label -> image)
+  static const Map<String, String> _waldorfTileImages = {
+    'Rooms & Suits': ImagesLink.waldorf_room_suits,
+    'Dining': ImagesLink.waldorf_dining,
+    'Pools & Beach': ImagesLink.waldorf_pool_beach,
+    'Wellness & Fitness': ImagesLink.waldorf_wellness,
+    'Gallery': ImagesLink.waldorf_gallery,
+  };
+
+  /// Park Hyatt Riviera Maya er tile image (label -> image)
+  static const Map<String, String> _parkHyattTileImages = {
+    'Rooms & Suits': ImagesLink.park_room_shits,
+    'Dining': ImagesLink.park_dining,
+    'Pools & Beach': ImagesLink.park_pool_beach,
+    'Spa': ImagesLink.park_spa,
+    'Wellness & Fitness': ImagesLink.park_wellness,
+    'Gallery': ImagesLink.park_gallery,
+  };
+
   /// Casa Nizuc er tile image (label -> image)
   static const Map<String, String> _nizucTileImages = {
     'Rooms & Suits': ImagesLink.nizuc_roomSuits,
@@ -61,7 +83,7 @@ class EventCatalog {
     'Gallery',
   ];
 
-  // Edition: Spa Wellness er age (Figma order)
+  // Edition ar Park Hyatt: Spa Wellness er age (Figma order)
   static const List<String> _editionTiles = [
     'Rooms & Suits',
     'Dining',
@@ -71,7 +93,7 @@ class EventCatalog {
     'Gallery',
   ];
 
-  // Gold (Waldorf Astoria / Park Hyatt) ar Blue (Casa Nizuc): Figma order
+  // Waldorf Astoria ar Casa Nizuc: Spa nei (Figma order)
   static const List<String> _goldTiles = [
     'Rooms & Suits',
     'Dining',
@@ -226,24 +248,30 @@ class EventCatalog {
       stays: [
         ResortModel(
           name: 'Waldorf Astoria Riviera Maya',
-          heroImage: ImagesLink.waldorf_astoria,
-          // TODO: tile image + rooms/dining/pools/wellness data pele ekhane dite hobe
+          heroImage: ImagesLink.waldorf_astoria, // stay card er image
+          detailHeroImage: ImagesLink.waldorf_top_image, // resort details hero
+          // TODO: rooms/dining/pools/wellness er Waldorf-specific data pele ekhane dite hobe
           sections: _tiles(
             _goldTiles,
             0,
+            images: _waldorfTileImages,
             fallback: ImagesLink.waldorf_astoria,
           ),
         ),
         ResortModel(
           name: 'Park Hyatt Riviera Maya',
-          heroImage: ImagesLink.park_hyatt,
+          heroImage: ImagesLink.park_hyatt, // stay card er image
+          detailHeroImage: ImagesLink.park_top_image, // resort details hero
+          // TODO: rooms/dining/pools/wellness/spa er Park Hyatt-specific data pele ekhane dite hobe
           sections: _tiles(
-            _goldTiles,
+            _editionTiles,
             0,
+            images: _parkHyattTileImages,
             fallback: ImagesLink.park_hyatt,
           ),
         ),
       ],
+      stayAspectRatio: _wideStayRatio,
       experiencesTitle: 'Programs',
       experiences: _goldPrograms,
       explore: _explore,
@@ -281,6 +309,7 @@ class EventCatalog {
           ),
         ),
       ],
+      stayAspectRatio: _wideStayRatio,
       experiencesTitle: 'Programs',
       experiences: _blueTiles,
       explore: _blueExplore,

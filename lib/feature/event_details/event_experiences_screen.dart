@@ -53,7 +53,7 @@ class EventExperiencesScreen extends GetView<EventDetailsController> {
                         child: ImageTileCard(
                           image: stay.heroImage,
                           label: stay.name,
-                          aspectRatio: _fullRatio,
+                          aspectRatio: e.stayAspectRatio,
                           onTap: () => controller.onResortTap(stay),
                         ),
                       ),
