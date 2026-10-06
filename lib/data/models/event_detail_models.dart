@@ -50,6 +50,9 @@ class EventDetailModel {
   final List<String> highlights;
   final List<String> about;
   final List<ResortModel> stays;
+
+  /// Experiences screen e section er nam (Gold e "Programs")
+  final String experiencesTitle;
   final List<ImageTile> experiences;
   final List<ImageTile> explore;
 
@@ -61,6 +64,7 @@ class EventDetailModel {
     required this.highlights,
     required this.about,
     required this.stays,
+    this.experiencesTitle = 'Experiences',
     required this.experiences,
     required this.explore,
   });

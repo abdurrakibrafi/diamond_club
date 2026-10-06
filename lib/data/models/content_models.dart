@@ -1,3 +1,10 @@
+/// Explore screen er card tap korle kothay jabe
+enum ServiceTarget {
+  none,
+  passoverEvents, // Events tab e jabe
+  casaNizuc, // Casa Nizuc Resort Details e jabe
+}
+
 class ServiceModel {
   final String title;
   final String subtitle;
@@ -6,6 +13,7 @@ class ServiceModel {
   final bool leftAligned;
   final bool bottomCentered;
   final bool bottomGradientOnly;
+  final ServiceTarget target;
 
   ServiceModel({
     required this.title,
@@ -15,6 +23,7 @@ class ServiceModel {
     this.leftAligned = false,
     this.bottomCentered = false,
     this.bottomGradientOnly = false,
+    this.target = ServiceTarget.none,
   });
 }
 

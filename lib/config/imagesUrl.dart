@@ -141,4 +141,9 @@ class ImagesLink{
   static const String spa_3 = 'assets/images/spa_3.png';
   static const String spa_4 = 'assets/images/spa_4.png';
 
+  //diamond
+  static const String diamond_entertainment = 'assets/images/diamond_entertainment.png';
+  static const String park_hyatt = 'assets/images/park_hyatt.png';
+  static const String waldorf_astoria = 'assets/images/waldorf_astoria.png';
+
 }

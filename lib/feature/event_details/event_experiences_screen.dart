@@ -57,7 +57,7 @@ class EventExperiencesScreen extends GetView<EventDetailsController> {
                           onTap: () => controller.onResortTap(stay),
                         ),
                       ),
-                    const SectionTitle('Experiences'),
+                    SectionTitle(e.experiencesTitle),
                     ..._experiences(e.experiences),
                     const SectionTitle('Explore'),
                     for (final tile in e.explore)

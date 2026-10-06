@@ -62,26 +62,32 @@ class EventCatalog {
     'Gallery',
   ];
 
-  // Gold ar Blue te Figma flow te Spa nei
-  static const List<String> _standardTiles = [
+  // Gold (Waldorf Astoria / Park Hyatt) ar Blue (Casa Nizuc): Figma order
+  static const List<String> _goldTiles = [
     'Rooms & Suits',
-    'Pools & Beach',
     'Dining',
+    'Pools & Beach',
     'Wellness & Fitness',
     'Gallery',
   ];
 
-  /// [images] dile label onujayi sothik image, na dile _pool theke placeholder
+  /// Resort tile gulo toiri kore.
+  /// - [images] te label thakle oi image
+  /// - na thakle [fallback] (resort er nijer image, placeholder)
+  /// - [fallback] o na thakle _pool theke
   static List<ImageTile> _tiles(
       List<String> labels,
       int shift, {
         Map<String, String>? images,
+        String? fallback,
       }) {
     return List.generate(
       labels.length,
           (i) => ImageTile(
         label: labels[i],
-        image: images?[labels[i]] ?? _pool[(i + shift) % _pool.length],
+        image: images?[labels[i]] ??
+            fallback ??
+            _pool[(i + shift) % _pool.length],
       ),
     );
   }
@@ -92,6 +98,30 @@ class EventCatalog {
     ImageTile(label: 'Scholars', image: _pool[5]),
     ImageTile(label: 'Our Chefs', image: _pool[6]),
     ImageTile(label: 'Kosher Supervision', image: _pool[7]),
+  ];
+
+  /// Gold er "Programs" section (Figma order, Spa shoho)
+  static List<ImageTile> get _goldPrograms => [
+    ImageTile(
+      label: 'Entertainment',
+      image: ImagesLink.diamond_entertainment,
+    ),
+    ImageTile(label: 'Kids Program', image: _pool[4]),
+    ImageTile(label: 'Spa', image: ImagesLink.spa),
+    ImageTile(label: 'Kosher Supervision', image: _pool[7]),
+    ImageTile(label: 'Chefs', image: _pool[6]),
+    ImageTile(label: 'Scholars', image: _pool[5]),
+  ];
+
+  /// Blue er "Programs" section (Figma: Entertainment, Kids Program, Scholars)
+  static List<ImageTile> get _blueTiles => [
+    ImageTile(
+      label: 'Entertainment',
+      image: ImagesLink.diamond_entertainment,
+    ),
+    ImageTile(label: 'Kids Program', image: _pool[4]),
+    // TODO: Blue er Scholars er alada image (Figma te robe-pora manush) pele ekhane dite hobe
+    ImageTile(label: 'Scholars', image: _pool[5]),
   ];
 
   static List<ImageTile> get _explore => [
@@ -127,7 +157,7 @@ class EventCatalog {
       stays: [
         ResortModel(
           name: 'The St. Regis Kanai Resort',
-          heroImage: _pool[1], // stay card er image
+          heroImage: ImagesLink.kanai_resort, // stay card er image
           detailHeroImage: ImagesLink.kanai_resort_top, // resort details hero
           sections: _tiles(
             _reserveTiles,
@@ -142,7 +172,7 @@ class EventCatalog {
         ),
         ResortModel(
           name: 'The Edition Resort',
-          heroImage: _pool[2], // stay card er image
+          heroImage: ImagesLink.edition_resort, // stay card er image
           detailHeroImage: ImagesLink.edition_resort_top, // resort details hero
           sections: _tiles(
             _editionTiles,
@@ -180,12 +210,27 @@ class EventCatalog {
       ],
       stays: [
         ResortModel(
-          name: 'The Park Hyatt Resort',
-          heroImage: _pool[5],
-          sections: _tiles(_standardTiles, 2),
+          name: 'Waldorf Astoria Riviera Maya',
+          heroImage: ImagesLink.waldorf_astoria,
+          // TODO: tile image + rooms/dining/pools/wellness data pele ekhane dite hobe
+          sections: _tiles(
+            _goldTiles,
+            0,
+            fallback: ImagesLink.waldorf_astoria,
+          ),
+        ),
+        ResortModel(
+          name: 'Park Hyatt Riviera Maya',
+          heroImage: ImagesLink.park_hyatt,
+          sections: _tiles(
+            _goldTiles,
+            0,
+            fallback: ImagesLink.park_hyatt,
+          ),
         ),
       ],
-      experiences: _experiences,
+      experiencesTitle: 'Programs',
+      experiences: _goldPrograms,
       explore: _explore,
     );
   }
@@ -196,7 +241,7 @@ class EventCatalog {
       title: program.title,
       subtitle: program.subtitle,
       heroImage: program.image,
-      partners: const ['CASA NIZUC', 'PASSOVER 2027'],
+      partners: const ['CASA NIZUC', 'MARRIOTT BONVOY'],
       highlights: const [
         'Full Diamond Club Passover experience',
         'Beautiful resort & excellent dining',
@@ -209,12 +254,20 @@ class EventCatalog {
       ],
       stays: [
         ResortModel(
-          name: 'Casa Nizuc Resort & Spa',
-          heroImage: _pool[6],
-          sections: _tiles(_standardTiles, 5),
+          name: 'Casa Nizuc',
+          // placeholder: Casa Nizuc tower image (Events card er image). Alada image pele ekhane dite hobe
+          heroImage: program.image,
+          sections: _tiles(
+            _goldTiles,
+            0,
+            fallback: program.image,
+          ),
         ),
       ],
-      experiences: _experiences,
+      experiencesTitle: 'Programs',
+      experiences: _blueTiles,
+      // TODO: Figma te Explore e Attractions er sathe Beach Club ar La Aldea o ache.
+      // Oi duto er image + screen pele add korbo.
       explore: _explore,
     );
   }

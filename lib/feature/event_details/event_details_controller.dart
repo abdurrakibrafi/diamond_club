@@ -32,11 +32,14 @@ class EventDetailsController extends GetxController {
       case 'Scholars':
         Get.toNamed(AppRoutes.SCHOLARS);
         break;
+      case 'Spa':
+        Get.toNamed(AppRoutes.SPA);
+        break;
       case 'Attractions':
         Get.toNamed(AppRoutes.ATTRACTIONS);
         break;
       default:
-      // TODO: Our Chefs, Kosher Supervision
+      // TODO: Our Chefs / Chefs, Kosher Supervision
         debugPrint('Tapped: ${tile.label}');
     }
   }
