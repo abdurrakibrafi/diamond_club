@@ -146,4 +146,14 @@ class ImagesLink{
   static const String park_hyatt = 'assets/images/park_hyatt.png';
   static const String waldorf_astoria = 'assets/images/waldorf_astoria.png';
 
+  //
+  static const String nizuc_blue_club = 'assets/images/nizuc_blue_club.png';
+  static const String nizuc_diing = 'assets/images/nizuc_diing.png';
+  static const String nizuc_gallery = 'assets/images/nizuc_gallery.png';
+  static const String nizuc_la_aldea = 'assets/images/nizuc_la_aldea.png';
+  static const String nizuc_poolBeach = 'assets/images/nizuc_pool&beach.png';
+  static const String nizuc_roomSuits = 'assets/images/nizuc_room&suits.png';
+  static const String nizuc_scholars = 'assets/images/nizuc_scholars.png';
+  static const String nizuc_wellness = 'assets/images/nizuc_wellness.png';
+
 }

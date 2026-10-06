@@ -2,7 +2,7 @@ import 'package:diamond_club/data/event_catalog.dart';
 import 'package:diamond_club/data/models/content_models.dart';
 import 'package:diamond_club/data/models/event_detail_models.dart';
 import 'package:diamond_club/routes/routes.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class EventDetailsController extends GetxController {
@@ -39,8 +39,23 @@ class EventDetailsController extends GetxController {
         Get.toNamed(AppRoutes.ATTRACTIONS);
         break;
       default:
-      // TODO: Our Chefs / Chefs, Kosher Supervision
-        debugPrint('Tapped: ${tile.label}');
+      // Our Chefs / Chefs, Kosher Supervision, Beach Club, La Aldea
+        _showComingSoon();
     }
+  }
+
+  void _showComingSoon() {
+    Get.closeAllSnackbars();
+
+    Get.snackbar(
+      'Coming Soon',
+      'This section will be available soon.',
+      snackPosition: SnackPosition.BOTTOM,
+      margin: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+      borderRadius: 12,
+      backgroundColor: const Color(0xFF1A1A1A),
+      colorText: Colors.white,
+      duration: const Duration(seconds: 2),
+    );
   }
 }

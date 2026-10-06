@@ -42,6 +42,15 @@ class EventCatalog {
     'Gallery': ImagesLink.edi_gallery,
   };
 
+  /// Casa Nizuc er tile image (label -> image)
+  static const Map<String, String> _nizucTileImages = {
+    'Rooms & Suits': ImagesLink.nizuc_roomSuits,
+    'Dining': ImagesLink.nizuc_diing,
+    'Pools & Beach': ImagesLink.nizuc_poolBeach,
+    'Wellness & Fitness': ImagesLink.nizuc_wellness,
+    'Gallery': ImagesLink.nizuc_gallery,
+  };
+
   // St. Regis: Spa Wellness er pore (Figma order)
   static const List<String> _reserveTiles = [
     'Rooms & Suits',
@@ -120,12 +129,18 @@ class EventCatalog {
       image: ImagesLink.diamond_entertainment,
     ),
     ImageTile(label: 'Kids Program', image: _pool[4]),
-    // TODO: Blue er Scholars er alada image (Figma te robe-pora manush) pele ekhane dite hobe
-    ImageTile(label: 'Scholars', image: _pool[5]),
+    ImageTile(label: 'Scholars', image: ImagesLink.nizuc_scholars),
   ];
 
   static List<ImageTile> get _explore => [
     ImageTile(label: 'Attractions', image: _pool[8]),
+  ];
+
+  /// Blue er "Explore" section (Figma: Attractions, Beach Club, La Aldea)
+  static List<ImageTile> get _blueExplore => [
+    ImageTile(label: 'Attractions', image: _pool[8]),
+    ImageTile(label: 'Beach Club', image: ImagesLink.nizuc_blue_club),
+    ImageTile(label: 'La Aldea', image: ImagesLink.nizuc_la_aldea),
   ];
 
   static EventDetailModel forProgram(ProgramModel? program) {
@@ -255,20 +270,20 @@ class EventCatalog {
       stays: [
         ResortModel(
           name: 'Casa Nizuc',
-          // placeholder: Casa Nizuc tower image (Events card er image). Alada image pele ekhane dite hobe
+          // stay card ar resort details hero: Casa Nizuc tower image (Figma moto)
           heroImage: program.image,
+          // TODO: rooms/dining/pools/wellness er Casa Nizuc-specific data pele ekhane dite hobe
           sections: _tiles(
             _goldTiles,
             0,
+            images: _nizucTileImages,
             fallback: program.image,
           ),
         ),
       ],
       experiencesTitle: 'Programs',
       experiences: _blueTiles,
-      // TODO: Figma te Explore e Attractions er sathe Beach Club ar La Aldea o ache.
-      // Oi duto er image + screen pele add korbo.
-      explore: _explore,
+      explore: _blueExplore,
     );
   }
 }
