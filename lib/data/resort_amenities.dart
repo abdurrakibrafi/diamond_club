@@ -15,19 +15,25 @@ class ResortAmenities {
     ScheduleRow(days: 'Tue, Thu', hours: 'Closed', closed: true),
   ];
 
+  static const List<ScheduleRow> _nizucDiningSchedule = [
+    ScheduleRow(days: 'Everyday', hours: '01:00 PM-11:00 PM'),
+  ];
+
   static RestaurantModel _restaurant(
       String name,
       String cuisine,
       List<String> images, {
         String about = 'Description coming soon.',
+        List<ScheduleRow>? schedule,
+        String dressCode = 'Casual',
       }) {
     return RestaurantModel(
       name: name,
       cuisine: cuisine,
       about: about,
       images: images,
-      schedule: _diningSchedule,
-      dressCode: 'Casual',
+      schedule: schedule ?? _diningSchedule,
+      dressCode: dressCode,
     );
   }
 
@@ -73,6 +79,45 @@ class ResortAmenities {
       'Cremo Ice Cream',
       'Multiple cuisines',
       [ImagesLink.pool_bar],
+    ),
+  ];
+
+  // Casa Nizuc
+  // Aashan er about/schedule/dress code Figma theke, baki restaurant er placeholder
+  static List<RestaurantModel> get nizucDining => [
+    _restaurant(
+      'Mayim',
+      'International',
+      [ImagesLink.nizuc_mayim],
+      schedule: _nizucDiningSchedule,
+    ),
+    _restaurant(
+      'Åshân',
+      'Steakhouse',
+      [ImagesLink.nizuc_ashan],
+      about:
+      'The Temple of Taste. Experience premium steaks with perfect texture and smoky flavors in a natural Eden. Nature and cuisine intertwine here for an unforgettable sensory journey. Enjoy to the last bite!',
+      schedule: _nizucDiningSchedule,
+      dressCode: 'Formal',
+    ),
+    _restaurant(
+      'Zait',
+      'Mediterranean',
+      [ImagesLink.nizuc_zait],
+      schedule: _nizucDiningSchedule,
+    ),
+    _restaurant(
+      'Noam',
+      'Coffee House',
+      [ImagesLink.nizuc_noam],
+      schedule: _nizucDiningSchedule,
+    ),
+    // TODO: Ofek Rooftop er alada photo pele ekhane dite hobe (ekhon Noam er image)
+    _restaurant(
+      'Ofek Rooftop',
+      'Coffee House',
+      [ImagesLink.nizuc_noam],
+      schedule: _nizucDiningSchedule,
     ),
   ];
 
@@ -141,6 +186,33 @@ class ResortAmenities {
     _pool('Lagoon Pool', 'Outdoor', [ImagesLink.lagoon_pool]),
   ];
 
+  // Casa Nizuc: prottek pool er details e nijer image prothome, tarpor baki 3 ta
+  static List<PoolModel> get nizucPools {
+    const infinity = ImagesLink.nizuc_infinity_pool;
+    const beaches = ImagesLink.nizuc_beaches;
+    const poolBar = ImagesLink.nizuc_pool_bar;
+    const cabanas = ImagesLink.nizuc_private_caanas;
+
+    return [
+      _pool(
+        'Ocean Front Infinity Pool',
+        'Beach',
+        [infinity, beaches, poolBar, cabanas],
+      ),
+      _pool(
+        'Diamond Exclusive Beaches',
+        'Beach',
+        [beaches, infinity, poolBar, cabanas],
+      ),
+      _pool('Pool Bar', 'Pool', [poolBar, infinity, beaches, cabanas]),
+      _pool(
+        'Private Cabanas',
+        'Beach',
+        [cabanas, infinity, beaches, poolBar],
+      ),
+    ];
+  }
+
   // ======================================================================
   // WELLNESS & FITNESS
   // ======================================================================
@@ -156,6 +228,7 @@ class ResortAmenities {
       String image, {
         String location = 'Indoor',
         String? about,
+        String hours = '09:00 AM-07:00 PM',
       }) {
     return WellnessItem(
       title: title,
@@ -167,8 +240,8 @@ class ResortAmenities {
         locationDetail: location,
         about: about ?? description,
         images: [image],
-        schedule: const [
-          ScheduleRow(days: 'Mon-Sun', hours: '09:00 AM-07:00 PM'),
+        schedule: [
+          ScheduleRow(days: 'Mon-Sun', hours: hours),
         ],
       ),
     );
@@ -249,5 +322,68 @@ class ResortAmenities {
       ],
     ),
     WellnessSection(title: 'Fitness Center', items: [_athleticClub]),
+  ];
+
+  // Casa Nizuc. Massages er text/schedule/location Figma theke,
+  // baki description gulo Figma te kata chilo tai nijer moto complete kora (placeholder).
+  static List<WellnessSection> get nizucWellness => [
+    WellnessSection(
+      title: 'The Spa',
+      items: [
+        _item(
+          'Facials',
+          'Using carefully curated, prestige skincare and technology, our experts tailor each facial to your skin.',
+          ImagesLink.nizuc_facials,
+        ),
+        _item(
+          'Massages',
+          'Deeply relaxing from head to toe, our range of massages are inspired by local traditions.',
+          ImagesLink.nizuc_massages,
+          location: 'Beach',
+          hours: '8:00 AM-11:00 PM',
+        ),
+        _item(
+          'Steam Room',
+          'Detoxify, relax, and rejuvenate as the soothing steam restores your skin and spirit.',
+          ImagesLink.nizuc_steam_room,
+        ),
+        _item(
+          'Body treatments',
+          'Our body rituals offer a journey of renewal through time-honored techniques and natural ingredients.',
+          ImagesLink.nizuc_body_treatments,
+        ),
+      ],
+    ),
+    WellnessSection(
+      title: 'Wellness Deck',
+      items: [
+        _item('Salt & Soul Yoga', _classDesc, ImagesLink.nizuc_soul_yoga,
+            location: 'Beach'),
+        _item(
+          'Rituals',
+          'Drawn from ancient traditions, our spa rituals are designed to restore balance and calm.',
+          ImagesLink.nizuc_rituals,
+        ),
+        // TODO: Meditation er Casa Nizuc-specific photo pele ekhane dite hobe
+        _item('Meditation', _classDesc, ImagesLink.meditation,
+            location: 'Beach'),
+      ],
+    ),
+    WellnessSection(
+      title: 'Fitness Center',
+      items: [
+        _item(
+          'Fitness with Haya',
+          'Stay active with our daily fitness classes. Challenge your body with guided workouts.',
+          ImagesLink.nizuc_with_haya,
+        ),
+        _item(
+          'Floating Core Workout',
+          'Engage in a unique pool-based workout with stunning views, built to challenge your core.',
+          ImagesLink.nizuc_core_workout,
+          location: 'Pool',
+        ),
+      ],
+    ),
   ];
 }

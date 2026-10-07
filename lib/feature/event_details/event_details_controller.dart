@@ -30,7 +30,8 @@ class EventDetailsController extends GetxController {
         Get.toNamed(AppRoutes.KIDSPROGRAM);
         break;
       case 'Scholars':
-        Get.toNamed(AppRoutes.SCHOLARS);
+      // event.scholars null hole default scholars dekhabe
+        Get.toNamed(AppRoutes.SCHOLARS, arguments: event.scholars);
         break;
       case 'Spa':
         Get.toNamed(AppRoutes.SPA);

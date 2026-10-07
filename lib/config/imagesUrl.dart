@@ -155,6 +155,32 @@ class ImagesLink{
   static const String nizuc_roomSuits = 'assets/images/nizuc_room&suits.png';
   static const String nizuc_scholars = 'assets/images/nizuc_scholars.png';
   static const String nizuc_wellness = 'assets/images/nizuc_wellness.png';
+  static const String hajioff = 'assets/images/hajioff.png';
+  static const String nizuc_ashan = 'assets/images/nizuc_ashan.png';
+  static const String nizuc_bathroom_1 = 'assets/images/nizuc_bathroom_1.png';
+  static const String nizuc_bathroom_2 = 'assets/images/nizuc_bathroom_2.png';
+  static const String nizuc_beaches = 'assets/images/nizuc_beaches.png';
+  static const String nizuc_bedroom_1 = 'assets/images/nizuc_bedroom_1.png';
+  static const String nizuc_bedroom_2 = 'assets/images/nizuc_bedroom_2.png';
+  static const String nizuc_body_treatments = 'assets/images/nizuc_body_treatments.png';
+  static const String nizuc_core_workout = 'assets/images/nizuc_core_workout.png';
+  static const String nizuc_deluxe_room = 'assets/images/nizuc_deluxe_room.png';
+  static const String nizuc_facials = 'assets/images/nizuc_facials.png';
+  static const String nizuc_infinity_pool = 'assets/images/nizuc_infinity_pool.png';
+  static const String nizuc_junior_room = 'assets/images/nizuc_junior_room.png';
+  static const String nizuc_massages = 'assets/images/nizuc_massages.png';
+  static const String nizuc_master_room = 'assets/images/nizuc_master_room.png';
+  static const String nizuc_mayim = 'assets/images/nizuc_mayim.png';
+  static const String nizuc_noam = 'assets/images/nizuc_noam.png';
+  static const String nizuc_pool_bar = 'assets/images/nizuc_pool_bar.png';
+  static const String nizuc_private_caanas = 'assets/images/nizuc_private_caanas.png';
+  static const String nizuc_rituals = 'assets/images/nizuc_rituals.png';
+  static const String nizuc_room = 'assets/images/nizuc_room.png';
+  static const String nizuc_soul_yoga = 'assets/images/nizuc_soul_yoga.png';
+  static const String nizuc_steam_room = 'assets/images/nizuc_steam_room.png';
+  static const String nizuc_tarrace = 'assets/images/nizuc_tarrace.png';
+  static const String nizuc_zait = 'assets/images/nizuc_zait.png';
+  static const String nizuc_with_haya = 'assets/images/nizuc_with_haya.png';
 
   //waldorf
   static const String waldorf_dining = 'assets/images/waldorf_dining.png';

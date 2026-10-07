@@ -4,14 +4,41 @@ import 'package:diamond_club/routes/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-/// Screen 1: Scholars list
+/// Screen 1: Scholars list (event onujayi alada)
 class ScholarsController extends GetxController {
-  final List<ScholarItem> items = PeoplePlacesData.scholars;
+  late final List<ScholarItem> items = Get.arguments is List<ScholarItem>
+      ? Get.arguments as List<ScholarItem>
+      : PeoplePlacesData.scholars;
 
   void onItemTap(int index) {
+    final item = items[index];
+
+    if (item.comingSoon) {
+      _showComingSoon();
+      return;
+    }
+
+    // Details slider e shudhu real scholar gulo
+    final real = items.where((i) => !i.comingSoon).toList();
+
     Get.toNamed(
       AppRoutes.SCHOLARDETAILS,
-      arguments: {'items': items, 'index': index},
+      arguments: {'items': real, 'index': real.indexOf(item)},
+    );
+  }
+
+  void _showComingSoon() {
+    Get.closeAllSnackbars();
+
+    Get.snackbar(
+      'Coming Soon',
+      'Speaker details will be available soon.',
+      snackPosition: SnackPosition.BOTTOM,
+      margin: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+      borderRadius: 12,
+      backgroundColor: const Color(0xFF1A1A1A),
+      colorText: Colors.white,
+      duration: const Duration(seconds: 2),
     );
   }
 }

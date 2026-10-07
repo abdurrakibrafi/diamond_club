@@ -1,5 +1,6 @@
 import 'package:diamond_club/data/models/amenity_models.dart';
 import 'package:diamond_club/data/models/dining_models.dart';
+import 'package:diamond_club/data/models/people_places_models.dart';
 import 'package:diamond_club/data/models/room_models.dart';
 
 class ImageTile {
@@ -60,6 +61,9 @@ class EventDetailModel {
   final List<ImageTile> experiences;
   final List<ImageTile> explore;
 
+  /// Ei event er scholars. Null hole default scholars dekhabe.
+  final List<ScholarItem>? scholars;
+
   EventDetailModel({
     required this.title,
     required this.subtitle,
@@ -72,5 +76,6 @@ class EventDetailModel {
     this.experiencesTitle = 'Experiences',
     required this.experiences,
     required this.explore,
+    this.scholars,
   });
 }

@@ -1,6 +1,7 @@
 import 'package:diamond_club/feature/dining/dining_bindings.dart';
 import 'package:diamond_club/feature/dining/dining_screen.dart';
 import 'package:diamond_club/feature/dining/restaurant_details_screen.dart';
+import 'package:diamond_club/feature/dining/restaurant_gallery_screen.dart';
 import 'package:diamond_club/feature/event_details/event_details_binding.dart';
 import 'package:diamond_club/feature/event_details/event_details_screen.dart';
 import 'package:diamond_club/feature/event_details/event_experiences_screen.dart';
@@ -54,6 +55,7 @@ final List<GetPage> routes =[
   GetPage(name: AppRoutes.ROOMPREVIEW, page: () => const RoomPreviewScreen(), binding: RoomPreviewBinding(),),
   GetPage(name: AppRoutes.DINING, page: () => const DiningScreen(), binding: DiningBinding(),),
   GetPage(name: AppRoutes.RESTAURANTDETAILS, page: () => const RestaurantDetailsScreen(), binding: RestaurantDetailsBinding(),),
+  GetPage(name: AppRoutes.RESTAURANTGALLERY, page: () => const RestaurantGalleryScreen(), binding: RestaurantGalleryBinding(),),
   GetPage(name: AppRoutes.POOLS, page: () => const PoolsScreen(), binding: PoolsBinding(),),
   GetPage(name: AppRoutes.POOLDETAILS, page: () => const PoolDetailsScreen(), binding: PoolDetailsBinding(),),
   GetPage(name: AppRoutes.WELLNESS, page: () => const WellnessScreen(), binding: WellnessBinding(),),
@@ -84,6 +86,7 @@ class AppRoutes {
   static const String ROOMPREVIEW = '/room-preview';
   static const String DINING = '/dining';
   static const String RESTAURANTDETAILS = '/restaurant-details';
+  static const String RESTAURANTGALLERY = '/restaurant-gallery';
   static const String POOLS = '/pools';
   static const String POOLDETAILS = '/pool-details';
   static const String WELLNESS = '/wellness';

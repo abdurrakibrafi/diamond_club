@@ -21,10 +21,9 @@ class ScholarCard extends StatelessWidget {
   final VoidCallback? onTap;
 
   static const Color gold = Color(0xFFF2CC5A);
-  static const double avatarSize = 132;
-  static const double photoSize = 128; // photo-r size
-  static const double topGap = 4;     // upore gold-er thickness
-  static const double sideGap = (avatarSize - photoSize) / 2; // pashe gold-er thickness (6)
+  static const double avatarSize = 120;
+
+  bool get _isPlaceholder => item.comingSoon || item.image.isEmpty;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +41,7 @@ class ScholarCard extends StatelessWidget {
             child: Container(
               width: double.infinity,
               height: expanded ? double.infinity : null,
-              padding: const EdgeInsets.fromLTRB(16, radius + 16, 16, 16),
+              padding: const EdgeInsets.fromLTRB(16, radius + 14, 16, 16),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),
@@ -55,8 +54,8 @@ class ScholarCard extends StatelessWidget {
                     item.name.toUpperCase(),
                     textAlign: TextAlign.center,
                     style: AppText.sans(
-                      size: 16,
-                      weight: FontWeight.w600,
+                      size: 14,
+                      weight: FontWeight.w700,
                       color: DcColors.textDark,
                       letterSpacing: 0.3,
                     ),
@@ -69,7 +68,7 @@ class ScholarCard extends StatelessWidget {
                           item.detail,
                           textAlign: TextAlign.center,
                           style: AppText.sans(
-                            size: 14,
+                            size: 13,
                             color: DcColors.textDark,
                             height: 1.5,
                           ),
@@ -83,7 +82,7 @@ class ScholarCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
                       style: AppText.sans(
-                        size: 14,
+                        size: 13,
                         color: DcColors.textGrey,
                         height: 1.45,
                       ),
@@ -94,16 +93,16 @@ class ScholarCard extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          'See details',
+                          item.comingSoon ? 'Coming soon' : 'See details',
                           style: AppText.sans(
-                            size: 14,
-                            weight: FontWeight.w500,
+                            size: 13,
+                            weight: FontWeight.w600,
                             color: DcColors.textDark,
                           ),
                         ),
                         const Icon(
                           Icons.chevron_right,
-                          size: 22,
+                          size: 18,
                           color: DcColors.textDark,
                         ),
                       ],
@@ -113,33 +112,39 @@ class ScholarCard extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(
-            width: avatarSize,
-            height: avatarSize,
-            child: Stack(
-              children: [
-                // Gold layer
-                Container(
-                  width: avatarSize,
-                  height: avatarSize,
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: gold,
-                  ),
-                ),
-                // Photo
-                Positioned(
-                  top: topGap,
-                  left: sideGap,
-                  right: sideGap,
-                  bottom: avatarSize - topGap - photoSize,
-                  child: ClipOval(child: AppImage(item.image)),
-                ),
-              ],
-            ),
-          ),
+          _avatar(),
         ],
       ),
+    );
+  }
+
+  Widget _avatar() {
+    if (_isPlaceholder) {
+      return Container(
+        width: avatarSize,
+        height: avatarSize,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: const Color(0xFFE6EEFB),
+          border: Border.all(color: gold, width: 3),
+        ),
+        child: const Icon(
+          Icons.person,
+          size: 84,
+          color: Color(0xFF4A97FF),
+        ),
+      );
+    }
+
+    return Container(
+      width: avatarSize,
+      height: avatarSize,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: Colors.white,
+        border: Border.all(color: gold, width: 3),
+      ),
+      child: ClipOval(child: AppImage(item.image)),
     );
   }
 }

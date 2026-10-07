@@ -16,3 +16,12 @@ class RestaurantDetailsBinding extends Bindings {
     );
   }
 }
+
+class RestaurantGalleryBinding extends Bindings {
+  @override
+  void dependencies() {
+    Get.lazyPut<RestaurantGalleryController>(
+          () => RestaurantGalleryController(),
+    );
+  }
+}

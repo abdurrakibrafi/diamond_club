@@ -214,7 +214,103 @@ class RoomData {
   ];
 
   // ======================================================================
-  // DEFAULT (Park Hyatt, Casa Nizuc: jotokkhon real image na ashe, placeholder)
+  // CASA NIZUC
+  // ======================================================================
+  static const List<String> _nizucRoomPhotos = [
+    ImagesLink.nizuc_deluxe_room,
+    ImagesLink.nizuc_junior_room,
+    ImagesLink.nizuc_room,
+    ImagesLink.nizuc_master_room,
+  ];
+
+  static const String _nizucAbout =
+      '1 King or 2 Queen Beds – Rollaway Bed Available upon request, Private Balcony with Soaking Tub, Sea Bed';
+
+  /// [index] = room er position. Nijer room image prothome (list er thumbnail),
+  /// tarpor baki room, tarpor bedroom. Casa Nizuc e Kitchen category nei.
+  static List<RoomImage> _nizucImages(int index) {
+    final own = _nizucRoomPhotos[index];
+
+    return _gallery(
+      overview: [
+        own,
+        ..._nizucRoomPhotos.where((p) => p != own),
+        ImagesLink.nizuc_bedroom_1,
+        ImagesLink.nizuc_bedroom_2,
+      ],
+      bedroom: const [
+        ImagesLink.nizuc_bedroom_1,
+        ImagesLink.nizuc_bedroom_2,
+      ],
+      terrace: const [ImagesLink.nizuc_tarrace],
+      bathroom: const [
+        ImagesLink.nizuc_bathroom_1,
+        ImagesLink.nizuc_bathroom_2,
+      ],
+      kitchen: const [],
+    );
+  }
+
+  // TODO: API theke ashbe. Master Room er size Figma theke, baki room er size placeholder.
+  static List<RoomModel> get nizucRooms => [
+    RoomModel(
+      name: 'Deluxe Room',
+      beds: '1 King or 2 Queen Beds',
+      view: 'Ocean View',
+      sqFt: '540 Sq Ft.',
+      sqM: '50.2 Sq M.',
+      about: _nizucAbout,
+      images: _nizucImages(0),
+      bedsAndBedding: _bedding,
+      beddingNote: '*Rollaway Bed Available upon Request',
+      roomFeatures: _roomFeatures,
+      bathFeatures: _bathFeatures,
+    ),
+    RoomModel(
+      name: 'Junior Room',
+      beds: '1 King or 2 Queen Beds',
+      view: 'Ocean View',
+      sqFt: '600 Sq Ft.',
+      sqM: '55.7 Sq M.',
+      about: _nizucAbout,
+      images: _nizucImages(1),
+      bedsAndBedding: _bedding,
+      beddingNote: '*Rollaway Bed Available upon Request',
+      roomFeatures: _roomFeatures,
+      bathFeatures: _bathFeatures,
+    ),
+    RoomModel(
+      name: 'Nizuc',
+      beds: '2 Bedroom',
+      view: 'Ocean View',
+      sqFt: '1,100 Sq Ft.',
+      sqM: '102 Sq M.',
+      about: '2 Bedroom Suite – Private Balcony with Soaking Tub, Sea Bed',
+      images: _nizucImages(2),
+      bedsAndBedding: const [
+        '2 Bedroom Suite',
+        'Duvet and Frette luxury linens',
+      ],
+      roomFeatures: _roomFeatures,
+      bathFeatures: _bathFeatures,
+    ),
+    RoomModel(
+      name: 'Master Room',
+      beds: '1 King Bedroom',
+      view: 'Ocean View',
+      sqFt: '675 Sq Ft.',
+      sqM: '62.7 Sq M.',
+      about: _nizucAbout,
+      images: _nizucImages(3),
+      bedsAndBedding: _bedding,
+      beddingNote: '*Rollaway Bed Available upon Request',
+      roomFeatures: _roomFeatures,
+      bathFeatures: _bathFeatures,
+    ),
+  ];
+
+  // ======================================================================
+  // DEFAULT (Park Hyatt, Waldorf: jotokkhon real image na ashe, placeholder)
   // ======================================================================
   static const List<String> _pool = [
     ImagesLink.exploreHero,

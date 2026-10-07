@@ -28,13 +28,13 @@ class RoomDetailsScreen extends GetView<RoomDetailsController> {
                 child: Text(
                   room.name,
                   style: AppText.sans(
-                    size: 24,
+                    size: 20,
                     weight: FontWeight.w700,
                     color: DcColors.textDark,
                   ),
                 ),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 8),
               _specsRow(),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -48,8 +48,8 @@ class RoomDetailsScreen extends GetView<RoomDetailsController> {
                     Text(
                       'About ${room.name}',
                       style: AppText.sans(
-                        size: 16,
-                        weight: FontWeight.w500,
+                        size: 14,
+                        weight: FontWeight.w700,
                         color: DcColors.textDark,
                       ),
                     ),
@@ -57,7 +57,7 @@ class RoomDetailsScreen extends GetView<RoomDetailsController> {
                     Text(
                       room.about,
                       style: AppText.sans(
-                        size: 14,
+                        size: 12,
                         color: DcColors.textDark,
                         height: 1.5,
                       ),
@@ -92,49 +92,54 @@ class RoomDetailsScreen extends GetView<RoomDetailsController> {
     );
   }
 
+  /// Upor-baam ar upor-dan kone radius (Figma: 24), niche sharp
   Widget _mainImage() {
     return SizedBox(
       height: 240,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          Obx(
-                () => AppImage(
-              controller.room.images[controller.selectedIndex.value].image,
-            ),
-          ),
-          Positioned(
-            top: 12,
-            right: 12,
-            child: GestureDetector(
-              onTap: Get.back,
-              child: Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.60),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(Icons.close, color: Colors.white, size: 24),
+      child: ClipRRect(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Obx(
+                  () => AppImage(
+                controller.room.images[controller.selectedIndex.value].image,
               ),
             ),
-          ),
-          Positioned(
-            right: 12,
-            bottom: 12,
-            child: GestureDetector(
-              onTap: controller.onSeeMore,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.60),
-                  borderRadius: BorderRadius.circular(6),
+            Positioned(
+              top: 12,
+              right: 12,
+              child: GestureDetector(
+                onTap: Get.back,
+                child: Container(
+                  width: 30,
+                  height: 30,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF2B2B2B),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.close, color: Colors.white, size: 18),
                 ),
-                child: Text('See more', style: AppText.sans(size: 14)),
               ),
             ),
-          ),
-        ],
+            Positioned(
+              right: 12,
+              bottom: 12,
+              child: GestureDetector(
+                onTap: controller.onSeeMore,
+                child: Container(
+                  padding:
+                  const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.55),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Text('See more', style: AppText.sans(size: 11)),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -179,7 +184,7 @@ class RoomDetailsScreen extends GetView<RoomDetailsController> {
 
   Widget _specsRow() {
     final room = controller.room;
-    final style = AppText.sans(size: 14, color: DcColors.textDark);
+    final style = AppText.sans(size: 12, color: DcColors.textDark);
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -220,13 +225,13 @@ class _FeatureSection extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(icon, size: 24, color: DcColors.textDark),
+              Icon(icon, size: 18, color: DcColors.textDark),
               const SizedBox(width: 8),
               Text(
                 title,
                 style: AppText.sans(
-                  size: 16,
-                  weight: FontWeight.w500,
+                  size: 13,
+                  weight: FontWeight.w600,
                   color: DcColors.textDark,
                 ),
               ),
@@ -238,12 +243,12 @@ class _FeatureSection extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 8),
               child: Row(
                 children: [
-                  const Icon(Icons.done_all, size: 18, color: DcColors.textGrey),
+                  const Icon(Icons.done_all, size: 14, color: DcColors.textGrey),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       item,
-                      style: AppText.sans(size: 13, color: DcColors.textDark),
+                      style: AppText.sans(size: 12, color: DcColors.textDark),
                     ),
                   ),
                 ],
@@ -252,7 +257,7 @@ class _FeatureSection extends StatelessWidget {
           if (note != null)
             Text(
               note!,
-              style: AppText.sans(size: 12, color: DcColors.textGrey),
+              style: AppText.sans(size: 11, color: DcColors.textGrey),
             ),
         ],
       ),

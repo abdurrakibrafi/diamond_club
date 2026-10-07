@@ -1,6 +1,7 @@
 import 'package:diamond_club/config/imagesUrl.dart';
 import 'package:diamond_club/data/models/content_models.dart';
 import 'package:diamond_club/data/models/event_detail_models.dart';
+import 'package:diamond_club/data/people_places_data.dart';
 import 'package:diamond_club/data/resort_amenities.dart';
 import 'package:diamond_club/data/room_data.dart';
 import 'package:diamond_club/data/spa_data.dart';
@@ -300,19 +301,23 @@ class EventCatalog {
           name: 'Casa Nizuc',
           // stay card ar resort details hero: Casa Nizuc tower image (Figma moto)
           heroImage: program.image,
-          // TODO: rooms/dining/pools/wellness er Casa Nizuc-specific data pele ekhane dite hobe
           sections: _tiles(
             _goldTiles,
             0,
             images: _nizucTileImages,
             fallback: program.image,
           ),
+          rooms: RoomData.nizucRooms,
+          dining: ResortAmenities.nizucDining,
+          pools: ResortAmenities.nizucPools,
+          wellness: ResortAmenities.nizucWellness,
         ),
       ],
       stayAspectRatio: _wideStayRatio,
       experiencesTitle: 'Programs',
       experiences: _blueTiles,
       explore: _blueExplore,
+      scholars: PeoplePlacesData.nizucScholars,
     );
   }
 }

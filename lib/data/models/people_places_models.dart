@@ -2,13 +2,15 @@ class ScholarItem {
   final String name;
   final String summary; // list e dekhabe
   final String detail; // details card e dekhabe
-  final String image;
+  final String image; // khali hole placeholder avatar dekhabe
+  final bool comingSoon;
 
   ScholarItem({
     required this.name,
     required this.summary,
     required this.detail,
-    required this.image,
+    this.image = '',
+    this.comingSoon = false,
   });
 }
 

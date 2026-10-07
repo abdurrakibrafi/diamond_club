@@ -12,6 +12,7 @@ class PeoplePlacesData {
     ImagesLink.serviceWeddings,
   ];
 
+  // Diamond Club Reserve (default)
   // TODO: API theke ashbe
   static List<ScholarItem> get scholars => [
     ScholarItem(
@@ -29,6 +30,25 @@ class PeoplePlacesData {
       detail:
       'With 17 years of experience as a chazzan and Ba\'al Koreh in South Florida, Michael Mizrahi has earned a reputation for inspiring, heartfelt prayer leadership.',
       image: ImagesLink.mizrahi,
+    ),
+  ];
+
+  // Diamond Blue (Casa Nizuc)
+  static const String _hajioffBio =
+      'Rabbi Lawrence Hajioff grew up in London, England. After graduating with honors in political science from University of Manchester, he worked for MTV in news production and won a national competition to become “Jewish Stand-Up Comedian of the Year.” After deciding to pursue a career as a rabbi, Hajioff studied in Israel and then Monsey, New York, where he received his rabbinical smicha ordination.';
+
+  static List<ScholarItem> get nizucScholars => [
+    ScholarItem(
+      name: 'Rabbi Lawrence Hajioff',
+      summary: _hajioffBio,
+      detail: _hajioffBio,
+      image: ImagesLink.hajioff,
+    ),
+    ScholarItem(
+      name: 'Speaker to be announced',
+      summary: 'Details coming soon',
+      detail: 'Details coming soon',
+      comingSoon: true,
     ),
   ];
 
@@ -69,6 +89,35 @@ class PeoplePlacesData {
       'A spectacular eco-archaeological park that celebrates Mexican culture and nature, with underground rivers, shows, and wildlife.',
       image: ImagesLink.xcaret_park,
       mapQuery: 'Xcaret Park',
+    ),
+    // ---- Placeholder (nam, text, photo sob pending) ----
+    AttractionItem(
+      title: 'Tulum Ruins',
+      summary: 'Clifftop Mayan ruins overlooking the Caribbean Sea.',
+      detail: 'Clifftop Mayan ruins overlooking the Caribbean Sea.',
+      image: _pool[0],
+      mapQuery: 'Tulum Archaeological Zone',
+    ),
+    AttractionItem(
+      title: 'Xel-Há Park',
+      summary: 'A natural aquarium for snorkeling, swimming and relaxing.',
+      detail: 'A natural aquarium for snorkeling, swimming and relaxing.',
+      image: _pool[1],
+      mapQuery: 'Xel-Ha Park',
+    ),
+    AttractionItem(
+      title: 'Isla Mujeres',
+      summary: 'A laid-back island with beautiful beaches and clear water.',
+      detail: 'A laid-back island with beautiful beaches and clear water.',
+      image: _pool[2],
+      mapQuery: 'Isla Mujeres',
+    ),
+    AttractionItem(
+      title: 'Cenote Ik Kil',
+      summary: 'A famous sacred cenote with hanging vines and clear water.',
+      detail: 'A famous sacred cenote with hanging vines and clear water.',
+      image: _pool[3],
+      mapQuery: 'Cenote Ik Kil',
     ),
   ];
 }
