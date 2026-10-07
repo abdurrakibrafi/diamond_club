@@ -44,8 +44,9 @@ class ScholarDetailsScreen extends GetView<ScholarDetailsController> {
               Expanded(
                 child: LayoutBuilder(
                   builder: (context, constraints) {
+                    // 1) avatar boro hoise tai height ektu barano
                     final cardHeight = (constraints.maxHeight - 60)
-                        .clamp(320.0, 460.0)
+                        .clamp(340.0, 480.0)
                         .toDouble();
 
                     return Center(
@@ -67,6 +68,8 @@ class ScholarDetailsScreen extends GetView<ScholarDetailsController> {
                                   child: ScholarCard(
                                     item: c.items[i],
                                     expanded: true,
+                                    // 2) details e image 160
+                                    avatarSize: 160,
                                   ),
                                 );
                               },

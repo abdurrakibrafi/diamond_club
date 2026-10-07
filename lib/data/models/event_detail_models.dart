@@ -52,6 +52,11 @@ class EventDetailModel {
   final List<String> about;
   final List<ResortModel> stays;
 
+  /// Experiences screen er heading. Null hole [title] / [subtitle] i dekhabe.
+  /// (Gold: "Diamond Club Production", Blue: "Diamond Club Blue", Figma moto)
+  final String? experiencesScreenTitle;
+  final String? experiencesScreenSubtitle;
+
   /// "Where you'll stay" card er ratio (width / height).
   /// Reserve: 257/116, Gold ar Blue: 339/173 (Figma)
   final double stayAspectRatio;
@@ -72,10 +77,15 @@ class EventDetailModel {
     required this.highlights,
     required this.about,
     required this.stays,
+    this.experiencesScreenTitle,
+    this.experiencesScreenSubtitle,
     this.stayAspectRatio = 257 / 116,
     this.experiencesTitle = 'Experiences',
     required this.experiences,
     required this.explore,
     this.scholars,
   });
+
+  String get screenTitle => experiencesScreenTitle ?? title;
+  String get screenSubtitle => experiencesScreenSubtitle ?? subtitle;
 }

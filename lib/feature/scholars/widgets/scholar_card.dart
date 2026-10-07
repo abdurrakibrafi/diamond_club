@@ -10,6 +10,7 @@ class ScholarCard extends StatelessWidget {
     required this.item,
     this.expanded = false,
     this.onTap,
+    this.avatarSize = 120,
   });
 
   final ScholarItem item;
@@ -20,14 +21,16 @@ class ScholarCard extends StatelessWidget {
   /// null na hole list mode: text truncate + "See details >"
   final VoidCallback? onTap;
 
+  /// list e 120, details e 160
+  final double avatarSize;
+
   static const Color gold = Color(0xFFF2CC5A);
-  static const double avatarSize = 120;
 
   bool get _isPlaceholder => item.comingSoon || item.image.isEmpty;
 
   @override
   Widget build(BuildContext context) {
-    const radius = avatarSize / 2;
+    final radius = avatarSize / 2;
     final isList = onTap != null;
 
     return GestureDetector(
@@ -37,11 +40,11 @@ class ScholarCard extends StatelessWidget {
         alignment: Alignment.topCenter,
         children: [
           Padding(
-            padding: const EdgeInsets.only(top: radius),
+            padding: EdgeInsets.only(top: radius),
             child: Container(
               width: double.infinity,
               height: expanded ? double.infinity : null,
-              padding: const EdgeInsets.fromLTRB(16, radius + 14, 16, 16),
+              padding: EdgeInsets.fromLTRB(16, radius + 14, 16, 16),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),
@@ -118,33 +121,39 @@ class ScholarCard extends StatelessWidget {
     );
   }
 
+  /// Yellow circle (full size) + photo circle (choto) bottom e lagano.
+  /// Fole yellow ongsho top e mota crescent, bottom e photo ar yellow ek sathe.
   Widget _avatar() {
-    if (_isPlaceholder) {
-      return Container(
-        width: avatarSize,
-        height: avatarSize,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: const Color(0xFFE6EEFB),
-          border: Border.all(color: gold, width: 3),
-        ),
-        child: const Icon(
-          Icons.person,
-          size: 84,
-          color: Color(0xFF4A97FF),
-        ),
-      );
-    }
+    final topGap = avatarSize * 0.040; // ~8 @120, ~10 @160
+    final inner = avatarSize - topGap;
+
+    final Widget content = _isPlaceholder
+        ? Container(
+      color: const Color(0xFFE6EEFB),
+      alignment: Alignment.center,
+      child: Icon(
+        Icons.person,
+        size: inner * 0.7,
+        color: const Color(0xFF4A97FF),
+      ),
+    )
+        : AppImage(item.image);
 
     return Container(
       width: avatarSize,
       height: avatarSize,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         shape: BoxShape.circle,
-        color: Colors.white,
-        border: Border.all(color: gold, width: 3),
+        color: gold,
       ),
-      child: ClipOval(child: AppImage(item.image)),
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        child: SizedBox(
+          width: inner,
+          height: inner,
+          child: ClipOval(child: content),
+        ),
+      ),
     );
   }
 }

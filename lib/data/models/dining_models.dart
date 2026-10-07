@@ -18,6 +18,9 @@ class RestaurantModel {
   final List<ScheduleRow> schedule;
   final String dressCode;
 
+  /// false hole Dining list e cuisine subtitle dekhabe na (Waldorf, Park Hyatt)
+  final bool showCuisineInList;
+
   RestaurantModel({
     required this.name,
     required this.cuisine,
@@ -25,6 +28,7 @@ class RestaurantModel {
     required this.images,
     required this.schedule,
     required this.dressCode,
+    this.showCuisineInList = true,
   });
 
   String get thumbnail => images.first;

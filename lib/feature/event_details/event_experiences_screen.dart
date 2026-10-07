@@ -33,7 +33,7 @@ class EventExperiencesScreen extends GetView<EventDetailsController> {
                   padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
                   children: [
                     Text(
-                      e.title,
+                      e.screenTitle,
                       style: AppText.sans(
                         size: 24,
                         weight: FontWeight.w700,
@@ -42,7 +42,7 @@ class EventExperiencesScreen extends GetView<EventDetailsController> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      e.subtitle,
+                      e.screenSubtitle,
                       style: AppText.sans(size: 14, color: DcColors.textGrey),
                     ),
                     const SizedBox(height: 12),

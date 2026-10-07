@@ -13,6 +13,30 @@ class RoomsSuitsScreen extends GetView<RoomsController> {
 
   @override
   Widget build(BuildContext context) {
+    final children = <Widget>[
+      Text(
+        'Rooms & Suits',
+        style: AppText.sans(
+          size: 22,
+          weight: FontWeight.w700,
+          color: DcColors.textDark,
+        ),
+      ),
+      const SizedBox(height: 16),
+    ];
+
+    // group badle gele notun heading boshe
+    String? lastGroup;
+    for (final room in controller.rooms) {
+      if (room.group.isNotEmpty && room.group != lastGroup) {
+        children.add(_GroupHeader(room.group));
+        lastGroup = room.group;
+      }
+      children.add(
+        _RoomCard(room: room, onTap: () => controller.onRoomTap(room)),
+      );
+    }
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
@@ -24,27 +48,41 @@ class RoomsSuitsScreen extends GetView<RoomsController> {
               Expanded(
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-                  children: [
-                    Text(
-                      'Rooms & Suits',
-                      style: AppText.sans(
-                        size: 24,
-                        weight: FontWeight.w600,
-                        color: DcColors.textDark,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    for (final room in controller.rooms)
-                      _RoomCard(
-                        room: room,
-                        onTap: () => controller.onRoomTap(room),
-                      ),
-                  ],
+                  children: children,
                 ),
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _GroupHeader extends StatelessWidget {
+  const _GroupHeader(this.title);
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 8, bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: AppText.sans(
+              size: 13,
+              weight: FontWeight.w600,
+              color: DcColors.textDark,
+              letterSpacing: 0.5,
+            ),
+          ),
+          const SizedBox(height: 6),
+          const Divider(height: 1, color: DcColors.divider),
+        ],
       ),
     );
   }
@@ -59,14 +97,14 @@ class _RoomCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.only(bottom: 12),
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.all(4),
+          padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.08),
@@ -78,10 +116,10 @@ class _RoomCard extends StatelessWidget {
           child: Row(
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(10),
                 child: SizedBox(
-                  width: 92,
-                  height: 86,
+                  width: 84,
+                  height: 76,
                   child: AppImage(room.thumbnail),
                 ),
               ),
@@ -92,23 +130,25 @@ class _RoomCard extends StatelessWidget {
                   children: [
                     Text(
                       room.name,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppText.sans(
-                        size: 16,
-                        weight: FontWeight.w600,
+                        size: 14,
+                        weight: FontWeight.w700,
                         color: DcColors.textDark,
                       ),
                     ),
                     const SizedBox(height: 4),
-                    Text(
-                      room.beds,
-                      style: AppText.sans(size: 13, color: DcColors.textDark),
-                    ),
-                    Text(
-                      room.view,
-                      style: AppText.sans(size: 13, color: DcColors.textDark),
-                    ),
+                    if (room.beds.isNotEmpty)
+                      Text(
+                        room.beds,
+                        style: AppText.sans(size: 12, color: DcColors.textDark),
+                      ),
+                    if (room.view.isNotEmpty)
+                      Text(
+                        room.view,
+                        style: AppText.sans(size: 12, color: DcColors.textDark),
+                      ),
                   ],
                 ),
               ),

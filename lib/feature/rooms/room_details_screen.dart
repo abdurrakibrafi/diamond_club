@@ -27,6 +27,7 @@ class RoomDetailsScreen extends GetView<RoomDetailsController> {
               Center(
                 child: Text(
                   room.name,
+                  textAlign: TextAlign.center,
                   style: AppText.sans(
                     size: 20,
                     weight: FontWeight.w700,
@@ -112,13 +113,13 @@ class RoomDetailsScreen extends GetView<RoomDetailsController> {
               child: GestureDetector(
                 onTap: Get.back,
                 child: Container(
-                  width: 30,
-                  height: 30,
+                  width: 40,
+                  height: 40,
                   decoration: const BoxDecoration(
                     color: Color(0xFF2B2B2B),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.close, color: Colors.white, size: 18),
+                  child: const Icon(Icons.close, color: Colors.white, size: 22),
                 ),
               ),
             ),
@@ -182,6 +183,7 @@ class RoomDetailsScreen extends GetView<RoomDetailsController> {
     );
   }
 
+  /// view khali hole oita ar tar separator dekhabe na
   Widget _specsRow() {
     final room = controller.room;
     final style = AppText.sans(size: 12, color: DcColors.textDark);
@@ -194,10 +196,12 @@ class RoomDetailsScreen extends GetView<RoomDetailsController> {
         Text('•', style: style),
         const SizedBox(width: 8),
         Text(room.sqM, style: style),
-        const SizedBox(width: 10),
-        Container(width: 1, height: 12, color: DcColors.divider),
-        const SizedBox(width: 10),
-        Text(room.view, style: style),
+        if (room.view.isNotEmpty) ...[
+          const SizedBox(width: 10),
+          Container(width: 1, height: 12, color: DcColors.divider),
+          const SizedBox(width: 10),
+          Flexible(child: Text(room.view, style: style)),
+        ],
       ],
     );
   }

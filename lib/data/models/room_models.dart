@@ -18,6 +18,9 @@ class RoomModel {
   final List<String> roomFeatures;
   final List<String> bathFeatures;
 
+  /// Rooms list e section heading (ROOMS, DELUXE SUITES...). Khali hole heading nei.
+  final String group;
+
   RoomModel({
     required this.name,
     required this.beds,
@@ -30,6 +33,7 @@ class RoomModel {
     this.beddingNote,
     required this.roomFeatures,
     required this.bathFeatures,
+    this.group = '',
   });
 
   String get thumbnail => images.first.image;

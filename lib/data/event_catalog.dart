@@ -1,10 +1,12 @@
 import 'package:diamond_club/config/imagesUrl.dart';
 import 'package:diamond_club/data/models/content_models.dart';
 import 'package:diamond_club/data/models/event_detail_models.dart';
+import 'package:diamond_club/data/park_hyatt_data.dart';
 import 'package:diamond_club/data/people_places_data.dart';
 import 'package:diamond_club/data/resort_amenities.dart';
 import 'package:diamond_club/data/room_data.dart';
 import 'package:diamond_club/data/spa_data.dart';
+import 'package:diamond_club/data/waldorf_data.dart';
 
 /// Event Details screen er data. Tin ta event: Reserve, Gold (Guettaway), Blue.
 /// TODO: API ready hole ei pura file API response diye replace hobe.
@@ -13,6 +15,8 @@ class EventCatalog {
 
   /// Gold ar Blue er stay card ratio (Figma: 339 x 173)
   static const double _wideStayRatio = 339 / 173;
+
+  static const String _screenSubtitle = 'Our most exclusive Passover experience';
 
   static const List<String> _pool = [
     ImagesLink.programReserve,
@@ -235,6 +239,9 @@ class EventCatalog {
       title: program.title,
       subtitle: program.subtitle,
       heroImage: program.image,
+      // Experiences screen er heading (Figma)
+      experiencesScreenTitle: 'Diamond Club Production',
+      experiencesScreenSubtitle: _screenSubtitle,
       partners: const ['PARK HYATT', 'PASSOVER 2027', 'WALDORF ASTORIA'],
       highlights: const [
         'Luxury accommodations & amenities',
@@ -251,31 +258,39 @@ class EventCatalog {
           name: 'Waldorf Astoria Riviera Maya',
           heroImage: ImagesLink.waldorf_astoria, // stay card er image
           detailHeroImage: ImagesLink.waldorf_top_image, // resort details hero
-          // TODO: rooms/dining/pools/wellness er Waldorf-specific data pele ekhane dite hobe
           sections: _tiles(
             _goldTiles,
             0,
             images: _waldorfTileImages,
             fallback: ImagesLink.waldorf_astoria,
           ),
+          rooms: WaldorfData.rooms,
+          dining: WaldorfData.dining,
+          pools: WaldorfData.pools,
+          wellness: WaldorfData.wellness,
         ),
         ResortModel(
           name: 'Park Hyatt Riviera Maya',
           heroImage: ImagesLink.park_hyatt, // stay card er image
           detailHeroImage: ImagesLink.park_top_image, // resort details hero
-          // TODO: rooms/dining/pools/wellness/spa er Park Hyatt-specific data pele ekhane dite hobe
           sections: _tiles(
             _editionTiles,
             0,
             images: _parkHyattTileImages,
             fallback: ImagesLink.park_hyatt,
           ),
+          rooms: ParkHyattData.rooms,
+          dining: ParkHyattData.dining,
+          pools: ParkHyattData.pools,
+          wellness: ParkHyattData.wellness,
+          spa: ParkHyattData.spa,
         ),
       ],
       stayAspectRatio: _wideStayRatio,
       experiencesTitle: 'Programs',
       experiences: _goldPrograms,
       explore: _explore,
+      scholars: WaldorfData.scholars,
     );
   }
 
@@ -285,6 +300,9 @@ class EventCatalog {
       title: program.title,
       subtitle: program.subtitle,
       heroImage: program.image,
+      // Experiences screen er heading (Figma)
+      experiencesScreenTitle: 'Diamond Club Blue',
+      experiencesScreenSubtitle: _screenSubtitle,
       partners: const ['CASA NIZUC', 'MARRIOTT BONVOY'],
       highlights: const [
         'Full Diamond Club Passover experience',

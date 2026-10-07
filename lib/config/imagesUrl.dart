@@ -189,6 +189,16 @@ class ImagesLink{
   static const String waldorf_room_suits = 'assets/images/waldorf_room_suits.png';
   static const String waldorf_top_image = 'assets/images/waldorf_top_image.png';
   static const String waldorf_wellness = 'assets/images/waldorf_wellness.png';
+  static const String waldorf_chaya = 'assets/images/waldorf_chaya.png';
+  static const String waldorf_coco_caffe = 'assets/images/waldorf_coco_caffe.png';
+  static const String waldorf_crema_maya_ice_cream = 'assets/images/waldorf_crema_maya_ice_cream.png';
+  static const String waldorf_deluxe_ocean_front_view_room = 'assets/images/waldorf_deluxe_ocean_front_view_room.png';
+  static const String waldorf_jao = 'assets/images/waldorf_jao.png';
+  static const String waldorf_malpeque = 'assets/images/waldorf_malpeque.png';
+  static const String waldorf_ocean_front_view = 'assets/images/waldorf_ocean_front_view.png';
+  static const String waldorf_peacock_alley = 'assets/images/waldorf_peacock_alley.png';
+  static const String waldorf_specialty_suites = 'assets/images/waldorf_specialty_suites.png';
+  static const String waldorf_swim_up_pool_room = 'assets/images/waldorf_swim_up_pool_room.png';
 
   //Park Hyatt
   static const String park_dining = 'assets/images/park_dining.png';
@@ -198,5 +208,20 @@ class ImagesLink{
   static const String park_room_shits = 'assets/images/park_room_shits.png';
   static const String park_spa = 'assets/images/park_spa.png';
   static const String park_wellness = 'assets/images/park_wellness.png';
+  static const String park_alchemia = 'assets/images/park_alchemia.png';
+  static const String park_all_room = 'assets/images/park_all_room.png';
+  static const String park_bathroom_1 = 'assets/images/park_bathroom_1.png';
+  static const String park_bathroom_2 = 'assets/images/park_bathroom_2.png';
+  static const String park_bedroom = 'assets/images/park_bedroom.png';
+  static const String park_bruma_woodfire = 'assets/images/park_bruma_woodfire.png';
+  static const String park_deluxe_room = 'assets/images/park_deluxe_room.png';
+  static const String park_fitness = 'assets/images/park_fitness.png';
+  static const String park_ik_al = 'assets/images/park_ik_al.png';
+  static const String park_infinity_pool = 'assets/images/park_infinity_pool.png';
+  static const String park_panoramic_pool = 'assets/images/park_panoramic_pool.png';
+  static const String park_patisserie_market = 'assets/images/park_patisserie_market.png';
+  static const String park_pool_bar = 'assets/images/park_pool_bar.png';
+  static const String park_spa_2 = 'assets/images/park_spa_2.png';
+  static const String park_tarrace = 'assets/images/park_tarrace.png';
 
 }

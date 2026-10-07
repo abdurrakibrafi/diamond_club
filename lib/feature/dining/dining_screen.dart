@@ -28,8 +28,8 @@ class DiningScreen extends GetView<DiningController> {
                     Text(
                       'Dining',
                       style: AppText.sans(
-                        size: 24,
-                        weight: FontWeight.w600,
+                        size: 22,
+                        weight: FontWeight.w700,
                         color: DcColors.textDark,
                       ),
                     ),
@@ -58,6 +58,9 @@ class _RestaurantCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final showCuisine =
+        restaurant.showCuisineInList && restaurant.cuisine.isNotEmpty;
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: GestureDetector(
@@ -65,7 +68,7 @@ class _RestaurantCard extends StatelessWidget {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(16),
           child: SizedBox(
-            height: 180,
+            height: 145,
             width: double.infinity,
             child: Stack(
               fit: StackFit.expand,
@@ -86,14 +89,17 @@ class _RestaurantCard extends StatelessWidget {
                         Text(
                           restaurant.name,
                           style: AppText.sans(
-                            size: 20,
-                            weight: FontWeight.w500,
+                            size: 16,
+                            weight: FontWeight.w700,
                           ),
                         ),
-                        Text(
-                          restaurant.cuisine,
-                          style: AppText.sans(size: 14),
-                        ),
+                        if (showCuisine) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            restaurant.cuisine,
+                            style: AppText.sans(size: 12),
+                          ),
+                        ],
                       ],
                     ),
                   ),
