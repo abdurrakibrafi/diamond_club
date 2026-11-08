@@ -50,7 +50,7 @@ class HeroHeader extends StatelessWidget {
               ),
             ),
           ),
-          if (onInquire != null)
+          /*if (onInquire != null)
             Positioned(
               top: topPadding + 8,
               right: 16,
@@ -69,7 +69,7 @@ class HeroHeader extends StatelessWidget {
                   ),
                 ),
               ),
-            ),
+            ),*/
         ],
       ),
     );

@@ -1,9 +1,5 @@
 /// Explore screen er card tap korle kothay jabe
-enum ServiceTarget {
-  none,
-  passoverEvents, // Events tab e jabe
-  casaNizuc, // Casa Nizuc Resort Details e jabe
-}
+enum ServiceTarget { none, passoverEvents, casaNizuc, weddings }
 
 class ServiceModel {
   final String title;

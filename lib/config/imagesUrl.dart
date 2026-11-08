@@ -32,6 +32,7 @@ class ImagesLink{
   static const String jerusalem = 'assets/images/jerusalem.png';
   static const String sls = 'assets/images/sls.png';
   static const String sukkot = 'assets/images/sukkot.png';
+  static const String weddingsFloorMap = 'assets/images/weddings_floor_map.png';
 
   //event details
   static const String attractions = 'assets/images/attractions.png';

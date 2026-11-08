@@ -3,6 +3,7 @@ import 'package:diamond_club/data/event_catalog.dart';
 import 'package:diamond_club/data/models/content_models.dart';
 import 'package:diamond_club/data/models/event_detail_models.dart';
 import 'package:diamond_club/feature/navigation/navigation_controller.dart';
+import 'package:diamond_club/feature/weddings/weddings_screen.dart';
 import 'package:diamond_club/routes/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -28,6 +29,7 @@ class ExploreController extends GetxController {
       subtitle: 'Extraordinary celebrations designed and produced by our expert team.',
       image: ImagesLink.serviceWeddings,
       bottomCentered: true,
+      target: ServiceTarget.weddings,
     ),
     ServiceModel(
       title: 'Private Events',
@@ -49,8 +51,13 @@ class ExploreController extends GetxController {
         Get.toNamed(AppRoutes.RESORTDETAILS, arguments: _casaNizucResort());
         break;
 
+      case ServiceTarget.weddings:
+      // Weddings & Destination Events details screen
+        Get.to(() => const WeddingsScreen());
+        break;
+
       case ServiceTarget.none:
-      // Weddings & Destination Events, Private Events
+      // Private Events
         _showComingSoon();
         break;
     }
