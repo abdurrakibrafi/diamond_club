@@ -1,3 +1,4 @@
+import 'package:diamond_club/config/casa_nizuc_images.dart';
 import 'package:diamond_club/config/imagesUrl.dart';
 import 'package:diamond_club/data/models/room_models.dart';
 
@@ -214,98 +215,333 @@ class RoomData {
   ];
 
   // ======================================================================
-  // CASA NIZUC
+  // CASA NIZUC (web: dcvacations.com/.../blue/resorts/casa-nizuc/rooms/...)
   // ======================================================================
-  static const List<String> _nizucRoomPhotos = [
-    ImagesLink.nizuc_deluxe_room,
-    ImagesLink.nizuc_junior_room,
-    ImagesLink.nizuc_room,
-    ImagesLink.nizuc_master_room,
+  static const List<String> _nizucBath = [
+    'Shower',
+    'Lighted makeup mirror',
+    'Hair dryer',
+    'Coat',
+    'Slippers',
   ];
 
-  static const String _nizucAbout =
-      '1 King or 2 Queen Beds – Rollaway Bed Available upon request, Private Balcony with Soaking Tub, Sea Bed';
+  /// Web e prottek room e same: Furniture, Food and drinks, Kitchen, Phones, Entertainment
+  static const List<String> _nizucCommon = [
+    'In-room safe (charges apply)',
+    'Desk, for writing/working, power outlet',
+    'Iron and ironing board',
+    'Complimentary bottled water',
+    'Coffee and tea service',
+    'Instant hot water',
+    'Minibar',
+    'Mini refrigerator',
+    'Plates and glasses',
+    'Cordless phone, Voicemail, and Speakerphone',
+    'Premium movie channels',
+    'Cable/satellite',
+    'CNN and ESPN',
+    'Radio',
+  ];
 
-  /// [index] = room er position. Nijer room image prothome (list er thumbnail),
-  /// tarpor baki room, tarpor bedroom. Casa Nizuc e Kitchen category nei.
-  static List<RoomImage> _nizucImages(int index) {
-    final own = _nizucRoomPhotos[index];
-
-    return _gallery(
-      overview: [
-        own,
-        ..._nizucRoomPhotos.where((p) => p != own),
-        ImagesLink.nizuc_bedroom_1,
-        ImagesLink.nizuc_bedroom_2,
+  /// Room er image: web er Room Gallery. Sob "Overview" category te
+  /// (web e Bedroom/Bathroom alada kore deya nai). Prothom image = list thumbnail.
+  static RoomModel _nizucRoom({
+    required String name,
+    required String beds,
+    required String view,
+    required String sqFt,
+    required String sqM,
+    required String about,
+    required List<String> images,
+    required List<String> bedsAndBedding,
+    required List<String> roomFeatures,
+    List<String>? bathFeatures,
+  }) {
+    return RoomModel(
+      name: name,
+      beds: beds,
+      view: view,
+      sqFt: sqFt,
+      sqM: sqM,
+      about: about,
+      images: [
+        for (final i in images) RoomImage(category: 'Overview', image: i),
       ],
-      bedroom: const [
-        ImagesLink.nizuc_bedroom_1,
-        ImagesLink.nizuc_bedroom_2,
-      ],
-      terrace: const [ImagesLink.nizuc_tarrace],
-      bathroom: const [
-        ImagesLink.nizuc_bathroom_1,
-        ImagesLink.nizuc_bathroom_2,
-      ],
-      kitchen: const [],
+      bedsAndBedding: bedsAndBedding,
+      roomFeatures: [...roomFeatures, ..._nizucCommon],
+      bathFeatures: bathFeatures ?? _nizucBath,
     );
   }
 
-  // TODO: API theke ashbe. Master Room er size Figma theke, baki room er size placeholder.
+  static const List<String> _nizucBasicFeatures = [
+    'With air conditioning',
+    'Individual climate control',
+    'Non-smoking room',
+  ];
+
   static List<RoomModel> get nizucRooms => [
-    RoomModel(
-      name: 'Deluxe Room',
-      beds: '1 King or 2 Queen Beds',
-      view: 'Ocean View',
-      sqFt: '540 Sq Ft.',
-      sqM: '50.2 Sq M.',
-      about: _nizucAbout,
-      images: _nizucImages(0),
-      bedsAndBedding: _bedding,
-      beddingNote: '*Rollaway Bed Available upon Request',
-      roomFeatures: _roomFeatures,
-      bathFeatures: _bathFeatures,
-    ),
-    RoomModel(
-      name: 'Junior Room',
-      beds: '1 King or 2 Queen Beds',
-      view: 'Ocean View',
-      sqFt: '600 Sq Ft.',
-      sqM: '55.7 Sq M.',
-      about: _nizucAbout,
-      images: _nizucImages(1),
-      bedsAndBedding: _bedding,
-      beddingNote: '*Rollaway Bed Available upon Request',
-      roomFeatures: _roomFeatures,
-      bathFeatures: _bathFeatures,
-    ),
-    RoomModel(
-      name: 'Nizuc',
-      beds: '2 Bedroom',
-      view: 'Ocean View',
-      sqFt: '1,100 Sq Ft.',
-      sqM: '102 Sq M.',
-      about: '2 Bedroom Suite – Private Balcony with Soaking Tub, Sea Bed',
-      images: _nizucImages(2),
-      bedsAndBedding: const [
-        '2 Bedroom Suite',
-        'Duvet and Frette luxury linens',
+    _nizucRoom(
+      name: 'Classic Guest Room',
+      beds: 'Queen or Double',
+      view: 'Standard View',
+      sqFt: '334 Sq Ft.',
+      sqM: '31 Sq M.',
+      about:
+      'Room, Queen or Double. Queen or Double, Mini-fridge, 31m²/334ft², Living area, Wireless Internet access (charges apply), Coffee and tea service.',
+      images: const [
+        CasaNizucImages.roomTwoDoubles,
+        CasaNizucImages.roomKingBalcony,
       ],
-      roomFeatures: _roomFeatures,
-      bathFeatures: _bathFeatures,
+      bedsAndBedding: const [
+        'Maximum capacity: 2',
+        'Queen or Double',
+        'Extra beds are not allowed',
+        'Cots are allowed: 1',
+        'Quilt',
+      ],
+      roomFeatures: const [
+        '31m²/334ft²',
+        ..._nizucBasicFeatures,
+        'Living area',
+        'Wireless Internet access (charges apply)',
+      ],
     ),
-    RoomModel(
-      name: 'Master Room',
-      beds: '1 King Bedroom',
+    _nizucRoom(
+      name: 'Luxury Room',
+      beds: '1 King',
+      view: 'Partial Ocean View',
+      sqFt: '398 Sq Ft.',
+      sqM: '37 Sq M.',
+      about:
+      '1 King, partial ocean view, balcony. 1 King bed, Mini-fridge, 37m²/398ft², Living area, Wireless Internet access (charges apply), Coffee and tea service.',
+      images: const [
+        CasaNizucImages.roomKingBalcony,
+        CasaNizucImages.roomKingBath,
+      ],
+      bedsAndBedding: const [
+        'Maximum capacity: 2',
+        '1 King',
+        'Extra beds are not allowed',
+        'Cots are allowed: 1',
+        'Quilt',
+      ],
+      roomFeatures: const [
+        '37m²/398ft²',
+        ..._nizucBasicFeatures,
+        'Living area',
+        'Wireless Internet access (charges apply)',
+      ],
+      bathFeatures: const [
+        'Lighted makeup mirror',
+        'Hair dryer',
+        'Coat',
+        'Slippers',
+      ],
+    ),
+    // TODO: ei room er web page (deluxe-2-double-partial-ocean-view) ami khulte pari nai.
+    // Data "2 Double · Ocean View" room er moto dhore nea hoyeche. Web er sathe milay nio.
+    _nizucRoom(
+      name: 'Luxury Room',
+      beds: '2 Double',
+      view: 'Partial Ocean View',
+      sqFt: '398 Sq Ft.',
+      sqM: '37 Sq M.',
+      about:
+      '2 Double Rooms, Partial Ocean View, Balcony. 2 Double Rooms, Mini Fridge, 37m²/398ft², Living Area, Wireless Internet Access (charges apply), Coffee and Tea Service.',
+      images: const [CasaNizucImages.roomTwoDoubles],
+      bedsAndBedding: const [
+        'Maximum capacity: 4',
+        '2 Double',
+        'Extra beds are not allowed',
+        'Cots are allowed: 1',
+        'Quilt',
+      ],
+      roomFeatures: const [
+        '37m²/398ft²',
+        ..._nizucBasicFeatures,
+        'Outdoor spaces: balcony (1)',
+        'Living area',
+        'Wireless Internet access (charges apply)',
+      ],
+    ),
+    _nizucRoom(
+      name: 'Luxury Room',
+      beds: '1 King',
       view: 'Ocean View',
-      sqFt: '675 Sq Ft.',
-      sqM: '62.7 Sq M.',
-      about: _nizucAbout,
-      images: _nizucImages(3),
-      bedsAndBedding: _bedding,
-      beddingNote: '*Rollaway Bed Available upon Request',
-      roomFeatures: _roomFeatures,
-      bathFeatures: _bathFeatures,
+      sqFt: '398 Sq Ft.',
+      sqM: '37 Sq M.',
+      about:
+      '1 King, ocean view, balcony. 1 King bed, Mini-fridge, 37m²/398ft², Living area, Wireless Internet access (charges apply), Coffee and tea service.',
+      images: const [
+        CasaNizucImages.roomKingBath,
+        CasaNizucImages.roomKingBalcony,
+      ],
+      bedsAndBedding: const [
+        'Maximum capacity: 2',
+        '1 King',
+        'Extra beds are not allowed',
+        'Cribs are not allowed',
+        'Quilt',
+      ],
+      roomFeatures: const [
+        '37m²/398ft²',
+        ..._nizucBasicFeatures,
+        'Outdoor spaces: balcony (1)',
+        'Living area',
+        'Wireless Internet access (charges apply)',
+      ],
+    ),
+    _nizucRoom(
+      name: 'Luxury Room',
+      beds: '2 Double',
+      view: 'Ocean View',
+      sqFt: '398 Sq Ft.',
+      sqM: '37 Sq M.',
+      about:
+      '2 Double Rooms, Sea View, Balcony. 2 Double Rooms, Mini Fridge, 37m²/398ft², Living Area, Wireless Internet Access (charges apply), Coffee and Tea Service.',
+      images: const [CasaNizucImages.roomTwoDoubles],
+      bedsAndBedding: const [
+        'Maximum capacity: 4',
+        '2 Double',
+        'Extra beds are not allowed',
+        'Cots are allowed: 1',
+        'Quilt',
+      ],
+      roomFeatures: const [
+        '37m²/398ft²',
+        ..._nizucBasicFeatures,
+        'Outdoor spaces: balcony (1)',
+        'Living area',
+        'Wireless Internet access (charges apply)',
+      ],
+    ),
+    _nizucRoom(
+      name: '1 Bedroom Junior Suite',
+      beds: '1 King, Sofa bed',
+      view: 'Partial Ocean View',
+      sqFt: '613 Sq Ft.',
+      sqM: '57 Sq M.',
+      about:
+      '1 King bed, sofa bed, partial ocean view, balcony. 1 King bed, sofa bed, mini-fridge, 57m²/613ft², separate living room, wireless internet access (charges apply), coffee and tea service.',
+      images: const [
+        CasaNizucImages.roomSuiteLiving,
+        CasaNizucImages.roomKingBalcony,
+      ],
+      bedsAndBedding: const [
+        'Maximum capacity: 4',
+        '1 King',
+        'Sofa bed',
+        'Extra beds are allowed: 1',
+        'Cots are allowed: 1',
+        'Quilt',
+      ],
+      roomFeatures: const [
+        '57m²/613ft²',
+        ..._nizucBasicFeatures,
+        'Outdoor spaces: balcony (2)',
+        'Separate living room',
+        'Couch',
+        'Wireless Internet access (charges apply)',
+      ],
+    ),
+    // TODO: ei room er web page (master-1-bedroom-suite-ocean-view) ami khulte pari nai.
+    // Data "Oceanfront" Master suite er moto dhore nea hoyeche. Web er sathe milay nio.
+    _nizucRoom(
+      name: 'Master 1 Bedroom Suite',
+      beds: '1 King, Sofa bed',
+      view: 'Ocean View',
+      sqFt: '785 Sq Ft.',
+      sqM: '73 Sq M.',
+      about:
+      '1 bedroom suite, 1 king bed, sofa bed, ocean view, corner room. 1 King, sofa bed, Mini fridge, 73m²/785ft², Separate living room, Complimentary wireless internet access, Coffee and tea service.',
+      images: const [
+        CasaNizucImages.roomSuiteLiving,
+        CasaNizucImages.roomKingBalcony,
+      ],
+      bedsAndBedding: const [
+        'Maximum capacity: 4',
+        '1 King',
+        'Sofa bed',
+        'Extra beds are allowed: 1',
+        'Cots are allowed: 1',
+        'Quilt',
+      ],
+      roomFeatures: const [
+        '73m²/785ft²',
+        ..._nizucBasicFeatures,
+        'Outdoor spaces: balcony (2)',
+        'Separate living room',
+        'Couch',
+        'Complimentary wireless Internet access',
+      ],
+    ),
+    _nizucRoom(
+      name: 'Master 1 Bedroom Suite',
+      beds: '1 King, Sofa bed',
+      view: 'Oceanfront',
+      sqFt: '785 Sq Ft.',
+      sqM: '73 Sq M.',
+      about:
+      '1 bedroom suite, 1 king bed, sofa bed, oceanfront, corner room. 1 King, sofa bed, Mini fridge, 73m²/785ft², Separate living room, Complimentary wireless internet access, Coffee and tea service.',
+      images: const [
+        CasaNizucImages.roomSuiteLiving,
+        CasaNizucImages.roomKingBalcony,
+      ],
+      bedsAndBedding: const [
+        'Maximum capacity: 4',
+        '1 King',
+        'Sofa bed',
+        'Extra beds are allowed: 1',
+        'Cots are allowed: 1',
+        'Quilt',
+      ],
+      roomFeatures: const [
+        '73m²/785ft²',
+        ..._nizucBasicFeatures,
+        'Outdoor spaces: balcony (2)',
+        'Separate living room',
+        'Couch',
+        'Complimentary wireless Internet access',
+      ],
+    ),
+    _nizucRoom(
+      name: 'Nizuc 2 Bedroom Signature Suite',
+      beds: 'Bedroom 1: 1 King · Bedroom 2: 2 Double',
+      view: 'Ocean View',
+      sqFt: '1,001 Sq Ft.',
+      sqM: '93 Sq M.',
+      about:
+      'Signature Suite with 2 bedrooms, ocean view, balcony. Bedroom 1: 1 King, Bedroom 2: 2 Double, sofa bed, Bathrooms: 2, Mini-fridge, 93m²/1001ft², Separate living room, Complimentary wireless internet access, Coffee and tea service.',
+      images: const [
+        CasaNizucImages.roomSuiteLiving,
+        CasaNizucImages.roomTwoDoubles,
+        CasaNizucImages.roomKingBalcony,
+      ],
+      bedsAndBedding: const [
+        'Maximum capacity: 6',
+        'Bedroom 1: 1 King',
+        'Bedroom 2: 2 Double',
+        'Sofa bed',
+        'Extra beds are allowed: 1',
+        'Cots are allowed: 1',
+        'Quilt',
+      ],
+      roomFeatures: const [
+        '93m²/1001ft²',
+        ..._nizucBasicFeatures,
+        'Outdoor spaces: balcony (3)',
+        'Separate living room',
+        'Couch',
+        'Complimentary wireless Internet access',
+      ],
+      bathFeatures: const [
+        'Bathrooms: 2',
+        'Shower',
+        'Lighted makeup mirror',
+        'Hair dryer',
+        'Coat',
+        'Slippers',
+      ],
     ),
   ];
 

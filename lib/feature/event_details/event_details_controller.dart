@@ -1,7 +1,9 @@
+import 'package:diamond_club/data/casa_nizuc_web.dart';
 import 'package:diamond_club/data/event_catalog.dart';
 import 'package:diamond_club/data/models/content_models.dart';
 import 'package:diamond_club/data/models/event_detail_models.dart';
 import 'package:diamond_club/routes/routes.dart';
+import 'package:diamond_club/widgets/info_modal.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -39,8 +41,20 @@ class EventDetailsController extends GetxController {
       case 'Attractions':
         Get.toNamed(AppRoutes.ATTRACTIONS);
         break;
+      case 'Kosher Supervision':
+        InfoModal.show(CasaNizucWeb.kosherSupervision);
+        break;
+      case 'Our Chefs':
+      case 'Chefs':
+        InfoModal.show(CasaNizucWeb.chefRogoff);
+        break;
+      case 'Beach Club':
+        InfoModal.show(CasaNizucWeb.beachClub);
+        break;
+      case 'La Aldea':
+        InfoModal.show(CasaNizucWeb.laAldea);
+        break;
       default:
-      // Our Chefs / Chefs, Kosher Supervision, Beach Club, La Aldea
         _showComingSoon();
     }
   }

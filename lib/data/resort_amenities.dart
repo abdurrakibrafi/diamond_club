@@ -1,3 +1,4 @@
+import 'package:diamond_club/config/casa_nizuc_images.dart';
 import 'package:diamond_club/config/imagesUrl.dart';
 import 'package:diamond_club/data/models/amenity_models.dart';
 import 'package:diamond_club/data/models/dining_models.dart';
@@ -82,41 +83,64 @@ class ResortAmenities {
     ),
   ];
 
-  // Casa Nizuc
-  // Aashan er about/schedule/dress code Figma theke, baki restaurant er placeholder
+  // Casa Nizuc: nam, description ar image web er Dining page theke.
+  // Schedule ar dress code ekhono age er moto (web er restaurant details page dekhte hobe).
   static List<RestaurantModel> get nizucDining => [
     _restaurant(
       'Mayim',
       'International',
-      [ImagesLink.nizuc_mayim],
+      [CasaNizucImages.diningMayim],
+      about:
+      'It is about reconnecting with the origin. Have breakfast, lunch, and dinner with the silent jungle. It is not an ordinary buffet, it is an altar of wood and water, an immersive experience where the cuisine is designed to put your soul at peace.\n\nServes: Breakfast, lunch and dinner',
       schedule: _nizucDiningSchedule,
     ),
     _restaurant(
-      'Åshân',
+      'Âshân',
       'Steakhouse',
-      [ImagesLink.nizuc_ashan],
+      [CasaNizucImages.diningAshan],
       about:
-      'The Temple of Taste. Experience premium steaks with perfect texture and smoky flavors in a natural Eden. Nature and cuisine intertwine here for an unforgettable sensory journey. Enjoy to the last bite!',
+      'The Temple of Taste. Experience premium steaks with perfect texture and smoky flavors in a natural Eden. Nature and cuisine intertwine here for an unforgettable sensory journey. Enjoy to the last bite!\n\nServes: Lunch and dinner',
       schedule: _nizucDiningSchedule,
       dressCode: 'Formal',
     ),
     _restaurant(
       'Zait',
       'Mediterranean',
-      [ImagesLink.nizuc_zait],
+      [CasaNizucImages.diningZait, CasaNizucImages.diningZaitTerrace],
+      about:
+      'Zait is an ode to the essential, a Mediterranean house that has left the earth behind, and now inhabits the sky. Every meal is a journey between the terrestrial and the celestial. A simple, tasteful banquet, served where Mediterranean meets divine.\n\nServes: Lunch and dinner',
       schedule: _nizucDiningSchedule,
     ),
     _restaurant(
       'Noam',
       'Coffee House',
-      [ImagesLink.nizuc_noam],
+      [CasaNizucImages.diningNoam],
+      about:
+      'Every coffee is an artisanal ritual. Awaken your senses with aromas of roasted beans. In this sensory depth, you will find a unique sweetness and delicacy among textures and temperatures.\n\nServes: Breakfast, lunch and dinner',
       schedule: _nizucDiningSchedule,
     ),
-    // TODO: Ofek Rooftop er alada photo pele ekhane dite hobe (ekhon Noam er image)
     _restaurant(
-      'Ofek Rooftop',
-      'Coffee House',
-      [ImagesLink.nizuc_noam],
+      'Ofek',
+      'Rooftop Cocktail Lounge',
+      [CasaNizucImages.diningOfek],
+      about:
+      'Ofek is a space that inspires the art of soaring above the clouds, serving cocktails meticulously crafted with tropical fruits, fresh botanicals, and light-bodied spirits.',
+      schedule: _nizucDiningSchedule,
+    ),
+    _restaurant(
+      'Mussa',
+      'Lobby Bar',
+      [CasaNizucImages.diningMussa],
+      about:
+      'Where time stands still. Discover the peace of your intended destination. Our cocktails tell unique stories, harmonizing with the clouds, the ocean, and the mangroves. The ideal backdrop for beginning your next memorable journey.',
+      schedule: _nizucDiningSchedule,
+    ),
+    _restaurant(
+      'Grand Ballroom – Yom Tov Dining',
+      'Yom Tov Dining',
+      [CasaNizucImages.diningGrandBallroom],
+      about:
+      'Celebrate Yom Tov with elegant holiday dinners in our beautiful Grand Ballroom, featuring exceptional gourmet cuisine, attentive service, and a warm, festive atmosphere for family and friends.',
       schedule: _nizucDiningSchedule,
     ),
   ];
@@ -186,32 +210,28 @@ class ResortAmenities {
     _pool('Lagoon Pool', 'Outdoor', [ImagesLink.lagoon_pool]),
   ];
 
-  // Casa Nizuc: prottek pool er details e nijer image prothome, tarpor baki 3 ta
-  static List<PoolModel> get nizucPools {
-    const infinity = ImagesLink.nizuc_infinity_pool;
-    const beaches = ImagesLink.nizuc_beaches;
-    const poolBar = ImagesLink.nizuc_pool_bar;
-    const cabanas = ImagesLink.nizuc_private_caanas;
-
-    return [
-      _pool(
-        'Ocean Front Infinity Pool',
-        'Beach',
-        [infinity, beaches, poolBar, cabanas],
-      ),
-      _pool(
-        'Diamond Exclusive Beaches',
-        'Beach',
-        [beaches, infinity, poolBar, cabanas],
-      ),
-      _pool('Pool Bar', 'Pool', [poolBar, infinity, beaches, cabanas]),
-      _pool(
-        'Private Cabanas',
-        'Beach',
-        [cabanas, infinity, beaches, poolBar],
-      ),
-    ];
-  }
+  // Casa Nizuc: web er Pools & Beach (El Eden, Ofek Pool, Cabanas, Whirlpool, Water Slide).
+  // TODO: kon image kon pool er, ar about/hours web er pool details page theke milay nite hobe.
+  // Ekhon image gulo ami nijer onuman e bhag korechi.
+  static List<PoolModel> get nizucPools => [
+    _pool(
+      'El Eden',
+      'Outdoor',
+      [CasaNizucImages.pool, CasaNizucImages.gallery30],
+    ),
+    _pool(
+      'Ofek Pool',
+      'Rooftop',
+      [
+        CasaNizucImages.diningOfek,
+        CasaNizucImages.gallery28,
+        CasaNizucImages.gallery29,
+      ],
+    ),
+    _pool('Cabanas', 'Outdoor', [CasaNizucImages.gallery19]),
+    _pool('Whirlpool', 'Outdoor', [CasaNizucImages.pool]),
+    _pool('Water Slide', 'Outdoor', [CasaNizucImages.poolWaterSlide]),
+  ];
 
   // ======================================================================
   // WELLNESS & FITNESS
@@ -324,64 +344,26 @@ class ResortAmenities {
     WellnessSection(title: 'Fitness Center', items: [_athleticClub]),
   ];
 
-  // Casa Nizuc. Massages er text/schedule/location Figma theke,
-  // baki description gulo Figma te kata chilo tai nijer moto complete kora (placeholder).
+  // Casa Nizuc: web e "Wellness & Fitness" e 3ta tab (Wellness Center, Fitness Studio, Dribblers)
+  // ar ekta image. Web er text pele description gulo replace hobe.
   static List<WellnessSection> get nizucWellness => [
     WellnessSection(
-      title: 'The Spa',
+      title: 'Wellness & Fitness',
       items: [
         _item(
-          'Facials',
-          'Using carefully curated, prestige skincare and technology, our experts tailor each facial to your skin.',
-          ImagesLink.nizuc_facials,
+          'Wellness Center',
+          'Description coming soon.',
+          CasaNizucImages.gallery27,
         ),
         _item(
-          'Massages',
-          'Deeply relaxing from head to toe, our range of massages are inspired by local traditions.',
-          ImagesLink.nizuc_massages,
-          location: 'Beach',
-          hours: '8:00 AM-11:00 PM',
+          'Fitness Studio',
+          'Description coming soon.',
+          CasaNizucImages.gallery27,
         ),
         _item(
-          'Steam Room',
-          'Detoxify, relax, and rejuvenate as the soothing steam restores your skin and spirit.',
-          ImagesLink.nizuc_steam_room,
-        ),
-        _item(
-          'Body treatments',
-          'Our body rituals offer a journey of renewal through time-honored techniques and natural ingredients.',
-          ImagesLink.nizuc_body_treatments,
-        ),
-      ],
-    ),
-    WellnessSection(
-      title: 'Wellness Deck',
-      items: [
-        _item('Salt & Soul Yoga', _classDesc, ImagesLink.nizuc_soul_yoga,
-            location: 'Beach'),
-        _item(
-          'Rituals',
-          'Drawn from ancient traditions, our spa rituals are designed to restore balance and calm.',
-          ImagesLink.nizuc_rituals,
-        ),
-        // TODO: Meditation er Casa Nizuc-specific photo pele ekhane dite hobe
-        _item('Meditation', _classDesc, ImagesLink.meditation,
-            location: 'Beach'),
-      ],
-    ),
-    WellnessSection(
-      title: 'Fitness Center',
-      items: [
-        _item(
-          'Fitness with Haya',
-          'Stay active with our daily fitness classes. Challenge your body with guided workouts.',
-          ImagesLink.nizuc_with_haya,
-        ),
-        _item(
-          'Floating Core Workout',
-          'Engage in a unique pool-based workout with stunning views, built to challenge your core.',
-          ImagesLink.nizuc_core_workout,
-          location: 'Pool',
+          'Dribblers',
+          'Description coming soon.',
+          CasaNizucImages.gallery27,
         ),
       ],
     ),

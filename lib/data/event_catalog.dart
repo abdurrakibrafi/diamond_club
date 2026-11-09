@@ -1,3 +1,4 @@
+import 'package:diamond_club/config/casa_nizuc_images.dart';
 import 'package:diamond_club/config/imagesUrl.dart';
 import 'package:diamond_club/data/models/content_models.dart';
 import 'package:diamond_club/data/models/event_detail_models.dart';
@@ -69,13 +70,13 @@ class EventCatalog {
     'Gallery': ImagesLink.park_gallery,
   };
 
-  /// Casa Nizuc er tile image (label -> image)
+  /// Casa Nizuc er tile image (label -> image). Web er "Discover Casa Nizuc" section er moto.
   static const Map<String, String> _nizucTileImages = {
-    'Rooms & Suits': ImagesLink.nizuc_roomSuits,
-    'Dining': ImagesLink.nizuc_diing,
-    'Pools & Beach': ImagesLink.nizuc_poolBeach,
-    'Wellness & Fitness': ImagesLink.nizuc_wellness,
-    'Gallery': ImagesLink.nizuc_gallery,
+    'Rooms & Suits': CasaNizucImages.roomKingBalcony,
+    'Dining': CasaNizucImages.diningMayim,
+    'Pools & Beach': CasaNizucImages.pool,
+    'Wellness & Fitness': CasaNizucImages.gallery27,
+    'Gallery': CasaNizucImages.gallery00,
   };
 
   // St. Regis: Spa Wellness er pore (Figma order)
@@ -149,25 +150,28 @@ class EventCatalog {
     ImageTile(label: 'Scholars', image: _pool[5]),
   ];
 
-  /// Blue er "Programs" section (Figma: Entertainment, Kids Program, Scholars)
+  /// Blue er "Program" section (web: Entertainment, Kids Program, Scholars)
   static List<ImageTile> get _blueTiles => [
     ImageTile(
       label: 'Entertainment',
-      image: ImagesLink.diamond_entertainment,
+      image: CasaNizucImages.programEntertainment,
     ),
-    ImageTile(label: 'Kids Program', image: _pool[4]),
-    ImageTile(label: 'Scholars', image: ImagesLink.nizuc_scholars),
+    ImageTile(label: 'Kids Program', image: CasaNizucImages.programKids),
+    ImageTile(label: 'Scholars', image: CasaNizucImages.programScholars),
   ];
 
   static List<ImageTile> get _explore => [
     ImageTile(label: 'Attractions', image: _pool[8]),
   ];
 
-  /// Blue er "Explore" section (Figma: Attractions, Beach Club, La Aldea)
+  /// Blue er "Local Attractions" section (web: Local Attractions, Beach Club, La Aldea)
   static List<ImageTile> get _blueExplore => [
-    ImageTile(label: 'Attractions', image: _pool[8]),
-    ImageTile(label: 'Beach Club', image: ImagesLink.nizuc_blue_club),
-    ImageTile(label: 'La Aldea', image: ImagesLink.nizuc_la_aldea),
+    ImageTile(
+      label: 'Attractions',
+      image: CasaNizucImages.exploreAttractions,
+    ),
+    ImageTile(label: 'Beach Club', image: CasaNizucImages.beachClub),
+    ImageTile(label: 'La Aldea', image: CasaNizucImages.laAldea),
   ];
 
   static EventDetailModel forProgram(ProgramModel? program) {
@@ -317,13 +321,14 @@ class EventCatalog {
       stays: [
         ResortModel(
           name: 'Casa Nizuc',
-          // stay card ar resort details hero: Casa Nizuc tower image (Figma moto)
-          heroImage: program.image,
+          // stay card ar resort details hero: web er Casa Nizuc hero image
+          heroImage: CasaNizucImages.hero,
+          detailHeroImage: CasaNizucImages.hero,
           sections: _tiles(
             _goldTiles,
             0,
             images: _nizucTileImages,
-            fallback: program.image,
+            fallback: CasaNizucImages.hero,
           ),
           rooms: RoomData.nizucRooms,
           dining: ResortAmenities.nizucDining,
