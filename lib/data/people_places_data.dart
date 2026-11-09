@@ -1,3 +1,4 @@
+import 'package:diamond_club/config/casa_nizuc_images.dart';
 import 'package:diamond_club/config/imagesUrl.dart';
 import 'package:diamond_club/data/models/people_places_models.dart';
 
@@ -33,21 +34,25 @@ class PeoplePlacesData {
     ),
   ];
 
-  // Diamond Blue (Casa Nizuc)
-  static const String _hajioffBio =
-      'Rabbi Lawrence Hajioff grew up in London, England. After graduating with honors in political science from University of Manchester, he worked for MTV in news production and won a national competition to become “Jewish Stand-Up Comedian of the Year.” After deciding to pursue a career as a rabbi, Hajioff studied in Israel and then Monsey, New York, where he received his rabbinical smicha ordination.';
-
+  // Diamond Blue (Casa Nizuc). Web: .../programs/blue/experiences/scholars?resort=casa-nizuc
   static List<ScholarItem> get nizucScholars => [
     ScholarItem(
-      name: 'Rabbi Lawrence Hajioff',
-      summary: _hajioffBio,
-      detail: _hajioffBio,
-      image: ImagesLink.hajioff,
+      name: 'Rabbi Michael Mizrahi',
+      summary:
+      'Distinguished Hazzan, spiritual leader, and educator in South Florida, celebrated for his soulful voice and uplifting prayer experiences.',
+      detail:
+      'With more than 17 years of experience as a distinguished Hazzan and spiritual leader in South Florida, Rabbi Michael Mizrahi is celebrated for his soulful voice, inspiring leadership, and remarkable ability to create meaningful and uplifting prayer experiences.\n\n'
+          'A graduate of Yeshiva Chofetz Chaim in Vancouver and Miami, Rabbi Mizrahi began his journey at the Mo and David Synagogue before assuming leadership of the Moroccan Minyan at Aventura Chabad, where he has earned widespread respect as a dedicated scholar, educator, and lecturer.\n\n'
+          'Known for his beautiful melodies, heartfelt delivery, and deep appreciation for Sephardic traditions, Rabbi Mizrahi brings a unique blend of musical artistry, spiritual depth, and genuine warmth to every service. His ability to connect with congregants through both prayer and personal interaction creates an atmosphere of inspiration, unity, and meaningful celebration.\n\n'
+          'Diamond Club Vacations is delighted to welcome Rabbi Michael Mizrahi to Diamond Blue for Pesach 2027. His extraordinary voice, engaging personality, and uplifting presence will enrich our Yom Tov services, bringing an exceptional dimension of tradition, inspiration, and spiritual connection to an unforgettable luxury Pesach experience.',
+      image: CasaNizucImages.scholarMizrahi,
     ),
     ScholarItem(
-      name: 'Speaker to be announced',
-      summary: 'Details coming soon',
-      detail: 'Details coming soon',
+      name: 'Distinguished Guest Speaker',
+      summary:
+      'Additional inspiring guest lecturers and scholars to be announced soon.',
+      detail:
+      'Additional inspiring guest lecturers and scholars to be announced soon.',
       comingSoon: true,
     ),
   ];

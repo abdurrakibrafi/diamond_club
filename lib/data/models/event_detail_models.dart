@@ -1,5 +1,6 @@
 import 'package:diamond_club/data/models/amenity_models.dart';
 import 'package:diamond_club/data/models/dining_models.dart';
+import 'package:diamond_club/data/models/experience_models.dart';
 import 'package:diamond_club/data/models/people_places_models.dart';
 import 'package:diamond_club/data/models/room_models.dart';
 
@@ -69,6 +70,12 @@ class EventDetailModel {
   /// Ei event er scholars. Null hole default scholars dekhabe.
   final List<ScholarItem>? scholars;
 
+  /// Ei event er Entertainment, Kids Program ar Attractions.
+  /// Null hole default (ExperienceData / PeoplePlacesData) dekhabe.
+  final List<EntertainmentItem>? entertainment;
+  final List<KidsProgramItem>? kidsPrograms;
+  final List<AttractionItem>? attractions;
+
   EventDetailModel({
     required this.title,
     required this.subtitle,
@@ -84,6 +91,9 @@ class EventDetailModel {
     required this.experiences,
     required this.explore,
     this.scholars,
+    this.entertainment,
+    this.kidsPrograms,
+    this.attractions,
   });
 
   String get screenTitle => experiencesScreenTitle ?? title;

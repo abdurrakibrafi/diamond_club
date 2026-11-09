@@ -26,10 +26,11 @@ class EventDetailsController extends GetxController {
   void onTileTap(ImageTile tile) {
     switch (tile.label) {
       case 'Entertainment':
-        Get.toNamed(AppRoutes.ENTERTAINMENT);
+      // event.entertainment null hole default data dekhabe
+        Get.toNamed(AppRoutes.ENTERTAINMENT, arguments: event.entertainment);
         break;
       case 'Kids Program':
-        Get.toNamed(AppRoutes.KIDSPROGRAM);
+        Get.toNamed(AppRoutes.KIDSPROGRAM, arguments: event.kidsPrograms);
         break;
       case 'Scholars':
       // event.scholars null hole default scholars dekhabe
@@ -39,7 +40,7 @@ class EventDetailsController extends GetxController {
         Get.toNamed(AppRoutes.SPA);
         break;
       case 'Attractions':
-        Get.toNamed(AppRoutes.ATTRACTIONS);
+        Get.toNamed(AppRoutes.ATTRACTIONS, arguments: event.attractions);
         break;
       case 'Kosher Supervision':
         InfoModal.show(CasaNizucWeb.kosherSupervision);

@@ -23,10 +23,14 @@ const Map<String, String> _images = {
 
   // Pools & Beach
   'poolWaterSlide': 'casa-nizuc-water-slide-pool.04t71ixstd29t.webp',
+  'gallery31': 'casa-nizuc-gallery-31.3etmdgml4cj74.webp',
   'gallery30': 'casa-nizuc-gallery-30.14di8xdvcnjff.webp',
   'gallery28': 'casa-nizuc-gallery-28.1s1fsrm0j_zlk.webp',
   'gallery29': 'casa-nizuc-gallery-29.16rqk0ipomp_s.webp',
   'gallery19': 'casa-nizuc-gallery-19.0pw-mal_188ke.webp',
+
+  // Scholars
+  'scholarMizrahi': 'reserve-scholar-michael-mizrahi.253slx43w66zg.png',
 
   // Rooms
   'roomKingBalcony': 'casa-nizuc-room-king-balcony.03_r6zon7q3q1.webp',

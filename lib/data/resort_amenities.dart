@@ -210,27 +210,95 @@ class ResortAmenities {
     _pool('Lagoon Pool', 'Outdoor', [ImagesLink.lagoon_pool]),
   ];
 
-  // Casa Nizuc: web er Pools & Beach (El Eden, Ofek Pool, Cabanas, Whirlpool, Water Slide).
-  // TODO: kon image kon pool er, ar about/hours web er pool details page theke milay nite hobe.
-  // Ekhon image gulo ami nijer onuman e bhag korechi.
+  /// Casa Nizuc er pool. Web er pool details page theke:
+  /// type -> location (list e), location -> locationDetail (details e).
+  /// Web e Features alada list, tai about er niche likhe dilam.
+  /// Web e hours nai, tai schedule khali.
+  static PoolModel _nizucPool({
+    required String name,
+    required String type,
+    required String location,
+    required String about,
+    required List<String> images,
+    List<String> features = const [],
+  }) {
+    final aboutText = features.isEmpty
+        ? about
+        : '$about\n\nFeatures:\n${features.map((f) => '• $f').join('\n')}';
+
+    return PoolModel(
+      name: name,
+      location: type,
+      locationDetail: location,
+      about: aboutText,
+      images: images,
+      schedule: const <ScheduleRow>[],
+    );
+  }
+
+  // Casa Nizuc: web er Pools & Beach (El Eden, Ofek Pool, Cabanas, Whirlpool, Water Slide)
   static List<PoolModel> get nizucPools => [
-    _pool(
-      'El Eden',
-      'Outdoor',
-      [CasaNizucImages.pool, CasaNizucImages.gallery30],
-    ),
-    _pool(
-      'Ofek Pool',
-      'Rooftop',
-      [
-        CasaNizucImages.diningOfek,
-        CasaNizucImages.gallery28,
-        CasaNizucImages.gallery29,
+    _nizucPool(
+      name: 'El Eden',
+      type: 'Outdoor, on property',
+      location: 'Outdoor. On property',
+      about:
+      'Outdoor pool on the property, with a children\'s pool, a swim-up bar and a lifeguard on duty. The pool is heated and towels are provided.',
+      features: const [
+        'Children\'s pool',
+        'Lifeguard on duty',
+        'Pool heated',
+        'Swim-up bar',
+        'Towels provided',
+      ],
+      images: const [
+        CasaNizucImages.gallery31,
+        CasaNizucImages.pool,
+        CasaNizucImages.gallery30,
+        CasaNizucImages.gallery19,
       ],
     ),
-    _pool('Cabanas', 'Outdoor', [CasaNizucImages.gallery19]),
-    _pool('Whirlpool', 'Outdoor', [CasaNizucImages.pool]),
-    _pool('Water Slide', 'Outdoor', [CasaNizucImages.poolWaterSlide]),
+    _nizucPool(
+      name: 'Ofek Pool',
+      type: 'Outdoor, on property',
+      location: 'Outdoor. On property',
+      about:
+      'Adult-only infinity pool on the property, heated, with a lifeguard on duty and towels provided.',
+      features: const [
+        'Adult-only pool',
+        'Infinity pool',
+        'Pool heated',
+        'Lifeguard on duty',
+        'Towels provided',
+      ],
+      images: const [
+        CasaNizucImages.gallery28,
+        CasaNizucImages.gallery29,
+        CasaNizucImages.diningOfek,
+      ],
+    ),
+    _nizucPool(
+      name: 'Cabanas',
+      type: 'Cabanas & Palapas',
+      location: 'Pool',
+      about:
+      'Rediscover peace in our cozy Cabanas & Palapas, designed for ultimate relaxation. Whether it’s a weekend getaway or a quiet retreat, paradise is now within reach.',
+      images: const [CasaNizucImages.gallery30],
+    ),
+    _nizucPool(
+      name: 'Whirlpool',
+      type: 'Whirlpool',
+      location: 'Eden Pool',
+      about: 'A whirlpool at the Eden pool, included with your stay.',
+      images: const [CasaNizucImages.gallery31],
+    ),
+    _nizucPool(
+      name: 'Water Slide',
+      type: 'Water slide',
+      location: 'Pool',
+      about: 'A water slide, included with your stay.',
+      images: const [CasaNizucImages.gallery31],
+    ),
   ];
 
   // ======================================================================

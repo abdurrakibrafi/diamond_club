@@ -5,7 +5,17 @@ import 'package:get/get.dart';
 
 /// Screen 1: Kids Program list
 class KidsProgramController extends GetxController {
-  final List<KidsProgramItem> items = ExperienceData.kidsPrograms;
+  late final List<KidsProgramItem> items;
+
+  @override
+  void onInit() {
+    super.onInit();
+    // Event er nijer list thakle seta, na hole default
+    final args = Get.arguments;
+    items = args is List<KidsProgramItem> && args.isNotEmpty
+        ? args
+        : ExperienceData.kidsPrograms;
+  }
 
   void onItemTap(KidsProgramItem item) {
     Get.toNamed(AppRoutes.KIDSDETAILS, arguments: item);

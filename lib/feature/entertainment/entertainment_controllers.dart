@@ -6,7 +6,17 @@ import 'package:get/get.dart';
 
 /// Screen 1: Entertainment list
 class EntertainmentController extends GetxController {
-  final List<EntertainmentItem> items = ExperienceData.entertainment;
+  late final List<EntertainmentItem> items;
+
+  @override
+  void onInit() {
+    super.onInit();
+    // Event er nijer list thakle seta, na hole default
+    final args = Get.arguments;
+    items = args is List<EntertainmentItem> && args.isNotEmpty
+        ? args
+        : ExperienceData.entertainment;
+  }
 
   void onItemTap(int index) {
     Get.toNamed(

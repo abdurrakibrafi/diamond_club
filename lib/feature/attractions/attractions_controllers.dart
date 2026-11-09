@@ -7,7 +7,17 @@ import 'package:url_launcher/url_launcher.dart';
 
 /// Screen 1: Attractions list
 class AttractionsController extends GetxController {
-  final List<AttractionItem> items = PeoplePlacesData.attractions;
+  late final List<AttractionItem> items;
+
+  @override
+  void onInit() {
+    super.onInit();
+    // Event er nijer list thakle seta, na hole default
+    final args = Get.arguments;
+    items = args is List<AttractionItem> && args.isNotEmpty
+        ? args
+        : PeoplePlacesData.attractions;
+  }
 
   void onItemTap(int index) {
     Get.toNamed(

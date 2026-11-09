@@ -1,5 +1,6 @@
 import 'package:diamond_club/config/casa_nizuc_images.dart';
 import 'package:diamond_club/config/imagesUrl.dart';
+import 'package:diamond_club/data/casa_nizuc_data.dart';
 import 'package:diamond_club/data/models/content_models.dart';
 import 'package:diamond_club/data/models/event_detail_models.dart';
 import 'package:diamond_club/data/park_hyatt_data.dart';
@@ -341,6 +342,9 @@ class EventCatalog {
       experiences: _blueTiles,
       explore: _blueExplore,
       scholars: PeoplePlacesData.nizucScholars,
+      entertainment: CasaNizucData.entertainment,
+      kidsPrograms: CasaNizucData.kidsPrograms,
+      attractions: CasaNizucData.attractions,
     );
   }
 }
