@@ -16,10 +16,6 @@ class ResortAmenities {
     ScheduleRow(days: 'Tue, Thu', hours: 'Closed', closed: true),
   ];
 
-  static const List<ScheduleRow> _nizucDiningSchedule = [
-    ScheduleRow(days: 'Everyday', hours: '01:00 PM-11:00 PM'),
-  ];
-
   static RestaurantModel _restaurant(
       String name,
       String cuisine,
@@ -83,8 +79,9 @@ class ResortAmenities {
     ),
   ];
 
-  // Casa Nizuc: nam, description ar image web er Dining page theke.
-  // Schedule ar dress code ekhono age er moto (web er restaurant details page dekhte hobe).
+  /// Casa Nizuc: nam, description, dress code ar image web er restaurant page theke.
+  /// Web e restaurant er hours nai, tai schedule khali. "Serves" model e nai,
+  /// tai about er niche likhe dilam. Cuisine label ami description dekhe diyechi.
   static List<RestaurantModel> get nizucDining => [
     _restaurant(
       'Mayim',
@@ -92,7 +89,8 @@ class ResortAmenities {
       [CasaNizucImages.diningMayim],
       about:
       'It is about reconnecting with the origin. Have breakfast, lunch, and dinner with the silent jungle. It is not an ordinary buffet, it is an altar of wood and water, an immersive experience where the cuisine is designed to put your soul at peace.\n\nServes: Breakfast, lunch and dinner',
-      schedule: _nizucDiningSchedule,
+      schedule: const <ScheduleRow>[],
+      dressCode: 'Casual',
     ),
     _restaurant(
       'Âshân',
@@ -100,7 +98,7 @@ class ResortAmenities {
       [CasaNizucImages.diningAshan],
       about:
       'The Temple of Taste. Experience premium steaks with perfect texture and smoky flavors in a natural Eden. Nature and cuisine intertwine here for an unforgettable sensory journey. Enjoy to the last bite!\n\nServes: Lunch and dinner',
-      schedule: _nizucDiningSchedule,
+      schedule: const <ScheduleRow>[],
       dressCode: 'Formal',
     ),
     _restaurant(
@@ -109,7 +107,8 @@ class ResortAmenities {
       [CasaNizucImages.diningZait, CasaNizucImages.diningZaitTerrace],
       about:
       'Zait is an ode to the essential, a Mediterranean house that has left the earth behind, and now inhabits the sky. Every meal is a journey between the terrestrial and the celestial. A simple, tasteful banquet, served where Mediterranean meets divine.\n\nServes: Lunch and dinner',
-      schedule: _nizucDiningSchedule,
+      schedule: const <ScheduleRow>[],
+      dressCode: 'Formal',
     ),
     _restaurant(
       'Noam',
@@ -117,7 +116,8 @@ class ResortAmenities {
       [CasaNizucImages.diningNoam],
       about:
       'Every coffee is an artisanal ritual. Awaken your senses with aromas of roasted beans. In this sensory depth, you will find a unique sweetness and delicacy among textures and temperatures.\n\nServes: Breakfast, lunch and dinner',
-      schedule: _nizucDiningSchedule,
+      schedule: const <ScheduleRow>[],
+      dressCode: 'Casual',
     ),
     _restaurant(
       'Ofek',
@@ -125,7 +125,8 @@ class ResortAmenities {
       [CasaNizucImages.diningOfek],
       about:
       'Ofek is a space that inspires the art of soaring above the clouds, serving cocktails meticulously crafted with tropical fruits, fresh botanicals, and light-bodied spirits.',
-      schedule: _nizucDiningSchedule,
+      schedule: const <ScheduleRow>[],
+      dressCode: 'Casual',
     ),
     _restaurant(
       'Mussa',
@@ -133,15 +134,18 @@ class ResortAmenities {
       [CasaNizucImages.diningMussa],
       about:
       'Where time stands still. Discover the peace of your intended destination. Our cocktails tell unique stories, harmonizing with the clouds, the ocean, and the mangroves. The ideal backdrop for beginning your next memorable journey.',
-      schedule: _nizucDiningSchedule,
+      schedule: const <ScheduleRow>[],
+      dressCode: 'Casual',
     ),
+    // Web e ei restaurant e dress code nai, tai khali
     _restaurant(
       'Grand Ballroom – Yom Tov Dining',
       'Yom Tov Dining',
       [CasaNizucImages.diningGrandBallroom],
       about:
       'Celebrate Yom Tov with elegant holiday dinners in our beautiful Grand Ballroom, featuring exceptional gourmet cuisine, attentive service, and a warm, festive atmosphere for family and friends.',
-      schedule: _nizucDiningSchedule,
+      schedule: const <ScheduleRow>[],
+      dressCode: '',
     ),
   ];
 

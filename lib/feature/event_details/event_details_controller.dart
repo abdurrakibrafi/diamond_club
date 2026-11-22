@@ -33,6 +33,7 @@ class EventDetailsController extends GetxController {
         Get.toNamed(AppRoutes.KIDSPROGRAM, arguments: event.kidsPrograms);
         break;
       case 'Scholars':
+      case 'Scholars & Cantor':
       // event.scholars null hole default scholars dekhabe
         Get.toNamed(AppRoutes.SCHOLARS, arguments: event.scholars);
         break;
@@ -47,6 +48,7 @@ class EventDetailsController extends GetxController {
         break;
       case 'Our Chefs':
       case 'Chefs':
+      case 'Celebrity Chefs':
         InfoModal.show(CasaNizucWeb.chefRogoff);
         break;
       case 'Beach Club':

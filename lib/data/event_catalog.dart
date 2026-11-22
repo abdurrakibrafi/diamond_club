@@ -1,10 +1,13 @@
 import 'package:diamond_club/config/casa_nizuc_images.dart';
 import 'package:diamond_club/config/imagesUrl.dart';
+import 'package:diamond_club/config/reserve_images.dart';
 import 'package:diamond_club/data/casa_nizuc_data.dart';
 import 'package:diamond_club/data/models/content_models.dart';
 import 'package:diamond_club/data/models/event_detail_models.dart';
 import 'package:diamond_club/data/park_hyatt_data.dart';
 import 'package:diamond_club/data/people_places_data.dart';
+import 'package:diamond_club/data/reserve_data.dart';
+import 'package:diamond_club/data/reserve_rooms_data.dart';
 import 'package:diamond_club/data/resort_amenities.dart';
 import 'package:diamond_club/data/room_data.dart';
 import 'package:diamond_club/data/spa_data.dart';
@@ -32,24 +35,25 @@ class EventCatalog {
     ImagesLink.attractions,
   ];
 
-  /// St. Regis Kanai Resort er tile image (label -> image)
+  /// St. Regis Kanai Resort er tile image (label -> image). Web er moto.
+  /// Dining tile er image web er page e pai ni, tai age er-ta.
   static const Map<String, String> _stRegisTileImages = {
-    'Rooms & Suits': ImagesLink.rooms_suits,
+    'Rooms & Suits': ReserveImages.stRegisRooms,
     'Dining': ImagesLink.dining,
-    'Pools & Beach': ImagesLink.poolBeach,
-    'Wellness & Fitness': ImagesLink.wellness_fitness,
-    'Spa': ImagesLink.spa,
-    'Gallery': ImagesLink.gallery,
+    'Pools & Beach': ReserveImages.stRegisPools,
+    'Wellness & Fitness': ReserveImages.stRegisWellness,
+    'Spa': ReserveImages.stRegisSpa,
+    'Gallery': ReserveImages.stRegisGallery,
   };
 
-  /// The Edition Resort er tile image (label -> image)
+  /// The Edition Resort er tile image (label -> image). Web er moto.
   static const Map<String, String> _editionTileImages = {
-    'Rooms & Suits': ImagesLink.edi_room,
+    'Rooms & Suits': ReserveImages.editionRooms,
     'Dining': ImagesLink.edi_dining,
-    'Pools & Beach': ImagesLink.edi_pool,
-    'Spa': ImagesLink.edi_spa,
-    'Wellness & Fitness': ImagesLink.ediWellness,
-    'Gallery': ImagesLink.edi_gallery,
+    'Pools & Beach': ReserveImages.editionPools,
+    'Spa': ReserveImages.editionSpa,
+    'Wellness & Fitness': ReserveImages.editionWellness,
+    'Gallery': ReserveImages.editionGallery,
   };
 
   /// Waldorf Astoria Riviera Maya er tile image (label -> image)
@@ -130,12 +134,30 @@ class EventCatalog {
     );
   }
 
-  static List<ImageTile> get _experiences => [
-    ImageTile(label: 'Entertainment', image: _pool[3]),
-    ImageTile(label: 'Kids Program', image: _pool[4]),
-    ImageTile(label: 'Scholars', image: _pool[5]),
-    ImageTile(label: 'Our Chefs', image: _pool[6]),
-    ImageTile(label: 'Kosher Supervision', image: _pool[7]),
+  /// Reserve er "Program" + "Dining" section (web: Entertainment, Kids Program,
+  /// Scholars & Cantor, Celebrity Chefs, Kosher Supervision)
+  static List<ImageTile> get _reserveExperiences => [
+    ImageTile(
+      label: 'Entertainment',
+      image: ReserveImages.programEntertainment,
+    ),
+    ImageTile(label: 'Kids Program', image: ReserveImages.programKids),
+    ImageTile(
+      label: 'Scholars & Cantor',
+      image: ReserveImages.programScholars,
+    ),
+    ImageTile(label: 'Celebrity Chefs', image: ReserveImages.chefRogoff),
+    ImageTile(
+      label: 'Kosher Supervision',
+      image: ReserveImages.kosherSupervision,
+    ),
+  ];
+
+  static List<ImageTile> get _reserveExplore => [
+    ImageTile(
+      label: 'Attractions',
+      image: ReserveImages.exploreAttractions,
+    ),
   ];
 
   /// Gold er "Programs" section (Figma order, Spa shoho)
@@ -187,8 +209,8 @@ class EventCatalog {
   static EventDetailModel _reserve(ProgramModel? program) {
     return EventDetailModel(
       title: program?.title ?? 'Diamond Club Reserve',
-      subtitle: program?.subtitle ?? 'Our most exclusive Passover experience',
-      heroImage: program?.image ?? _pool[0],
+      subtitle: ReserveData.subtitle,
+      heroImage: ReserveImages.eventHero,
       partners: const ['ST.REGIS', 'PASSOVER 2027', 'EDITION'],
       highlights: const [
         'The highest level of luxury accommodations',
@@ -196,45 +218,45 @@ class EventCatalog {
         'Premium dining & signature experience',
         'Limited availability',
       ],
-      about: const [
-        'This Passover, Diamond Club will host its renowned program in Kanai at the Edition Resort & The St. Regis Luxe Tower C, exclusively reserved for our guests, creating a luxurious and intimate Five-Diamond experience.',
-        'Kanai provides an extraordinary luxury escape within a 680-acre gated sanctuary. This exclusive oasis is home to the prestigious St. Regis and Edition resorts, seamlessly blending opulence with the natural beauty of the Riviera Maya and a protected mangrove reserve. 91% of Kanai\'s landscape remains untouched, preserving local wildlife and the lush jungle environment.',
-        'With 2 miles of pristine white sand, Kanai\'s beaches sit just half a mile from one of the world\'s largest coral reefs—a vibrant underwater haven of diverse marine life and stunning coral formations, making it a true paradise of nature.',
-      ],
+      about: ReserveData.about,
       stays: [
         ResortModel(
           name: 'The St. Regis Kanai Resort',
-          heroImage: ImagesLink.kanai_resort, // stay card er image
-          detailHeroImage: ImagesLink.kanai_resort_top, // resort details hero
+          heroImage: ReserveImages.stayStRegis, // stay card er image
+          detailHeroImage: ReserveImages.stRegisHero, // resort details hero
           sections: _tiles(
             _reserveTiles,
             0,
             images: _stRegisTileImages,
           ),
-          rooms: RoomData.kanaiRooms,
+          rooms: ReserveRoomsData.stRegisRooms,
           dining: ResortAmenities.kanaiDining,
           pools: ResortAmenities.kanaiPools,
           wellness: ResortAmenities.kanaiWellness,
           spa: SpaData.kanaiSpa,
         ),
         ResortModel(
-          name: 'The Edition Resort',
-          heroImage: ImagesLink.edition_resort, // stay card er image
-          detailHeroImage: ImagesLink.edition_resort_top, // resort details hero
+          name: 'The Riviera Maya EDITION at Kanai',
+          heroImage: ReserveImages.stayEdition, // stay card er image
+          detailHeroImage: ReserveImages.editionHero, // resort details hero
           sections: _tiles(
             _editionTiles,
             4,
             images: _editionTileImages,
           ),
-          rooms: RoomData.editionRooms,
+          rooms: ReserveRoomsData.editionRooms,
           dining: ResortAmenities.editionDining,
           pools: ResortAmenities.editionPools,
           wellness: ResortAmenities.editionWellness,
           // TODO: Edition er Spa photo pele ekhane spa: dite hobe
         ),
       ],
-      experiences: _experiences,
-      explore: _explore,
+      experiences: _reserveExperiences,
+      explore: _reserveExplore,
+      scholars: ReserveData.scholars,
+      entertainment: ReserveData.entertainment,
+      kidsPrograms: ReserveData.kidsPrograms,
+      attractions: ReserveData.attractions,
     );
   }
 
