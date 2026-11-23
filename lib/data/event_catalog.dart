@@ -7,6 +7,8 @@ import 'package:diamond_club/data/models/event_detail_models.dart';
 import 'package:diamond_club/data/park_hyatt_data.dart';
 import 'package:diamond_club/data/people_places_data.dart';
 import 'package:diamond_club/data/reserve_data.dart';
+import 'package:diamond_club/data/reserve_dining_data.dart';
+import 'package:diamond_club/data/reserve_pools_data.dart';
 import 'package:diamond_club/data/reserve_rooms_data.dart';
 import 'package:diamond_club/data/resort_amenities.dart';
 import 'package:diamond_club/data/room_data.dart';
@@ -230,8 +232,8 @@ class EventCatalog {
             images: _stRegisTileImages,
           ),
           rooms: ReserveRoomsData.stRegisRooms,
-          dining: ResortAmenities.kanaiDining,
-          pools: ResortAmenities.kanaiPools,
+          dining: ReserveDiningData.stRegisDining,
+          pools: ReservePoolsData.stRegisPools,
           wellness: ResortAmenities.kanaiWellness,
           spa: SpaData.kanaiSpa,
         ),
@@ -245,8 +247,8 @@ class EventCatalog {
             images: _editionTileImages,
           ),
           rooms: ReserveRoomsData.editionRooms,
-          dining: ResortAmenities.editionDining,
-          pools: ResortAmenities.editionPools,
+          dining: ReserveDiningData.editionDining,
+          pools: ReservePoolsData.editionPools,
           wellness: ResortAmenities.editionWellness,
           // TODO: Edition er Spa photo pele ekhane spa: dite hobe
         ),

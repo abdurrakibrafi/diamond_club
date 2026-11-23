@@ -21,6 +21,13 @@ const Map<String, String> _getterNames = {
   'edition': 'editionRooms',
 };
 
+/// Resort er room image er file name je prefix diye shuru hoy.
+/// Eta diye header er logo gulo bad jay.
+const Map<String, String> _imagePrefix = {
+  'st-regis': 'stregis',
+  'edition': 'edition',
+};
+
 /// Web er order e room slug
 const Map<String, List<String>> _rooms = {
   'st-regis': [
@@ -145,7 +152,7 @@ String _cleanHtml(String html) => html
     .replaceAll(RegExp(r'<style[\s\S]*?</style>'), '')
     .replaceAll(RegExp(r'<!--[\s\S]*?-->'), '');
 
-_Room _parse(String slug, String rawHtml) {
+_Room _parse(String slug, String rawHtml, String imagePrefix) {
   final room = _Room()..slug = slug;
   final html = _cleanHtml(rawHtml);
 
@@ -204,12 +211,22 @@ _Room _parse(String slug, String rawHtml) {
   if (aboutKey.isNotEmpty) room.about = room.sections[aboutKey]!.join('\n\n');
 
   // Image: DOM order e unique
+  final all = <String>[];
   for (final m in RegExp(
     r'static(?:%2F|/)media(?:%2F|/)([A-Za-z0-9_.\-]+?\.(?:webp|jpe?g|png))',
   ).allMatches(html)) {
     final f = m.group(1)!;
-    if (!room.images.contains(f)) room.images.add(f);
+    if (!all.contains(f)) all.add(f);
   }
+
+  // Shudhu ei resort er room image. Header er logo gulo bad jay.
+  final roomImages =
+  all.where((f) => f.toLowerCase().startsWith(imagePrefix)).toList();
+  room.images.addAll(
+    roomImages.isNotEmpty
+        ? roomImages
+        : all.where((f) => !f.toLowerCase().contains('logo')),
+  );
 
   return room;
 }
@@ -364,7 +381,11 @@ Future<void> main() async {
         continue;
       }
 
-      final room = _parse(slug, utf8.decode(res.bytes, allowMalformed: true));
+      final room = _parse(
+        slug,
+        utf8.decode(res.bytes, allowMalformed: true),
+        _imagePrefix[resort.key]!,
+      );
 
       final missing = <String>[
         if (room.name.isEmpty) 'name',
@@ -388,7 +409,7 @@ Future<void> main() async {
       roomCount++;
       stdout.writeln(
         'OK    ${resort.key}/$slug  "${room.name}"  size=${room.size}  '
-            'images=${paths.length}  sections=${room.sections.keys.length}',
+            'images=${paths.length}  first=${room.images.isEmpty ? '-' : room.images.first}',
       );
 
       out.write(_roomCode(room, paths));
