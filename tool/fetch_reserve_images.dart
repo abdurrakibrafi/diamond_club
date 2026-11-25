@@ -28,6 +28,9 @@ const Map<String, String> _images = {
   'stRegisSpa': 'stregis-5.411l6ycpgl67r.jpg',
   'stRegisGallery': 'stregis-6.3qka-7keqqk4z.jpg',
 
+  // St. Regis spa page gallery
+  'stRegisSpaGallery': 'stregis-4.1u7ukhwfdmibd.jpg',
+
   // Edition hero + tiles
   'editionHero': 'edition-1.00j1n_h9hmks5.jpg',
   'editionRooms': 'edition-rooms-1.2gnpjznvrc8h_.jpg',
@@ -35,6 +38,10 @@ const Map<String, String> _images = {
   'editionWellness': 'edition-wellness-2.3q1lu82f032d_.jpg',
   'editionSpa': 'edition-wellness-1.1cv7k0ec2_zhk.jpg',
   'editionGallery': 'edition-resort-gallery-1.2hpumiz0ltz5d.jpg',
+
+  // Edition spa page gallery (editionSpa = prothom image)
+  'editionSpa3': 'edition-wellness-3.0tt4-j6it9u8j.jpg',
+  'editionSpa4': 'edition-wellness-4.02d1ismi0t12e.jpg',
 
   // Program tiles
   'programEntertainment': 'reserve-entertainment-concert.0kelmhiscd3wr.jpg',
@@ -84,7 +91,8 @@ String? _findExisting(Directory dir, String key) {
   for (final e in dir.listSync()) {
     if (e is File) {
       final name = e.uri.pathSegments.last;
-      if (name.startsWith('$key.')) return '$_dir/$name';
+      final dot = name.lastIndexOf('.');
+      if (dot > 0 && name.substring(0, dot) == key) return '$_dir/$name';
     }
   }
   return null;

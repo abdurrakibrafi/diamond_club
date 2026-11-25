@@ -10,9 +10,9 @@ import 'package:diamond_club/data/reserve_data.dart';
 import 'package:diamond_club/data/reserve_dining_data.dart';
 import 'package:diamond_club/data/reserve_pools_data.dart';
 import 'package:diamond_club/data/reserve_rooms_data.dart';
+import 'package:diamond_club/data/reserve_wellness_data.dart';
 import 'package:diamond_club/data/resort_amenities.dart';
 import 'package:diamond_club/data/room_data.dart';
-import 'package:diamond_club/data/spa_data.dart';
 import 'package:diamond_club/data/waldorf_data.dart';
 
 /// Event Details screen er data. Tin ta event: Reserve, Gold (Guettaway), Blue.
@@ -234,8 +234,8 @@ class EventCatalog {
           rooms: ReserveRoomsData.stRegisRooms,
           dining: ReserveDiningData.stRegisDining,
           pools: ReservePoolsData.stRegisPools,
-          wellness: ResortAmenities.kanaiWellness,
-          spa: SpaData.kanaiSpa,
+          wellness: ReserveWellnessData.stRegisWellness,
+          spa: ReserveWellnessData.stRegisSpa,
         ),
         ResortModel(
           name: 'The Riviera Maya EDITION at Kanai',
@@ -249,8 +249,8 @@ class EventCatalog {
           rooms: ReserveRoomsData.editionRooms,
           dining: ReserveDiningData.editionDining,
           pools: ReservePoolsData.editionPools,
-          wellness: ResortAmenities.editionWellness,
-          // TODO: Edition er Spa photo pele ekhane spa: dite hobe
+          wellness: ReserveWellnessData.editionWellness,
+          spa: ReserveWellnessData.editionSpa,
         ),
       ],
       experiences: _reserveExperiences,
