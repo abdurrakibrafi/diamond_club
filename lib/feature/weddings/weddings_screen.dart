@@ -68,27 +68,14 @@ class _NetImage extends StatelessWidget {
   final double? width;
   final BoxFit fit;
 
+  /// [url] ekhon bundle kora asset path (weddings_data er _m)
   @override
   Widget build(BuildContext context) {
-    return Image.network(
+    return Image.asset(
       url,
       height: height,
       width: width,
       fit: fit,
-      loadingBuilder: (context, child, progress) {
-        if (progress == null) return child;
-        return Container(
-          height: height,
-          width: width,
-          color: _softBg,
-          alignment: Alignment.center,
-          child: const SizedBox(
-            width: 22,
-            height: 22,
-            child: CircularProgressIndicator(strokeWidth: 2, color: _gold),
-          ),
-        );
-      },
       errorBuilder: (context, error, stack) => Container(
         height: height,
         width: width,

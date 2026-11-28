@@ -64,34 +64,43 @@ class PoolDetailsScreen extends GetView<PoolDetailsController> {
                         height: 1.5,
                       ),
                     ),
-                    const SizedBox(height: 16),
-                    const Divider(height: 1, color: DcColors.divider),
-                    const SizedBox(height: 16),
-                    _sectionTitle(
-                      const Icon(
-                        Icons.schedule,
-                        size: 22,
-                        color: DcColors.textDark,
+                    // Web e schedule / location na thakle section lukano
+                    if (pool.schedule.isNotEmpty ||
+                        pool.locationDetail.isNotEmpty) ...[
+                      const SizedBox(height: 16),
+                      const Divider(height: 1, color: DcColors.divider),
+                      const SizedBox(height: 16),
+                    ],
+                    if (pool.schedule.isNotEmpty) ...[
+                      _sectionTitle(
+                        const Icon(
+                          Icons.schedule,
+                          size: 22,
+                          color: DcColors.textDark,
+                        ),
+                        'Schedule',
                       ),
-                      'Schedule',
-                    ),
-                    const SizedBox(height: 10),
-                    for (final row in pool.schedule) _scheduleRow(row),
-                    const SizedBox(height: 12),
-                    _sectionTitle(
-                      SvgPicture.asset(
-                        ImagesLink.map,
-                        width: 22,
-                        height: 22,
-                        color: Colors.black,
+                      const SizedBox(height: 10),
+                      for (final row in pool.schedule) _scheduleRow(row),
+                      const SizedBox(height: 12),
+                    ],
+                    if (pool.locationDetail.isNotEmpty) ...[
+                      _sectionTitle(
+                        SvgPicture.asset(
+                          ImagesLink.map,
+                          width: 22,
+                          height: 22,
+                          color: Colors.black,
+                        ),
+                        'Location',
                       ),
-                      'Location',
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      pool.locationDetail,
-                      style: AppText.sans(size: 12, color: DcColors.textDark),
-                    ),
+                      const SizedBox(height: 10),
+                      Text(
+                        pool.locationDetail,
+                        style:
+                            AppText.sans(size: 12, color: DcColors.textDark),
+                      ),
+                    ],
                     const SizedBox(height: 24),
                   ],
                 ),

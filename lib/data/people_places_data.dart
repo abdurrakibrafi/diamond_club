@@ -44,7 +44,7 @@ class PeoplePlacesData {
       'With more than 17 years of experience as a distinguished Hazzan and spiritual leader in South Florida, Rabbi Michael Mizrahi is celebrated for his soulful voice, inspiring leadership, and remarkable ability to create meaningful and uplifting prayer experiences.\n\n'
           'A graduate of Yeshiva Chofetz Chaim in Vancouver and Miami, Rabbi Mizrahi began his journey at the Mo and David Synagogue before assuming leadership of the Moroccan Minyan at Aventura Chabad, where he has earned widespread respect as a dedicated scholar, educator, and lecturer.\n\n'
           'Known for his beautiful melodies, heartfelt delivery, and deep appreciation for Sephardic traditions, Rabbi Mizrahi brings a unique blend of musical artistry, spiritual depth, and genuine warmth to every service. His ability to connect with congregants through both prayer and personal interaction creates an atmosphere of inspiration, unity, and meaningful celebration.\n\n'
-          'Diamond Club Vacations is delighted to welcome Rabbi Michael Mizrahi to Diamond Blue for Pesach 2027. His extraordinary voice, engaging personality, and uplifting presence will enrich our Yom Tov services, bringing an exceptional dimension of tradition, inspiration, and spiritual connection to an unforgettable luxury Pesach experience.',
+          'Diamond Club Vacations is delighted to welcome Rabbi Michael Mizrahi to Casa Nizuc by DCV for Pesach 2027. His extraordinary voice, engaging personality, and uplifting presence will enrich our Yom Tov services, bringing an exceptional dimension of tradition, inspiration, and spiritual connection to an unforgettable luxury Pesach experience.',
       image: CasaNizucImages.scholarMizrahi,
     ),
     ScholarItem(

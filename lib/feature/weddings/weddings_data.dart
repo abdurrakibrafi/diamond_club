@@ -1,7 +1,6 @@
-const String _base =
-    'https://www.dcvacations.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2F';
-
-String _m(String file, {int w = 1080}) => '$_base$file&w=$w&q=75';
+/// Web er wedding photo gulo app e bundle kora (assets/images/weddings/),
+/// file er nam web er media file er motoi.
+String _m(String file) => 'assets/images/weddings/$file';
 
 class WeddingVenue {
   const WeddingVenue({
@@ -115,12 +114,12 @@ class WeddingsData {
   WeddingsData._();
 
   static const String brochureUrl =
-      'https://www.dcvacations.com/documents/Casa-Nizuc-Wedding-Presentation.pdf';
+      'https://diamond-club-main.vercel.app/documents/Casa-Nizuc-Wedding-Presentation.pdf';
 
   // 3rd-floor floor map: website theke original image download kore ei path e rakho
-  //static const String floorMapAsset = 'assets/images/weddings_floor_map.png';
+  //static const String floorMapAsset = 'assets/images/weddings_floor_map.webp';
 
-  static final String hero = _m('casa-nizuc-gallery-40.36u2brpc_dg8m.webp', w: 1920);
+  static final String hero = _m('casa-nizuc-gallery-40.36u2brpc_dg8m.webp');
   static final String lobby = _m('casa-nizuc-gallery-05.3f7xslit2bknf.webp');
   static final String culinaryFire = _m('wedding-culinary-fire.3amhko0so75bv.jpeg');
   static final String roomsHeader = _m('casa-nizuc-room-king-balcony.03_r6zon7q3q1.webp');

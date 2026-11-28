@@ -1,4 +1,5 @@
 import 'package:diamond_club/config/imagesUrl.dart';
+import 'package:diamond_club/routes/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -16,6 +17,11 @@ class ProfileMenuItem {
 
 class ProfileController extends GetxController {
   late final List<ProfileMenuItem> menu = [
+    ProfileMenuItem(
+      icon: ImagesLink.aboutIcon,
+      title: 'About Us',
+      onTap: onAbout,
+    ),
     ProfileMenuItem(
       icon: ImagesLink.starIcon,
       title: 'Rate Us',
@@ -36,26 +42,24 @@ class ProfileController extends GetxController {
       title: 'Privacy Policy',
       onTap: onPrivacy,
     ),
+    ProfileMenuItem(
+      icon: ImagesLink.contactIcon,
+      title: 'Contact Us',
+      onTap: onContact,
+    ),
   ];
 
-  void onSignIn() {
-    // TODO: login screen e navigate korbo
-    // Get.toNamed(AppRoutes.LOGINSCREEN);
-  }
+  void onSignIn() => Get.toNamed(AppRoutes.SIGNIN);
 
-  void onRateUs() {
-    // TODO: store rating link (url_launcher / in_app_review)
-  }
+  void onAbout() => Get.toNamed(AppRoutes.ABOUT);
 
-  void onShareApp() {
-    // TODO: share_plus add kore share korbo
-  }
+  void onRateUs() => Get.toNamed(AppRoutes.RATEUS);
 
-  void onTerms() {
-    // TODO: terms screen ba url_launcher
-  }
+  void onShareApp() => Get.toNamed(AppRoutes.SHAREAPP);
 
-  void onPrivacy() {
-    // TODO: privacy screen ba url_launcher
-  }
+  void onTerms() => Get.toNamed(AppRoutes.TERMS);
+
+  void onPrivacy() => Get.toNamed(AppRoutes.PRIVACY);
+
+  void onContact() => Get.toNamed(AppRoutes.CONTACT);
 }

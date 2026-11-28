@@ -53,6 +53,9 @@ class EventDetailModel {
   final List<String> about;
   final List<ResortModel> stays;
 
+  /// Web er program brochure (PDF). Null hole Brochure button dekhabe na.
+  final String? brochureUrl;
+
   /// Experiences screen er heading. Null hole [title] / [subtitle] i dekhabe.
   /// (Gold: "Diamond Club Production", Blue: "Diamond Club Blue", Figma moto)
   final String? experiencesScreenTitle;
@@ -84,6 +87,7 @@ class EventDetailModel {
     required this.highlights,
     required this.about,
     required this.stays,
+    this.brochureUrl,
     this.experiencesScreenTitle,
     this.experiencesScreenSubtitle,
     this.stayAspectRatio = 257 / 116,

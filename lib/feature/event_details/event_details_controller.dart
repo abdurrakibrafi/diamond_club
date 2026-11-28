@@ -6,6 +6,7 @@ import 'package:diamond_club/routes/routes.dart';
 import 'package:diamond_club/widgets/info_modal.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class EventDetailsController extends GetxController {
   late final EventDetailModel event;
@@ -18,6 +19,25 @@ class EventDetailsController extends GetxController {
   }
 
   void onSeeDetails() => Get.toNamed(AppRoutes.EVENTEXPERIENCES);
+
+  /// Program brochure (PDF, ~14 MB) browser e khule; app e bundle kora nai
+  Future<void> openBrochure() async {
+    final url = event.brochureUrl;
+    if (url == null) return;
+    var opened = false;
+    try {
+      opened = await launchUrl(Uri.parse(url),
+          mode: LaunchMode.externalApplication);
+    } catch (_) {}
+    if (!opened) {
+      Get.snackbar(
+        'Brochure',
+        'Could not open the brochure on this device.',
+        snackPosition: SnackPosition.BOTTOM,
+        margin: const EdgeInsets.all(16),
+      );
+    }
+  }
 
   void onResortTap(ResortModel resort) {
     Get.toNamed(AppRoutes.RESORTDETAILS, arguments: resort);

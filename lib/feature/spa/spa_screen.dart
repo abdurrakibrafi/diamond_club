@@ -55,34 +55,44 @@ class SpaScreen extends GetView<SpaController> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SizedBox(height: 20),
-                    _sectionTitle(
-                      const Icon(
-                        Icons.schedule,
-                        size: 22,
-                        color: DcColors.textDark,
+                    // Web e schedule / location na thakle section lukano
+                    if (spa.schedule.isNotEmpty) ...[
+                      const SizedBox(height: 20),
+                      _sectionTitle(
+                        const Icon(
+                          Icons.schedule,
+                          size: 22,
+                          color: DcColors.textDark,
+                        ),
+                        'Schedule',
                       ),
-                      'Schedule',
-                    ),
-                    const SizedBox(height: 10),
-                    for (final row in spa.schedule) _scheduleRow(row),
-                    const SizedBox(height: 12),
-                    const Divider(height: 1, color: DcColors.divider),
-                    const SizedBox(height: 16),
-                    _sectionTitle(
-                      SvgPicture.asset(
-                        ImagesLink.map,
-                        width: 22,
-                        height: 22,
-                        color: Colors.black
+                      const SizedBox(height: 10),
+                      for (final row in spa.schedule) _scheduleRow(row),
+                      const SizedBox(height: 12),
+                    ],
+                    if (spa.schedule.isNotEmpty &&
+                        spa.locationDetail.isNotEmpty) ...[
+                      const Divider(height: 1, color: DcColors.divider),
+                      const SizedBox(height: 16),
+                    ],
+                    if (spa.locationDetail.isNotEmpty) ...[
+                      if (spa.schedule.isEmpty) const SizedBox(height: 20),
+                      _sectionTitle(
+                        SvgPicture.asset(
+                          ImagesLink.map,
+                          width: 22,
+                          height: 22,
+                          color: Colors.black,
+                        ),
+                        'Location',
                       ),
-                      'Location',
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      spa.locationDetail,
-                      style: AppText.sans(size: 14, color: DcColors.textDark),
-                    ),
+                      const SizedBox(height: 10),
+                      Text(
+                        spa.locationDetail,
+                        style:
+                            AppText.sans(size: 14, color: DcColors.textDark),
+                      ),
+                    ],
                     const SizedBox(height: 24),
                   ],
                 ),

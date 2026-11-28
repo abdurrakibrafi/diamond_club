@@ -12,13 +12,13 @@ class EventsController extends GetxController {
       image: ImagesLink.programReserve,
     ),
     ProgramModel(
-      title: 'Guettaway a DCV Program',
+      title: 'Guettaway',
       subtitle: 'Elevated Pesach for the Heimish Family',
       location: 'The Riviera Maya, Amai',
       image: ImagesLink.programGuettaway,
     ),
     ProgramModel(
-      title: 'Diamond Blue by DCV',
+      title: 'Casa Nizuc by DCV',
       subtitle: 'Luxury made accessible',
       location: 'Cancun Mexico',
       image: ImagesLink.programDiamondBlue,

@@ -44,6 +44,7 @@ class EventDetailsScreen extends GetView<EventDetailsController> {
                   ),
                   _partners(e.partners),
                   _highlights(e.highlights),
+                  if (e.brochureUrl != null) _brochure(),
                   _about(e.about),
                   const SizedBox(height: 16),
                 ],
@@ -111,6 +112,34 @@ class EventDetailsScreen extends GetView<EventDetailsController> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
       child: Row(children: items),
+    );
+  }
+
+  /// Web er moto program brochure (PDF) khule
+  Widget _brochure() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+      child: SizedBox(
+        width: double.infinity,
+        height: 44,
+        child: OutlinedButton.icon(
+          onPressed: controller.openBrochure,
+          icon: const Icon(Icons.picture_as_pdf_outlined, size: 20),
+          label: Text(
+            'Brochure',
+            style: AppText.sans(
+              size: 14,
+              weight: FontWeight.w700,
+              color: DcColors.primary,
+            ),
+          ),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: DcColors.primary,
+            side: const BorderSide(color: DcColors.primary),
+            shape: const StadiumBorder(),
+          ),
+        ),
+      ),
     );
   }
 

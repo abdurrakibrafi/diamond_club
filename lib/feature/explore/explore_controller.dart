@@ -1,7 +1,5 @@
 import 'package:diamond_club/config/imagesUrl.dart';
-import 'package:diamond_club/data/event_catalog.dart';
 import 'package:diamond_club/data/models/content_models.dart';
-import 'package:diamond_club/data/models/event_detail_models.dart';
 import 'package:diamond_club/feature/navigation/navigation_controller.dart';
 import 'package:diamond_club/feature/weddings/weddings_screen.dart';
 import 'package:diamond_club/routes/routes.dart';
@@ -18,7 +16,7 @@ class ExploreController extends GetxController {
       target: ServiceTarget.passoverEvents,
     ),
     ServiceModel(
-      title: '',
+      title: 'Casa Nizuc',
       subtitle: 'Year-round luxury kosher hospitality in the heart of Riviera Maya.',
       image: ImagesLink.serviceCasaNizuc,
       bottomCentered: true,
@@ -47,8 +45,8 @@ class ExploreController extends GetxController {
         break;
 
       case ServiceTarget.casaNizuc:
-      // Diamond Blue event er Casa Nizuc resort er details
-        Get.toNamed(AppRoutes.RESORTDETAILS, arguments: _casaNizucResort());
+      // Web er /casa-nizuc section (year-round resort: GKDE, Shabbat, ...)
+        Get.toNamed(AppRoutes.CASANIZUC);
         break;
 
       case ServiceTarget.weddings:
@@ -77,18 +75,5 @@ class ExploreController extends GetxController {
       colorText: Colors.white,
       duration: const Duration(seconds: 2),
     );
-  }
-
-  /// Blue event theke Casa Nizuc resort ber kore (data ek jaygay thake, alada copy lage na)
-  ResortModel _casaNizucResort() {
-    final event = EventCatalog.forProgram(
-      ProgramModel(
-        title: 'Diamond Blue by DCV',
-        subtitle: 'Luxury made accessible',
-        location: 'Cancun Mexico',
-        image: ImagesLink.programDiamondBlue,
-      ),
-    );
-    return event.stays.first;
   }
 }

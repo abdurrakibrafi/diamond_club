@@ -1,19 +1,14 @@
 import 'package:diamond_club/config/casa_nizuc_images.dart';
+import 'package:diamond_club/config/guettaway_images.dart';
 import 'package:diamond_club/config/imagesUrl.dart';
 import 'package:diamond_club/config/reserve_images.dart';
 import 'package:diamond_club/data/casa_nizuc_data.dart';
+import 'package:diamond_club/data/guettaway_data.dart';
 import 'package:diamond_club/data/models/content_models.dart';
 import 'package:diamond_club/data/models/event_detail_models.dart';
-import 'package:diamond_club/data/park_hyatt_data.dart';
 import 'package:diamond_club/data/people_places_data.dart';
 import 'package:diamond_club/data/reserve_data.dart';
-import 'package:diamond_club/data/reserve_dining_data.dart';
-import 'package:diamond_club/data/reserve_pools_data.dart';
-import 'package:diamond_club/data/reserve_rooms_data.dart';
-import 'package:diamond_club/data/reserve_wellness_data.dart';
-import 'package:diamond_club/data/resort_amenities.dart';
-import 'package:diamond_club/data/room_data.dart';
-import 'package:diamond_club/data/waldorf_data.dart';
+import 'package:diamond_club/data/resort_pages_data.dart';
 
 /// Event Details screen er data. Tin ta event: Reserve, Gold (Guettaway), Blue.
 /// TODO: API ready hole ei pura file API response diye replace hobe.
@@ -58,22 +53,27 @@ class EventCatalog {
     'Gallery': ReserveImages.editionGallery,
   };
 
-  /// Waldorf Astoria Riviera Maya er tile image (label -> image)
-  static const Map<String, String> _waldorfTileImages = {
-    'Rooms & Suits': ImagesLink.waldorf_room_suits,
-    'Dining': ImagesLink.waldorf_dining,
-    'Pools & Beach': ImagesLink.waldorf_pool_beach,
-    'Wellness & Fitness': ImagesLink.waldorf_wellness,
+  /// Waldorf Astoria Riviera Maya er tile image (label -> image).
+  /// Rooms / Dining / Pools / Spa: web er prothom photo.
+  static Map<String, String> get _waldorfTileImages => {
+    'Rooms & Suits': ResortPagesData.waldorfRooms.first.thumbnail,
+    'Dining': ResortPagesData.waldorfDining.first.thumbnail,
+    'Pools & Beach': ResortPagesData.waldorfPools.first.thumbnail,
+    'Spa': ResortPagesData.waldorfSpa!.thumbnail,
+    'Wellness & Fitness':
+        ResortPagesData.waldorfWellness.first.items.first.image,
     'Gallery': ImagesLink.waldorf_gallery,
   };
 
-  /// Park Hyatt Riviera Maya er tile image (label -> image)
-  static const Map<String, String> _parkHyattTileImages = {
-    'Rooms & Suits': ImagesLink.park_room_shits,
-    'Dining': ImagesLink.park_dining,
-    'Pools & Beach': ImagesLink.park_pool_beach,
-    'Spa': ImagesLink.park_spa,
-    'Wellness & Fitness': ImagesLink.park_wellness,
+  /// Park Hyatt Riviera Maya er tile image (label -> image).
+  /// Rooms / Dining / Pools / Spa: web er prothom photo.
+  static Map<String, String> get _parkHyattTileImages => {
+    'Rooms & Suits': ResortPagesData.parkHyattRooms.first.thumbnail,
+    'Dining': ResortPagesData.parkHyattDining.first.thumbnail,
+    'Pools & Beach': ResortPagesData.parkHyattPools.first.thumbnail,
+    'Spa': ResortPagesData.parkHyattSpa!.thumbnail,
+    'Wellness & Fitness':
+        ResortPagesData.parkHyattWellness.first.items.first.image,
     'Gallery': ImagesLink.park_gallery,
   };
 
@@ -166,13 +166,13 @@ class EventCatalog {
   static List<ImageTile> get _goldPrograms => [
     ImageTile(
       label: 'Entertainment',
-      image: ImagesLink.diamond_entertainment,
+      image: ReserveImages.programEntertainment, // web: entertainment header
     ),
-    ImageTile(label: 'Kids Program', image: _pool[4]),
+    ImageTile(label: 'Kids Program', image: GuettawayImages.kidsProgram),
     ImageTile(label: 'Spa', image: ImagesLink.spa),
     ImageTile(label: 'Kosher Supervision', image: _pool[7]),
     ImageTile(label: 'Chefs', image: _pool[6]),
-    ImageTile(label: 'Scholars', image: _pool[5]),
+    ImageTile(label: 'Scholars', image: ReserveImages.programScholars), // web: scholars header
   ];
 
   /// Blue er "Program" section (web: Entertainment, Kids Program, Scholars)
@@ -185,9 +185,11 @@ class EventCatalog {
     ImageTile(label: 'Scholars', image: CasaNizucImages.programScholars),
   ];
 
-  static List<ImageTile> get _explore => [
-    ImageTile(label: 'Attractions', image: _pool[8]),
+  /// Guettaway er "Attractions" tile (web: attractions header image)
+  static List<ImageTile> get _goldExplore => [
+    ImageTile(label: 'Attractions', image: GuettawayImages.attractionsHeader),
   ];
+
 
   /// Blue er "Local Attractions" section (web: Local Attractions, Beach Club, La Aldea)
   static List<ImageTile> get _blueExplore => [
@@ -203,7 +205,10 @@ class EventCatalog {
     final title = (program?.title ?? '').toLowerCase();
 
     if (title.contains('guettaway')) return _gold(program!);
-    if (title.contains('blue')) return _blue(program!);
+    // Web e "Diamond Blue by DCV" er notun nam "Casa Nizuc by DCV"
+    if (title.contains('casa nizuc') || title.contains('blue')) {
+      return _blue(program!);
+    }
     return _reserve(program);
   }
 
@@ -213,6 +218,8 @@ class EventCatalog {
       title: program?.title ?? 'Diamond Club Reserve',
       subtitle: ReserveData.subtitle,
       heroImage: ReserveImages.eventHero,
+      brochureUrl:
+          'https://diamond-club-main.vercel.app/brochures/diamond-club-reserve.pdf',
       partners: const ['ST.REGIS', 'PASSOVER 2027', 'EDITION'],
       highlights: const [
         'The highest level of luxury accommodations',
@@ -231,14 +238,14 @@ class EventCatalog {
             0,
             images: _stRegisTileImages,
           ),
-          rooms: ReserveRoomsData.stRegisRooms,
-          dining: ReserveDiningData.stRegisDining,
-          pools: ReservePoolsData.stRegisPools,
-          wellness: ReserveWellnessData.stRegisWellness,
-          spa: ReserveWellnessData.stRegisSpa,
+          rooms: ResortPagesData.stRegisRooms,
+          dining: ResortPagesData.stRegisDining,
+          pools: ResortPagesData.stRegisPools,
+          wellness: ResortPagesData.stRegisWellness,
+          spa: ResortPagesData.stRegisSpa,
         ),
         ResortModel(
-          name: 'The Riviera Maya EDITION at Kanai',
+          name: 'The Edition Resort',
           heroImage: ReserveImages.stayEdition, // stay card er image
           detailHeroImage: ReserveImages.editionHero, // resort details hero
           sections: _tiles(
@@ -246,11 +253,11 @@ class EventCatalog {
             4,
             images: _editionTileImages,
           ),
-          rooms: ReserveRoomsData.editionRooms,
-          dining: ReserveDiningData.editionDining,
-          pools: ReservePoolsData.editionPools,
-          wellness: ReserveWellnessData.editionWellness,
-          spa: ReserveWellnessData.editionSpa,
+          rooms: ResortPagesData.editionRooms,
+          dining: ResortPagesData.editionDining,
+          pools: ResortPagesData.editionPools,
+          wellness: ResortPagesData.editionWellness,
+          spa: ResortPagesData.editionSpa,
         ),
       ],
       experiences: _reserveExperiences,
@@ -262,45 +269,40 @@ class EventCatalog {
     );
   }
 
-  // ---------------- Diamond Club Gold (Guettaway a DCV Program) ----------------
+  // ---------------- Guettaway (A Diamond Club Production) ----------------
   static EventDetailModel _gold(ProgramModel program) {
     return EventDetailModel(
       title: program.title,
       subtitle: program.subtitle,
-      heroImage: program.image,
-      // Experiences screen er heading (Figma)
-      experiencesScreenTitle: 'Diamond Club Production',
-      experiencesScreenSubtitle: _screenSubtitle,
+      heroImage: GuettawayImages.hero,
+      brochureUrl:
+          'https://diamond-club-main.vercel.app/brochures/guettaway-pesach-2027-info-book.pdf',
+      // Experiences screen er heading
+      experiencesScreenTitle: 'Guettaway',
+      experiencesScreenSubtitle: 'A Diamond Club Production',
       partners: const ['PARK HYATT', 'PASSOVER 2027', 'WALDORF ASTORIA'],
-      highlights: const [
-        'Luxury accommodations & amenities',
-        'Exceptional dining & entertainment',
-        'Family-oriented programs',
-        'Outstanding value',
-      ],
-      about: [
-        'Guettaway × Diamond Club Vacations come together to create a first-of-its-kind, elevated Hamish Passover experience not simply a program, but a destination. Set across two spectacular five-diamond resorts, Waldorf Astoria Riviera Maya and Park Hyatt Riviera Maya, this extraordinary beachfront sanctuary spans hundreds of acres of pristine coastline and lush tropical jungle.',
-        'Guests will enjoy world-class accommodations, exceptional dining, pristine beaches, outstanding amenities and service, thoughtfully curated entertainment, and dedicated separate swimming options  all designed to deliver an uncompromising luxury Passover experience unlike anything before it, When two of the world’s leading luxury hotel brands and two of the most experienced names in kosher hospitality come together, it’s more than a program. It’s an experience.',
-      ],
+      highlights: GuettawayData.highlights,
+      about: GuettawayData.about,
       stays: [
         ResortModel(
           name: 'Waldorf Astoria Riviera Maya',
-          heroImage: ImagesLink.waldorf_astoria, // stay card er image
+          heroImage: GuettawayImages.stayWaldorf, // stay card er image (web)
           detailHeroImage: ImagesLink.waldorf_top_image, // resort details hero
           sections: _tiles(
-            _goldTiles,
+            _editionTiles, // web e Waldorf er Spa ache
             0,
             images: _waldorfTileImages,
             fallback: ImagesLink.waldorf_astoria,
           ),
-          rooms: WaldorfData.rooms,
-          dining: WaldorfData.dining,
-          pools: WaldorfData.pools,
-          wellness: WaldorfData.wellness,
+          rooms: ResortPagesData.waldorfRooms,
+          dining: ResortPagesData.waldorfDining,
+          pools: ResortPagesData.waldorfPools,
+          wellness: ResortPagesData.waldorfWellness,
+          spa: ResortPagesData.waldorfSpa,
         ),
         ResortModel(
           name: 'Park Hyatt Riviera Maya',
-          heroImage: ImagesLink.park_hyatt, // stay card er image
+          heroImage: GuettawayImages.stayParkHyatt, // stay card er image (web)
           detailHeroImage: ImagesLink.park_top_image, // resort details hero
           sections: _tiles(
             _editionTiles,
@@ -308,29 +310,32 @@ class EventCatalog {
             images: _parkHyattTileImages,
             fallback: ImagesLink.park_hyatt,
           ),
-          rooms: ParkHyattData.rooms,
-          dining: ParkHyattData.dining,
-          pools: ParkHyattData.pools,
-          wellness: ParkHyattData.wellness,
-          spa: ParkHyattData.spa,
+          rooms: ResortPagesData.parkHyattRooms,
+          dining: ResortPagesData.parkHyattDining,
+          pools: ResortPagesData.parkHyattPools,
+          wellness: ResortPagesData.parkHyattWellness,
+          spa: ResortPagesData.parkHyattSpa,
         ),
       ],
       stayAspectRatio: _wideStayRatio,
       experiencesTitle: 'Programs',
       experiences: _goldPrograms,
-      explore: _explore,
-      scholars: WaldorfData.scholars,
+      explore: _goldExplore,
+      scholars: GuettawayData.scholars,
+      entertainment: GuettawayData.entertainment,
+      kidsPrograms: GuettawayData.kidsPrograms,
+      attractions: GuettawayData.attractions,
     );
   }
 
-  // ---------------- Diamond Club Blue (Diamond Blue by DCV) ----------------
+  // ---------------- Casa Nizuc by DCV (age: Diamond Blue by DCV) ----------------
   static EventDetailModel _blue(ProgramModel program) {
     return EventDetailModel(
       title: program.title,
       subtitle: program.subtitle,
-      heroImage: program.image,
-      // Experiences screen er heading (Figma)
-      experiencesScreenTitle: 'Diamond Club Blue',
+      heroImage: ImagesLink.casaNizucHero, // web: programs/blue hero
+      // Experiences screen er heading
+      experiencesScreenTitle: 'Casa Nizuc by DCV',
       experiencesScreenSubtitle: _screenSubtitle,
       partners: const ['CASA NIZUC', 'MARRIOTT BONVOY'],
       highlights: const [
@@ -339,9 +344,30 @@ class EventCatalog {
         'Family-friendly atmosphere',
         'Most accessible price point',
       ],
-      about: [
-        'Diamond Blue by DCV was created to make an exceptional Passover experience more accessible. Enjoy the hospitality, outstanding cuisine, attentive service and thoughtful programming you expect from Diamond Club Vacations — all at an exceptional value.',
-        'Set at the brand-new Casa Nizuc Resort, Diamond Blue brings together great food, entertainment and warm hospitality for a memorable Passover in the Riviera Maya.',
+      // web: programs/blue/about
+      about: const [
+        'Introducing Casa Nizuc by DCV',
+        'Passover 2027 | Cancun, Mexico',
+        'The Diamond Club Tradition. A Fresh New Experience.',
+        'For years, Diamond Club Vacations has been recognized for creating exceptional Passover experiences at some of the Caribbean\'s most prestigious resorts. Our reputation has been built on outstanding hospitality, exceptional kosher cuisine, personalized service, and a commitment to making every guest feel at home.',
+        'Over the years, many have asked whether we could bring that same dedication to quality and hospitality to a more accessible Passover experience.',
+        'Casa Nizuc by DCV is our answer.',
+        'A fresh concept designed around what matters most: beautiful accommodations, outstanding dining, warm hospitality, and exceptional value.',
+        'Welcome to Casa Nizuc',
+        'For Passover 2027, we\'re delighted to introduce Casa Nizuc Resort, part of Marriott Bonvoy\'s Tribute Portfolio collection, located in Cancun\'s beautiful Nizuc area.',
+        'With contemporary accommodations, distinctive dining venues, inviting rooftop spaces, and an exclusive beach club just a five-minute walk away, Casa Nizuc offers a refreshing blend of relaxation, entertainment, and Caribbean charm.',
+        'From leisurely mornings by the water to memorable evenings with family and friends, every day offers something to enjoy.',
+        'A Passover Experience Designed Around You',
+        'At Casa Nizuc, we focus on the elements that make a vacation truly special.',
+        'Enjoy a diverse culinary experience featuring multiple kosher dining venues, delicious holiday meals, and attentive service. Our thoughtfully planned program also includes entertainment, engaging activities, and a professionally organized children\'s program designed to keep our younger guests smiling throughout their stay.',
+        'Whether you\'re relaxing at the beach club, enjoying our rooftop atmosphere, or celebrating the holiday surrounded by family and friends, Casa Nizuc brings together everything you need for a wonderful Passover getaway.',
+        'The Diamond Club Difference',
+        'What makes Casa Nizuc special is the experience and personal attention behind it.',
+        'Backed by the expertise of Diamond Club Vacations, our dedicated team brings years of hospitality experience, culinary excellence, and a genuine passion for creating unforgettable vacations.',
+        'Our philosophy is simple: exceptional hospitality should be about how you\'re treated, not how much you spend.',
+        'We look forward to welcoming you and your family to Casa Nizuc for Passover 2027.',
+        'Casa Nizuc by DCV: Exceptional Hospitality. Extraordinary Value.',
+        'Warmest regards,\nDCV & The Casa Nizuc Team',
       ],
       stays: [
         ResortModel(
@@ -355,10 +381,10 @@ class EventCatalog {
             images: _nizucTileImages,
             fallback: CasaNizucImages.hero,
           ),
-          rooms: RoomData.nizucRooms,
-          dining: ResortAmenities.nizucDining,
-          pools: ResortAmenities.nizucPools,
-          wellness: ResortAmenities.nizucWellness,
+          rooms: ResortPagesData.casaNizucRooms,
+          dining: ResortPagesData.casaNizucDining,
+          pools: ResortPagesData.casaNizucPools,
+          wellness: ResortPagesData.casaNizucWellness,
         ),
       ],
       stayAspectRatio: _wideStayRatio,
