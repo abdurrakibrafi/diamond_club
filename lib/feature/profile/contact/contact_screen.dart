@@ -1,7 +1,7 @@
 import 'package:diamond_club/config/app_text.dart';
 import 'package:diamond_club/config/dc_colors.dart';
 import 'package:diamond_club/config/imagesUrl.dart';
-import 'package:diamond_club/feature/inquiry/widgets/inquiry_widgets.dart';
+import 'package:diamond_club/widgets/inquiry_widgets.dart';
 import 'package:diamond_club/feature/profile/contact/contact_controller.dart';
 import 'package:diamond_club/feature/profile/contact/contact_data.dart';
 import 'package:diamond_club/widgets/app_back_button.dart';

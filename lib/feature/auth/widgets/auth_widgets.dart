@@ -1,6 +1,6 @@
 import 'package:diamond_club/config/app_text.dart';
 import 'package:diamond_club/config/dc_colors.dart';
-import 'package:diamond_club/feature/inquiry/widgets/inquiry_widgets.dart';
+import 'package:diamond_club/widgets/inquiry_widgets.dart';
 import 'package:diamond_club/widgets/app_back_button.dart';
 import 'package:diamond_club/widgets/hero_header.dart';
 import 'package:flutter/material.dart';

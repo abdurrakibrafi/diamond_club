@@ -37,14 +37,6 @@ flutter:
     - assets/icons/
     - assets/images/
     - assets/videos/
-    - assets/images/casa_nizuc/
-    - assets/images/reserve/
     - assets/images/web/
-    - assets/images/guettaway/
-    - assets/images/casa_nizuc_site/
-    - assets/images/weddings/
-    - assets/images/resorts/st-regis/
-    - assets/images/resorts/edition/
-    - assets/images/resorts/waldorf-astoria/
-    - assets/images/resorts/park-hyatt/
-    - assets/images/resorts/casa-nizuc/
+    - assets/images/site/
+    - assets/data/

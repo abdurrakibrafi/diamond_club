@@ -1,14 +1,12 @@
-import 'package:diamond_club/config/app_colors.dart';
-import 'package:diamond_club/config/app_text.dart';
 import 'package:diamond_club/config/imagesUrl.dart';
-import 'package:diamond_club/data/models/content_models.dart';
 import 'package:diamond_club/feature/explore/explore_controller.dart';
-import 'package:diamond_club/widgets/asset_backdrop.dart';
-import 'package:diamond_club/widgets/hero_header.dart';
+import 'package:diamond_club/site/site_theme.dart';
+import 'package:diamond_club/site/site_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
+/// Website home page (diamond-club-main.vercel.app/).
 class ExploreScreen extends GetView<ExploreController> {
   const ExploreScreen({super.key});
 
@@ -17,35 +15,73 @@ class ExploreScreen extends GetView<ExploreController> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: SiteColors.cream,
         body: ListView(
           padding: EdgeInsets.zero,
           children: [
-            HeroHeader(
-              image: ImagesLink.exploreHero,
-              title: 'Luxury Kosher\nHospitality Worldwide',
-              subtitle: 'Vacations. Passover. Weddings. Events.',
-            ),
+            const _HomeHero(),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
-              child: Text(
-                'Explore Our Services',
-                style: AppText.sans(
-                  size: 20,
-                  weight: FontWeight.w700,
-                  color: AppColors.textDark,
-                ),
+              padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
+              child: Column(
+                children: [
+                  for (final s in controller.services)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: _ServiceCard(service: s, onTap: () => controller.onServiceTap(s)),
+                    ),
+                ],
               ),
             ),
-            ...controller.services.map(
-                  (s) => _ServiceCard(
-                service: s,
-                onTap: () => controller.onServiceTap(s),
-              ),
-            ),
-            const SizedBox(height: 16),
+            const _Welcome(),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _HomeHero extends StatelessWidget {
+  const _HomeHero();
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 480,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          const SiteImage('home_hero_image.webp', cacheWidth: 1280),
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0x66000000), Color(0x33000000), Color(0xA6000000)],
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 40),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Image.asset(ImagesLink.logo, width: 96, height: 96),
+                const SizedBox(height: 18),
+                Text(
+                  'LUXURY KOSHER HOSPITALITY WORLDWIDE',
+                  textAlign: TextAlign.center,
+                  style: SiteText.title(34, color: Colors.white).copyWith(
+                    fontWeight: FontWeight.w500,
+                    shadows: const [Shadow(color: Color(0x99000000), blurRadius: 14)],
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text('Vacations. Passover. Weddings. Events.',
+                    textAlign: TextAlign.center, style: SiteText.body(size: 16, color: Colors.white)),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -54,110 +90,114 @@ class ExploreScreen extends GetView<ExploreController> {
 class _ServiceCard extends StatelessWidget {
   const _ServiceCard({required this.service, required this.onTap});
 
-  final ServiceModel service;
+  final HomeService service;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final gradientOnly = service.bottomGradientOnly;
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-      child: GestureDetector(
-        onTap: onTap,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(16),
-          child: SizedBox(
-            height: 220,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                // gradientOnly hole pura image e overlay thakbe na
-                AssetBackdrop(
-                  image: service.image,
-                  topOpacity: gradientOnly ? 0 : 0.2,
-                  bottomOpacity: gradientOnly ? 0 : 0.6,
+    return GestureDetector(
+      onTap: onTap,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: SizedBox(
+          height: 230,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              SiteImage(service.image, cacheWidth: 1000),
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0x26000000), Color(0xB3000000)],
+                  ),
                 ),
-                if (gradientOnly)
-                  Align(
-                    alignment: Alignment.bottomCenter,
-                    child: _bottomStrip(),
-                  )
-                else
-                  Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: _buildContent(),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  mainAxisAlignment: service.showLogo ? MainAxisAlignment.center : MainAxisAlignment.end,
+                  children: [
+                    if (service.showLogo) ...[
+                      Image.asset(ImagesLink.logo, width: 64, height: 64),
+                      const SizedBox(height: 12),
+                    ],
+                    Text(service.title,
+                        textAlign: TextAlign.center, style: SiteText.title(26, color: Colors.white)),
+                    const SizedBox(height: 6),
+                    Text(service.subtitle,
+                        textAlign: TextAlign.center, style: SiteText.body(size: 14, color: Colors.white)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Welcome extends StatelessWidget {
+  const _Welcome();
+
+  static const _features = [
+    ['Luxury', 'Accommodations & Amenities', Icons.king_bed_outlined],
+    ['Exceptional', 'Dining & Entertainment', Icons.restaurant_outlined],
+    ['Family-Oriented', 'Programs', Icons.family_restroom_outlined],
+    ['Unforgettable', 'Experiences', Icons.auto_awesome_outlined],
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(top: 16),
+      padding: const EdgeInsets.fromLTRB(20, 36, 20, 40),
+      color: Colors.white,
+      child: Column(
+        children: [
+          Text('WELCOME TO', style: SiteText.eyebrow()),
+          const SizedBox(height: 8),
+          Text('Diamond Club Vacations', textAlign: TextAlign.center, style: SiteText.title(32)),
+          const SizedBox(height: 14),
+          Text(
+            'A one-of-a-kind Pesach experience in extraordinary destinations, combining luxury accommodations, '
+            'exceptional dining, family programming and unforgettable experiences.',
+            textAlign: TextAlign.center,
+            style: SiteText.body(),
+          ),
+          const SizedBox(height: 26),
+          LayoutBuilder(builder: (context, c) {
+            final w = (c.maxWidth - 12) / 2;
+            return Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                for (final f in _features)
+                  Container(
+                    width: w,
+                    padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 12),
+                    decoration: BoxDecoration(
+                      color: SiteColors.cream,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: SiteColors.border),
+                    ),
+                    child: Column(
+                      children: [
+                        Icon(f[2] as IconData, color: SiteColors.gold, size: 28),
+                        const SizedBox(height: 10),
+                        Text(f[0] as String, style: SiteText.title(20)),
+                        const SizedBox(height: 2),
+                        Text(f[1] as String, textAlign: TextAlign.center, style: SiteText.body(size: 13)),
+                      ],
+                    ),
                   ),
               ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// Figma: padding 12, gap 4, black gradient 0% -> 80% -> 88% opacity
-  Widget _bottomStrip() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            Colors.black.withValues(alpha: 0.0),
-            Colors.black.withValues(alpha: 0.8),
-            Colors.black.withValues(alpha: 0.88),
-          ],
-        ),
-      ),
-      child: _texts(CrossAxisAlignment.start, TextAlign.start),
-    );
-  }
-
-  Widget _buildContent() {
-    if (service.leftAligned) {
-      return Align(
-        alignment: Alignment.bottomLeft,
-        child: _texts(CrossAxisAlignment.start, TextAlign.start),
-      );
-    }
-
-    if (service.bottomCentered) {
-      return Align(
-        alignment: Alignment.bottomCenter,
-        child: _texts(CrossAxisAlignment.center, TextAlign.center),
-      );
-    }
-
-    return Center(
-      child: _texts(CrossAxisAlignment.center, TextAlign.center),
-    );
-  }
-
-  Widget _texts(CrossAxisAlignment cross, TextAlign align) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: cross,
-      children: [
-        if (service.showLogo) ...[
-          Image.asset(ImagesLink.logo, width: 72, height: 72),
-          const SizedBox(height: 12),
+            );
+          }),
         ],
-        if (service.title.isNotEmpty)
-          Text(
-            service.title,
-            textAlign: align,
-            style: AppText.serif(size: 24, weight: FontWeight.w700, height: 1.1),
-          ),
-        const SizedBox(height: 4),
-        Text(
-          service.subtitle,
-          textAlign: align,
-          style: AppText.sans(size: 14, height: 1.3),
-        ),
-      ],
+      ),
     );
   }
 }
