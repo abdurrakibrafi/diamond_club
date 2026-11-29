@@ -119,11 +119,61 @@ class _ImageViewer extends StatefulWidget {
 class _ImageViewerState extends State<_ImageViewer> {
   late final PageController _ctrl = PageController(initialPage: widget.initial);
   late int _i = widget.initial;
+  final Map<int, TransformationController> _zoom = {};
+  bool _zoomed = false;
+
+  static const double _minScale = 1;
+  static const double _maxScale = 5;
+  static const double _step = 1.6;
+
+  TransformationController _zc(int i) => _zoom.putIfAbsent(i, () {
+        final c = TransformationController();
+        c.addListener(() {
+          if (i != _i) return;
+          final z = c.value.getMaxScaleOnAxis() > 1.01;
+          if (z != _zoomed) setState(() => _zoomed = z);
+        });
+        return c;
+      });
 
   @override
   void dispose() {
     _ctrl.dispose();
+    for (final c in _zoom.values) {
+      c.dispose();
+    }
     super.dispose();
+  }
+
+  /// Scales the current image by [factor] around [focal] (viewport coords; default: screen center).
+  void _zoomBy(double factor, {Offset? focal}) {
+    final c = _zc(_i);
+    final size = MediaQuery.of(context).size;
+    final f = focal ?? Offset(size.width / 2, size.height / 2);
+    final current = c.value.getMaxScaleOnAxis();
+    final target = (current * factor).clamp(_minScale, _maxScale);
+    if (target <= _minScale + 0.01) {
+      c.value = Matrix4.identity();
+      return;
+    }
+    final scene = c.toScene(f);
+    final k = target / current;
+    c.value = c.value.clone()
+      ..translateByDouble(scene.dx, scene.dy, 0, 1)
+      ..scaleByDouble(k, k, 1, 1)
+      ..translateByDouble(-scene.dx, -scene.dy, 0, 1);
+  }
+
+  void _reset() => _zc(_i).value = Matrix4.identity();
+
+  Offset? _doubleTapAt;
+
+  void _onDoubleTap() {
+    if (_zc(_i).value.getMaxScaleOnAxis() > 1.01) {
+      _reset();
+    } else {
+      _zoomBy(2.5, focal: _doubleTapAt);
+    }
   }
 
   @override
@@ -134,11 +184,27 @@ class _ImageViewerState extends State<_ImageViewer> {
         children: [
           PageView.builder(
             controller: _ctrl,
+            // Swiping between photos is locked while zoomed so panning works.
+            physics: _zoomed ? const NeverScrollableScrollPhysics() : const PageScrollPhysics(),
             itemCount: widget.images.length,
-            onPageChanged: (i) => setState(() => _i = i),
-            itemBuilder: (_, i) => InteractiveViewer(
-              maxScale: 5,
-              child: Center(child: SiteImage(widget.images[i], fit: BoxFit.contain, cacheWidth: 1600)),
+            onPageChanged: (i) {
+              _zoom[_i]?.value = Matrix4.identity();
+              setState(() {
+                _i = i;
+                _zoomed = false;
+              });
+            },
+            itemBuilder: (_, i) => GestureDetector(
+              onDoubleTapDown: (d) => _doubleTapAt = d.localPosition,
+              onDoubleTap: _onDoubleTap,
+              child: InteractiveViewer(
+                transformationController: _zc(i),
+                minScale: _minScale,
+                maxScale: _maxScale,
+                child: SizedBox.expand(
+                  child: SiteImage(widget.images[i], fit: BoxFit.contain, cacheWidth: 2000),
+                ),
+              ),
             ),
           ),
           SafeArea(
@@ -146,11 +212,8 @@ class _ImageViewerState extends State<_ImageViewer> {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               child: Row(
                 children: [
-                  IconButton(
-                    onPressed: Get.back,
-                    icon: const Icon(Icons.close, color: Colors.white),
-                    tooltip: 'Close',
-                  ),
+                  _ViewerButton(icon: Icons.close, tooltip: 'Close', onTap: Get.back),
+                  const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       widget.title ?? '',
@@ -161,13 +224,66 @@ class _ImageViewerState extends State<_ImageViewer> {
                   if (widget.images.length > 1)
                     Padding(
                       padding: const EdgeInsets.only(right: 12),
-                      child: Text('${_i + 1} / ${widget.images.length}', style: SiteText.body(color: Colors.white70, size: 13)),
+                      child: Text('${_i + 1} / ${widget.images.length}',
+                          style: SiteText.body(color: Colors.white70, size: 13)),
                     ),
                 ],
               ),
             ),
           ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    _ViewerButton(icon: Icons.zoom_out, tooltip: 'Zoom out', onTap: () => _zoomBy(1 / _step)),
+                    const SizedBox(width: 14),
+                    _ViewerButton(
+                      icon: Icons.fit_screen_outlined,
+                      tooltip: 'Reset zoom',
+                      onTap: _zoomed ? _reset : null,
+                    ),
+                    const SizedBox(width: 14),
+                    _ViewerButton(icon: Icons.zoom_in, tooltip: 'Zoom in', onTap: () => _zoomBy(_step)),
+                  ],
+                ),
+              ),
+            ),
+          ),
         ],
+      ),
+    );
+  }
+}
+
+class _ViewerButton extends StatelessWidget {
+  const _ViewerButton({required this.icon, required this.tooltip, this.onTap});
+
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: const Color(0x73000000),
+        shape: const CircleBorder(side: BorderSide(color: Color(0x40FFFFFF))),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Icon(icon, size: 24, color: onTap == null ? Colors.white38 : Colors.white),
+          ),
+        ),
       ),
     );
   }

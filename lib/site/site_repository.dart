@@ -7,11 +7,14 @@ typedef Json = Map<String, dynamic>;
 /// One page of website content, as a list of typed blocks
 /// (generated from the website; see assets/data/pages.json).
 class SitePage {
-  SitePage(this.path, this.title, this.blocks);
+  SitePage(this.path, this.title, this.blocks, {this.inquire});
 
   final String path;
   final String title;
   final List<Json> blocks;
+
+  /// The page header's "INQUIRE" link on the website (`/inquire?...`), if any.
+  final String? inquire;
 
   /// Best label for the app bar: page title, else hero title / logo alt.
   String get displayTitle {
@@ -38,6 +41,7 @@ class SiteRepository {
         path,
         (v['title'] ?? '') as String,
         (v['blocks'] as List).cast<Json>(),
+        inquire: v['inquire'] as String?,
       );
     });
   }

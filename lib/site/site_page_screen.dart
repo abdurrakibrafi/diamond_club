@@ -20,7 +20,7 @@ class SitePageScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: SiteColors.cream,
-      body: SitePageView(path: path, initialAnchor: initialAnchor, showBack: true),
+      body: SitePageView(key: ValueKey(path), path: path, initialAnchor: initialAnchor, showBack: true),
     );
   }
 }
@@ -71,8 +71,10 @@ class _SitePageViewState extends State<SitePageView> {
     if (box == null) return;
     final viewport = RenderAbstractViewport.of(box);
     final pinned = MediaQuery.of(context).padding.top + (_hasSubnav ? _subnavHeight : 0);
-    final target = (viewport.getOffsetToReveal(box, 0).offset - pinned - 8)
-        .clamp(0.0, _scroll.position.maxScrollExtent);
+    final target = (viewport.getOffsetToReveal(box, 0).offset - pinned - 8).clamp(
+      0.0,
+      _scroll.position.maxScrollExtent,
+    );
     if (animate) {
       _scroll.animateTo(target, duration: const Duration(milliseconds: 450), curve: Curves.easeInOutCubic);
     } else {
@@ -94,49 +96,84 @@ class _SitePageViewState extends State<SitePageView> {
     final body = page.blocks.where((b) => b['t'] != 'hero' && b['t'] != 'subnav').toList();
     final top = MediaQuery.of(context).padding.top;
 
+    final inquire = page.inquire;
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
-      child: CustomScrollView(
-        controller: _scroll,
-        slivers: [
-          if (hero != null)
-            // Collapses to a cream status-bar strip so content never scrolls under the clock.
-            SliverAppBar(
-              pinned: true,
-              automaticallyImplyLeading: false,
-              toolbarHeight: 0,
-              expandedHeight: SiteHero.height - top,
-              backgroundColor: SiteColors.cream,
-              surfaceTintColor: Colors.transparent,
-              systemOverlayStyle: SystemUiOverlayStyle.light,
-              flexibleSpace: FlexibleSpaceBar(
-                collapseMode: CollapseMode.pin,
-                background: SiteHero(hero: hero, showBack: widget.showBack, onOpen: _open),
-              ),
-            )
-          else
-            SliverToBoxAdapter(child: _PlainHeader(title: page.displayTitle, showBack: widget.showBack)),
-          if (subnav != null)
-            SliverPersistentHeader(
-              pinned: true,
-              delegate: _SubnavDelegate(
-                items: (subnav['items'] as List).cast<Json>(),
-                topInset: hero != null ? 0 : top,
-                height: _subnavHeight,
-                onOpen: _open,
+      child: Stack(
+        children: [
+          _buildScroll(page, host, hero, subnav, body, top, bottomGap: inquire != null ? 84 : 40),
+          if (inquire != null)
+            Positioned(
+              right: 16,
+              bottom: 16,
+              child: SafeArea(
+                top: false,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(99),
+                    boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 16, offset: Offset(0, 6))],
+                  ),
+                  child: GoldButton(label: 'INQUIRE', icon: Icons.mail_outline, onTap: () => _open(inquire)),
+                ),
               ),
             ),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [for (final b in body) buildBlock(b, host)],
-              ),
-            ),
-          ),
         ],
       ),
+    );
+  }
+
+  Widget _buildScroll(
+    SitePage page,
+    BlockHost host,
+    Json? hero,
+    Json? subnav,
+    List<Json> body,
+    double top, {
+    required double bottomGap,
+  }) {
+    return CustomScrollView(
+      controller: _scroll,
+      slivers: [
+        if (hero != null)
+          // Collapses to a cream status-bar strip so content never scrolls under the clock.
+          SliverAppBar(
+            pinned: true,
+            automaticallyImplyLeading: false,
+            toolbarHeight: 0,
+            expandedHeight: SiteHero.height - top,
+            backgroundColor: SiteColors.cream,
+            surfaceTintColor: Colors.transparent,
+            systemOverlayStyle: SystemUiOverlayStyle.light,
+            flexibleSpace: FlexibleSpaceBar(
+              collapseMode: CollapseMode.pin,
+              background: SiteHero(hero: hero, showBack: widget.showBack, onOpen: _open),
+            ),
+          )
+        else
+          SliverToBoxAdapter(
+            child: _PlainHeader(title: page.displayTitle, showBack: widget.showBack),
+          ),
+        if (subnav != null)
+          SliverPersistentHeader(
+            pinned: true,
+            delegate: _SubnavDelegate(
+              items: (subnav['items'] as List).cast<Json>(),
+              topInset: hero != null ? 0 : top,
+              height: _subnavHeight,
+              onOpen: _open,
+            ),
+          ),
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(20, 8, 20, bottomGap),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [for (final b in body) buildBlock(b, host)],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -187,8 +224,11 @@ class SiteHero extends StatelessWidget {
                   const SizedBox(height: 14),
                 ],
                 if (hero['kicker'] != null) ...[
-                  Text((hero['kicker'] as String).toUpperCase(),
-                      textAlign: TextAlign.center, style: SiteText.eyebrow(color: SiteColors.goldLight)),
+                  Text(
+                    (hero['kicker'] as String).toUpperCase(),
+                    textAlign: TextAlign.center,
+                    style: SiteText.eyebrow(color: SiteColors.goldLight),
+                  ),
                   const SizedBox(height: 10),
                 ],
                 if (title != null)
@@ -202,13 +242,20 @@ class SiteHero extends StatelessWidget {
                   ),
                 if (hero['sub'] != null) ...[
                   const SizedBox(height: 10),
-                  Text(hero['sub'] as String,
-                      textAlign: TextAlign.center, style: SiteText.body(size: 15, color: Colors.white)),
+                  Text(
+                    hero['sub'] as String,
+                    textAlign: TextAlign.center,
+                    style: SiteText.body(size: 15, color: Colors.white),
+                  ),
                 ],
                 for (final l in lines)
                   Padding(
                     padding: const EdgeInsets.only(top: 6),
-                    child: Text(l, textAlign: TextAlign.center, style: SiteText.body(size: 13, color: Colors.white70)),
+                    child: Text(
+                      l,
+                      textAlign: TextAlign.center,
+                      style: SiteText.body(size: 13, color: Colors.white70),
+                    ),
                   ),
                 if (actions.isNotEmpty) ...[
                   const SizedBox(height: 18),
@@ -300,7 +347,11 @@ class _SubnavDelegate extends SliverPersistentHeaderDelegate {
             ),
             child: Text(
               it['label'] as String,
-              style: SiteText.body(size: 14, color: on ? SiteColors.gold : SiteColors.ink, weight: on ? FontWeight.w700 : FontWeight.w500),
+              style: SiteText.body(
+                size: 14,
+                color: on ? SiteColors.gold : SiteColors.ink,
+                weight: on ? FontWeight.w700 : FontWeight.w500,
+              ),
             ),
           );
         },

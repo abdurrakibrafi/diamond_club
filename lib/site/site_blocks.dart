@@ -170,7 +170,7 @@ class _Cards extends StatelessWidget {
     final overview = items.length > 1 && items.every((c) => (c['href'] ?? '').toString().startsWith('#'));
     if (overview) {
       return SizedBox(
-        height: 300,
+        height: 340,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           clipBehavior: Clip.none,
@@ -299,7 +299,14 @@ class SiteCard extends StatelessWidget {
                         SiteImage(card['titleLogo'] as String, height: 40, width: 40, fit: BoxFit.contain, cacheWidth: 200),
                         const SizedBox(width: 10),
                       ],
-                      Expanded(child: Text(title, style: SiteText.title(compact ? 21 : 24))),
+                      Expanded(
+                        child: Text(
+                          title,
+                          maxLines: compact ? 2 : null,
+                          overflow: compact ? TextOverflow.ellipsis : null,
+                          style: SiteText.title(compact ? 21 : 24),
+                        ),
+                      ),
                     ],
                   ),
                   if (card['meta'] != null) ...[
@@ -311,7 +318,7 @@ class SiteCard extends StatelessWidget {
                       padding: const EdgeInsets.only(top: 8),
                       child: Text(
                         t,
-                        maxLines: compact ? 3 : null,
+                        maxLines: compact ? 2 : null,
                         overflow: compact ? TextOverflow.ellipsis : null,
                         style: SiteText.body(size: 14),
                       ),
