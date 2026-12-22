@@ -21,27 +21,18 @@ void _notAvailableYet(String title) {
 
 final RegExp _emailRe = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
-/// Web: /login — Username + Password, "LOGIN"
+/// Web: /login — Username + Password, "LOGIN". The website has no login
+/// backend yet: submitting only shows "Member login is coming soon."
+/// TODO: API ready hole [submit] e request pathabo ar token save korbo.
 class SignInController extends GetxController {
   final usernameCtrl = TextEditingController();
   final passwordCtrl = TextEditingController();
-  final RxMap<String, String> errors = <String, String>{}.obs;
+  final RxString notice = ''.obs;
 
   void submit() {
     FocusManager.instance.primaryFocus?.unfocus();
-    final e = <String, String>{};
-    if (usernameCtrl.text.trim().isEmpty) {
-      e['username'] = 'Please enter your username';
-    }
-    if (passwordCtrl.text.isEmpty) e['password'] = 'Please enter your password';
-    errors.assignAll(e);
-    if (e.isNotEmpty) return;
-
-    _notAvailableYet('Login');
+    notice.value = 'Member login is coming soon.';
   }
-
-  /// Sign Up e gele back korle Profile e fire jabe, Sign In e na.
-  void goToSignUp() => Get.offNamed(AppRoutes.SIGNUP);
 
   @override
   void onClose() {
