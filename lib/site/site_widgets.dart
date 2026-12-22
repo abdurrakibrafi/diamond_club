@@ -334,7 +334,10 @@ void openDetailModal(BuildContext context, Json modal) {
             ],
             if (img != null) ...[
               const SizedBox(height: 18),
-              ClipRRect(borderRadius: BorderRadius.circular(16), child: SiteImage(img, fit: BoxFit.cover)),
+              if (modal['imgFit'] == 'contain')
+                Center(child: SiteImage(img, fit: BoxFit.contain, height: 150, width: 150, cacheWidth: 400))
+              else
+                ClipRRect(borderRadius: BorderRadius.circular(16), child: SiteImage(img, fit: BoxFit.cover)),
             ],
             const SizedBox(height: 18),
             for (final p in paragraphs)

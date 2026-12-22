@@ -63,7 +63,7 @@ class _HomeHero extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 40),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.end,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Image.asset(ImagesLink.logo, width: 96, height: 96),
                 const SizedBox(height: 18),
@@ -117,7 +117,7 @@ class _ServiceCard extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.all(20),
                 child: Column(
-                  mainAxisAlignment: service.showLogo ? MainAxisAlignment.center : MainAxisAlignment.end,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     if (service.showLogo) ...[
                       Image.asset(ImagesLink.logo, width: 64, height: 64),

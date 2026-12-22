@@ -1,3 +1,5 @@
+import 'package:diamond_club/site/site_extra_blocks.dart';
+import 'package:diamond_club/site/site_forms.dart';
 import 'package:diamond_club/site/site_repository.dart';
 import 'package:diamond_club/site/site_theme.dart';
 import 'package:diamond_club/site/site_widgets.dart';
@@ -20,9 +22,9 @@ Widget buildBlock(Json b, BlockHost host) {
     case 'anchor':
       return SizedBox(key: host.anchorKey(b['id'] as String), height: 0, width: double.infinity);
     case 'h':
-      return _Heading(level: (b['lvl'] ?? 2) as int, text: b['text'] as String);
+      return _Heading(level: (b['lvl'] ?? 2) as int, text: b['text'] as String, center: b['center'] == true);
     case 'p':
-      return _Paragraph(text: b['text'] as String, style: b['style'] as String?);
+      return _Paragraph(text: b['text'] as String, style: b['style'] as String?, center: b['center'] == true);
     case 'ul':
       return Padding(
         padding: const EdgeInsets.only(bottom: 12),
@@ -35,80 +37,127 @@ Widget buildBlock(Json b, BlockHost host) {
     case 'gallery':
       return _Gallery(images: _strings(b['images']));
     case 'img':
-      return _Gallery(images: [b['src'] as String]);
+      return _Gallery(images: [b['src'] as String], contain: b['contain'] == true);
     case 'btn':
       return _ButtonRow(items: [b], host: host);
     case 'buttons':
       return _ButtonRow(items: (b['items'] as List).cast<Json>(), host: host);
     case 'chips':
       return _Chips(items: (b['items'] as List).cast<Json>(), host: host);
+    case 'photoband':
+      return PhotoBand(block: b, host: host);
+    case 'offer':
+      return OfferBox(block: b);
+    case 'prices':
+      return PricesGrid(items: (b['items'] as List).cast<Json>());
+    case 'faq':
+      return FaqList(items: (b['items'] as List).cast<Json>());
+    case 'timeline':
+      return TimelineList(items: (b['items'] as List).cast<Json>());
+    case 'contact':
+      return ContactPanel(block: b);
+    case 'ou':
+      return OuLine(lines: _strings(b['lines']));
+    case 'table':
+      return SiteTable(block: b);
+    case 'tabs':
+      return TabsBlock(block: b, host: host);
+    case 'shabbat_times':
+      return const ShabbatTimes();
+    case 'form':
+      return ContactFormBlock(
+        experience: (b['experience'] ?? 'Diamond Club Vacations') as String,
+        program: b['program'] as String?,
+        onOpen: host.open,
+      );
+    case 'booking':
+      return BookingBlock(block: b);
     default:
       return const SizedBox.shrink();
   }
 }
 
 class _Heading extends StatelessWidget {
-  const _Heading({required this.level, required this.text});
+  const _Heading({required this.level, required this.text, this.center = false});
 
   final int level;
   final String text;
+  final bool center;
 
   @override
   Widget build(BuildContext context) {
+    final w = _build();
+    return center ? SizedBox(width: double.infinity, child: w) : w;
+  }
+
+  Widget _build() {
+    final align = center ? TextAlign.center : TextAlign.start;
     switch (level) {
       case 1:
       case 2:
         return Padding(
           padding: const EdgeInsets.only(top: 28, bottom: 14),
-          child: Text(text, style: SiteText.title(30)),
+          child: Text(text, textAlign: align, style: SiteText.title(30)),
         );
       case 3:
         return Padding(
           padding: const EdgeInsets.only(top: 18, bottom: 8),
-          child: Text(text, style: SiteText.title(22)),
+          child: Text(text, textAlign: align, style: SiteText.title(22)),
         );
       default:
         return Padding(
           padding: const EdgeInsets.only(top: 14, bottom: 6),
-          child: Text(text, style: SiteText.body(size: 16, color: SiteColors.ink, weight: FontWeight.w700)),
+          child: Text(text, textAlign: align, style: SiteText.body(size: 16, color: SiteColors.ink, weight: FontWeight.w700)),
         );
     }
   }
 }
 
 class _Paragraph extends StatelessWidget {
-  const _Paragraph({required this.text, this.style});
+  const _Paragraph({required this.text, this.style, this.center = false});
 
   final String text;
   final String? style;
+  final bool center;
 
   @override
   Widget build(BuildContext context) {
+    final w = _build();
+    return center ? SizedBox(width: double.infinity, child: w) : w;
+  }
+
+  Widget _build() {
+    final align = center ? TextAlign.center : TextAlign.start;
     switch (style) {
+      case 'accent':
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Text(text, textAlign: align, style: SiteText.title(19, color: SiteColors.gold)),
+        );
       case 'eyebrow':
         return Padding(
           padding: const EdgeInsets.only(top: 8, bottom: 6),
-          child: Text(text.toUpperCase(), style: SiteText.eyebrow()),
+          child: Text(text.toUpperCase(), textAlign: align, style: SiteText.eyebrow()),
         );
       case 'lead':
         return Padding(
           padding: const EdgeInsets.only(bottom: 14),
-          child: Text(text, style: SiteText.body(size: 17, color: SiteColors.ink)),
+          child: Text(text, textAlign: align, style: SiteText.body(size: 17, color: SiteColors.ink)),
         );
       case 'fine':
         return Padding(
           padding: const EdgeInsets.only(bottom: 12),
-          child: Text(text, style: SiteText.body(size: 12)),
+          child: Text(text, textAlign: align, style: SiteText.body(size: 12)),
         );
       case 'quote':
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 12),
-          child: Text(text, style: SiteText.title(22).copyWith(fontStyle: FontStyle.italic)),
+          child: Text(text, textAlign: align, style: SiteText.title(22).copyWith(fontStyle: FontStyle.italic)),
         );
       default:
         return Padding(
           padding: const EdgeInsets.only(bottom: 12),
-          child: Text(text, style: SiteText.body()),
+          child: Text(text, textAlign: align, style: SiteText.body()),
         );
     }
   }
@@ -207,6 +256,16 @@ class SiteCard extends StatelessWidget {
     final bullets = _strings(card['bullets']);
     final facts = ((card['facts'] ?? const []) as List).cast<Json>();
     final link = card['link'] as String? ?? (href != null || modal != null ? 'Explore →' : null);
+    final action = card['action'] as Json?;
+    final tags = _strings(card['tags']);
+    final contain = card['imgFit'] == 'contain';
+    final icon = switch (card['icon']) {
+      'clock' => Icons.schedule,
+      'shield' => Icons.verified_user_outlined,
+      'pin' => Icons.location_on_outlined,
+      null => null,
+      _ => Icons.info_outline,
+    };
 
     VoidCallback? onTap;
     if (href != null) {
@@ -236,7 +295,13 @@ class SiteCard extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    SiteImage(img, cacheWidth: 900),
+                    if (contain)
+                      ColoredBox(
+                        color: SiteColors.paper,
+                        child: Padding(padding: const EdgeInsets.all(24), child: SiteImage(img, fit: BoxFit.contain, cacheWidth: 500)),
+                      )
+                    else
+                      SiteImage(img, cacheWidth: 900),
                     if (logos.isNotEmpty) ...[
                       // website .dcv-card-logos: soft radial shade, logos centered on the photo
                       const DecoratedBox(
@@ -289,6 +354,23 @@ class SiteCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (icon != null) ...[
+                    Container(
+                      width: 42,
+                      height: 42,
+                      decoration: const BoxDecoration(shape: BoxShape.circle, gradient: SiteColors.goldGradient),
+                      child: Icon(icon, size: 20, color: SiteColors.ink),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
+                  if (img == null && card['badge'] != null) ...[
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(gradient: SiteColors.goldGradient, borderRadius: BorderRadius.circular(99)),
+                      child: Text((card['badge'] as String).toUpperCase(), style: SiteText.eyebrow(color: SiteColors.ink).copyWith(fontSize: 10)),
+                    ),
+                    const SizedBox(height: 10),
+                  ],
                   if (card['kicker'] != null) ...[
                     Text((card['kicker'] as String).toUpperCase(), style: SiteText.eyebrow().copyWith(fontSize: 11)),
                     const SizedBox(height: 6),
@@ -313,6 +395,14 @@ class SiteCard extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(card['meta'] as String, style: SiteText.body(size: 13)),
                   ],
+                  if (card['meta2'] != null) ...[
+                    const SizedBox(height: 2),
+                    Text(card['meta2'] as String, style: SiteText.body(size: 13, color: SiteColors.ink, weight: FontWeight.w600)),
+                  ],
+                  if (card['quote'] != null) ...[
+                    const SizedBox(height: 6),
+                    Text(card['quote'] as String, style: SiteText.title(17, color: SiteColors.gold).copyWith(fontStyle: FontStyle.italic)),
+                  ],
                   for (final t in texts)
                     Padding(
                       padding: const EdgeInsets.only(top: 8),
@@ -325,7 +415,7 @@ class SiteCard extends StatelessWidget {
                     ),
                   if (bullets.isNotEmpty) ...[
                     const SizedBox(height: 8),
-                    for (final b in bullets) BulletRow(b),
+                    for (final b in bullets) b.contains('**') ? _RichBullet(b) : BulletRow(b),
                   ],
                   if (facts.isNotEmpty) ...[
                     const SizedBox(height: 8),
@@ -338,6 +428,28 @@ class SiteCard extends StatelessWidget {
                         ])),
                       ),
                   ],
+                  if (tags.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        if (card['tagsLabel'] != null)
+                          Text((card['tagsLabel'] as String).toUpperCase(), style: SiteText.eyebrow(color: SiteColors.inkSoft).copyWith(fontSize: 10)),
+                        for (final t in tags)
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: SiteColors.cream,
+                              borderRadius: BorderRadius.circular(99),
+                              border: Border.all(color: SiteColors.border),
+                            ),
+                            child: Text(t, style: SiteText.body(size: 12, color: SiteColors.ink, weight: FontWeight.w500)),
+                          ),
+                      ],
+                    ),
+                  ],
                   if (card['location'] != null) ...[
                     const SizedBox(height: 10),
                     Text(card['location'] as String, style: SiteText.eyebrow(color: SiteColors.inkSoft).copyWith(fontSize: 11)),
@@ -345,6 +457,14 @@ class SiteCard extends StatelessWidget {
                   if (link != null && onTap != null) ...[
                     const SizedBox(height: 12),
                     Text(link, style: SiteText.link()),
+                  ],
+                  if (action != null) ...[
+                    const SizedBox(height: 14),
+                    GoldButton(
+                      label: action['label'] as String,
+                      icon: Icons.north_east,
+                      onTap: () => host.open(action['href'] as String?),
+                    ),
                   ],
                 ],
               ),
@@ -356,10 +476,23 @@ class SiteCard extends StatelessWidget {
   }
 }
 
+class _RichBullet extends StatelessWidget {
+  const _RichBullet(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: RichParagraph(text, style: SiteText.body(size: 14, color: SiteColors.ink)),
+      );
+}
+
 class _Gallery extends StatelessWidget {
-  const _Gallery({required this.images});
+  const _Gallery({required this.images, this.contain = false});
 
   final List<String> images;
+  final bool contain;
 
   @override
   Widget build(BuildContext context) {
@@ -371,7 +504,9 @@ class _Gallery extends StatelessWidget {
           onTap: () => openImageViewer(images, 0),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(18),
-            child: AspectRatio(aspectRatio: 16 / 10, child: SiteImage(images.first)),
+            child: contain
+                ? ColoredBox(color: Colors.white, child: SiteImage(images.first, fit: BoxFit.contain, cacheWidth: 1600))
+                : AspectRatio(aspectRatio: 16 / 10, child: SiteImage(images.first)),
           ),
         ),
       );
@@ -414,8 +549,15 @@ class _ButtonRow extends StatelessWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           for (final b in items)
-            if (b['style'] == 'btn')
-              GoldButton(label: b['label'] as String, onTap: () => host.open(b['href'] as String?))
+            if (b['style'] == 'btn' && b['light'] == true)
+              LightButton(label: b['label'] as String, onTap: b['href'] == null ? null : () => host.open(b['href'] as String?))
+            else if (b['style'] == 'btn')
+              GoldButton(
+                label: b['label'] as String,
+                icon: (b['href'] ?? '') == 'menu:' ? Icons.menu_book_outlined : null,
+                // Buttons without a link are inert on the website too (e.g. "Coming soon" items).
+                onTap: b['href'] == null ? () {} : () => host.open(b['href'] as String?),
+              )
             else
               GestureDetector(
                 onTap: () => host.open(b['href'] as String?),

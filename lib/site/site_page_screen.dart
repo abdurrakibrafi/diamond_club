@@ -1,4 +1,6 @@
 import 'package:diamond_club/site/site_blocks.dart';
+import 'package:diamond_club/site/site_extra_blocks.dart';
+import 'package:diamond_club/site/site_forms.dart';
 import 'package:diamond_club/site/site_navigator.dart';
 import 'package:diamond_club/site/site_repository.dart';
 import 'package:diamond_club/site/site_theme.dart';
@@ -82,7 +84,15 @@ class _SitePageViewState extends State<SitePageView> {
     }
   }
 
-  void _open(String? href) => SiteNavigator.open(href, currentPath: widget.path, scrollTo: scrollToAnchor);
+  void _open(String? href) {
+    if (href == 'menu:') {
+      final menu = _page?.menu;
+      if (menu != null) openMenuSheet(context, menu);
+      return;
+    }
+    if (href == 'proposal:') return openProposalForm(context);
+    SiteNavigator.open(href, currentPath: widget.path, scrollTo: scrollToAnchor);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -97,12 +107,35 @@ class _SitePageViewState extends State<SitePageView> {
     final top = MediaQuery.of(context).padding.top;
 
     final inquire = page.inquire;
+    final float = page.float;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Stack(
         children: [
-          _buildScroll(page, host, hero, subnav, body, top, bottomGap: inquire != null ? 84 : 40),
+          _buildScroll(page, host, hero, subnav, body, top, bottomGap: inquire != null || float != null ? 84 : 40),
+          if (float != null)
+            Positioned(
+              left: 16,
+              right: 16,
+              bottom: 16,
+              child: SafeArea(
+                top: false,
+                child: Center(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(99),
+                      boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 16, offset: Offset(0, 6))],
+                    ),
+                    child: GoldButton(
+                      label: float['label'] as String,
+                      icon: Icons.event_available_outlined,
+                      onTap: () => _open(float['href'] as String?),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           if (inquire != null)
             Positioned(
               right: 16,
@@ -265,11 +298,18 @@ class SiteHero extends StatelessWidget {
                     alignment: WrapAlignment.center,
                     children: [
                       for (final a in actions)
-                        GoldButton(
-                          label: a['label'] as String,
-                          icon: (a['href'] ?? '').toString().endsWith('.pdf') ? Icons.menu_book_outlined : null,
-                          onTap: () => onOpen(a['href'] as String?),
-                        ),
+                        if (a['style'] == 'light')
+                          LightButton(
+                            label: a['label'] as String,
+                            icon: a['href'] == 'menu:' ? Icons.menu_book_outlined : null,
+                            onTap: () => onOpen(a['href'] as String?),
+                          )
+                        else
+                          GoldButton(
+                            label: a['label'] as String,
+                            icon: (a['href'] ?? '').toString().endsWith('.pdf') ? Icons.menu_book_outlined : null,
+                            onTap: () => onOpen(a['href'] as String?),
+                          ),
                     ],
                   ),
                 ],

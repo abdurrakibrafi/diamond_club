@@ -9,6 +9,7 @@ class HomeService {
     required this.image,
     this.showLogo = false,
     this.opensPassover = false,
+    this.href,
   });
 
   final String title;
@@ -16,6 +17,9 @@ class HomeService {
   final String image;
   final bool showLogo;
   final bool opensPassover;
+
+  /// Website page the card links to (same as the website home page).
+  final String? href;
 }
 
 class ExploreController extends GetxController {
@@ -32,16 +36,19 @@ class ExploreController extends GetxController {
       title: 'Casa Nizuc',
       subtitle: 'Year-round luxury kosher hospitality in the heart of Riviera Maya.',
       image: 'home_casa_nizuc.webp',
+      href: '/casa-nizuc',
     ),
     HomeService(
       title: 'Weddings & Destination Events',
       subtitle: 'Extraordinary celebrations designed and produced by our expert team.',
       image: 'home_weddings_destination_events.webp',
+      href: '/weddings-events',
     ),
     HomeService(
       title: 'Private Events',
       subtitle: 'Let us create your dream destination event',
       image: 'home_private_events.webp',
+      href: '/offerings/private-events',
     ),
   ];
 
@@ -49,8 +56,7 @@ class ExploreController extends GetxController {
     if (service.opensPassover) {
       Get.find<NavigationController>().changeTab(1);
     } else {
-      // Casa Nizuc, Weddings and Private Events are not in the app yet.
-      SiteNavigator.showComingSoon();
+      SiteNavigator.open(service.href, currentPath: SitePaths.home);
     }
   }
 }
