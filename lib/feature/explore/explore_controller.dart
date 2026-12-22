@@ -1,4 +1,3 @@
-import 'package:diamond_club/feature/navigation/navigation_controller.dart';
 import 'package:diamond_club/site/site_navigator.dart';
 import 'package:get/get.dart';
 
@@ -8,7 +7,6 @@ class HomeService {
     required this.subtitle,
     required this.image,
     this.showLogo = false,
-    this.opensPassover = false,
     this.href,
   });
 
@@ -16,7 +14,6 @@ class HomeService {
   final String subtitle;
   final String image;
   final bool showLogo;
-  final bool opensPassover;
 
   /// Website page the card links to (same as the website home page).
   final String? href;
@@ -30,7 +27,7 @@ class ExploreController extends GetxController {
       subtitle: 'Three exceptional Passover experiences. One standard of excellence.',
       image: 'home_passover_collection.webp',
       showLogo: true,
-      opensPassover: true,
+      href: SitePaths.passover,
     ),
     HomeService(
       title: 'Casa Nizuc',
@@ -53,10 +50,6 @@ class ExploreController extends GetxController {
   ];
 
   void onServiceTap(HomeService service) {
-    if (service.opensPassover) {
-      Get.find<NavigationController>().changeTab(1);
-    } else {
-      SiteNavigator.open(service.href, currentPath: SitePaths.home);
-    }
+    SiteNavigator.open(service.href, currentPath: SitePaths.home);
   }
 }

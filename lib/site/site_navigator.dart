@@ -13,6 +13,8 @@ class SitePaths {
 
   static const String home = '/';
   static const String passover = '/offerings/passover-collection-2027';
+  /// Shown in the Events tab: the website's "Weddings & Events" page.
+  static const String events = '/weddings-events';
   static const String site = 'https://diamond-club-main.vercel.app';
 }
 
@@ -60,7 +62,7 @@ class SiteNavigator {
       if (anchor.isNotEmpty) scrollTo?.call(anchor);
       return;
     }
-    if (key == SitePaths.home || key == SitePaths.passover) {
+    if (key == SitePaths.home || key == SitePaths.events) {
       Get.until((r) => r.isFirst);
       Get.find<NavigationController>().changeTab(key == SitePaths.home ? 0 : 1);
       if (anchor.isNotEmpty) _scrollWhenReady(key, anchor);

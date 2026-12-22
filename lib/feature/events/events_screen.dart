@@ -5,7 +5,8 @@ import 'package:diamond_club/site/site_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-/// Passover Collection 2027 (website /offerings/passover-collection-2027).
+/// Weddings & Destination Events (website /weddings-events, the
+/// "Weddings & Events" item in the website's menu).
 class EventsScreen extends GetView<EventsController> {
   const EventsScreen({super.key});
 
@@ -13,7 +14,7 @@ class EventsScreen extends GetView<EventsController> {
   Widget build(BuildContext context) {
     return const Scaffold(
       backgroundColor: SiteColors.cream,
-      body: SitePageView(path: SitePaths.passover),
+      body: SitePageView(path: SitePaths.events),
     );
   }
 }
