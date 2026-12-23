@@ -643,7 +643,12 @@ class _ShabbatTimesState extends State<ShabbatTimes> {
         _end = h == null ? 'Unavailable' : _time(h['date'] as String);
       });
     } catch (_) {
-      if (mounted) setState(() => _parsha = 'Shabbos / Yom Tov');
+      if (mounted) {
+        setState(() {
+          _parsha = 'Shabbos Times';
+          _start = _end = 'Unavailable';
+        });
+      }
     }
   }
 
@@ -686,6 +691,65 @@ class _ShabbatTimesState extends State<ShabbatTimes> {
       ),
     );
   }
+}
+
+/// "Book your table" on the Dining page: pick a restaurant (website reservations list).
+void openReserveList(BuildContext context, List<Json> venues, void Function(String? href) onOpen) {
+  showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    backgroundColor: SiteColors.paper,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+    builder: (ctx) => SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(20, 10, 20, 24 + MediaQuery.of(ctx).padding.bottom),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Align(
+            alignment: Alignment.centerRight,
+            child: IconButton(onPressed: () => Navigator.pop(ctx), icon: const Icon(Icons.close), tooltip: 'Close'),
+          ),
+          Text('RESERVATIONS', style: SiteText.eyebrow()),
+          const SizedBox(height: 6),
+          Text('Book your table', textAlign: TextAlign.center, style: SiteText.title(28)),
+          const SizedBox(height: 4),
+          Text('Choose a restaurant.', style: SiteText.body(size: 14)),
+          const SizedBox(height: 12),
+          for (final v in venues)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              child: Row(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(14),
+                    child: SiteImage(v['img'] as String, width: 84, height: 96, cacheWidth: 400),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(v['title'] as String, style: SiteText.title(20)),
+                        Text(v['concept'] as String, style: SiteText.body(size: 13)),
+                        const SizedBox(height: 8),
+                        GoldButton(
+                          label: 'Book your table',
+                          onTap: () {
+                            Navigator.pop(ctx);
+                            onOpen(v['href'] as String);
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
 }
 
 /// Restaurant menu with section tabs and an English / Español switch (website menu modal).
@@ -821,34 +885,58 @@ class _MenuSheetState extends State<_MenuSheet> {
                 padding: const EdgeInsets.only(bottom: 10),
                 child: Text(_t(sec, 'intro'), textAlign: TextAlign.center, style: SiteText.body(size: 13)),
               ),
-            for (final it in ((sec['items'] ?? const []) as List).cast<Json>())
-              Padding(
-                padding: const EdgeInsets.only(bottom: 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(child: Text(_t(it, 'name'), style: SiteText.body(size: 15, color: SiteColors.ink, weight: FontWeight.w700))),
-                        if (it['price'] != null)
-                          Text(it['price'] as String, style: SiteText.body(size: 14, color: SiteColors.gold, weight: FontWeight.w700)),
-                      ],
-                    ),
-                    if (it['text'] != null)
-                      Text.rich(TextSpan(style: SiteText.body(size: 13), children: [
-                        TextSpan(text: _t(it, 'text')),
-                        if (it['sup'] != null)
-                          TextSpan(text: ' Sup. ${it['sup']}', style: SiteText.body(size: 13, color: SiteColors.gold, weight: FontWeight.w600)),
-                      ])),
-                    if (it['tag'] != null)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 2),
-                        child: Text(_t(it, 'tag'), style: SiteText.body(size: 12, color: SiteColors.gold).copyWith(fontStyle: FontStyle.italic)),
+            if (sec['compact'] == true)
+              // website .dcv-menu-items--compact: centered white pills
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 10,
+                runSpacing: 10,
+                children: [
+                  for (final it in ((sec['items'] ?? const []) as List).cast<Json>())
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 11),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(24),
+                        border: Border.all(color: const Color(0x80A8842C)),
                       ),
-                  ],
+                      child: Text(
+                        [_t(it, 'name'), if (it['price'] != null) it['price']].join('  '),
+                        textAlign: TextAlign.center,
+                        style: SiteText.title(17),
+                      ),
+                    ),
+                ],
+              )
+            else
+              for (final it in ((sec['items'] ?? const []) as List).cast<Json>())
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(child: Text(_t(it, 'name'), style: SiteText.body(size: 15, color: SiteColors.ink, weight: FontWeight.w700))),
+                          if (it['price'] != null)
+                            Text(it['price'] as String, style: SiteText.body(size: 14, color: SiteColors.gold, weight: FontWeight.w700)),
+                        ],
+                      ),
+                      if (it['text'] != null)
+                        Text.rich(TextSpan(style: SiteText.body(size: 13), children: [
+                          TextSpan(text: _t(it, 'text')),
+                          if (it['sup'] != null)
+                            TextSpan(text: ' Sup. ${it['sup']}', style: SiteText.body(size: 13, color: SiteColors.gold, weight: FontWeight.w600)),
+                        ])),
+                      if (it['tag'] != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 2),
+                          child: Text(_t(it, 'tag'), style: SiteText.body(size: 12, color: SiteColors.gold).copyWith(fontStyle: FontStyle.italic)),
+                        ),
+                    ],
+                  ),
                 ),
-              ),
           ],
           if (m['priceNote'] != null) ...[
             const SizedBox(height: 10),

@@ -1,6 +1,6 @@
 import 'package:diamond_club/config/app_text.dart';
-import 'package:diamond_club/config/imagesUrl.dart';
 import 'package:diamond_club/feature/auth/auth_controllers.dart';
+import 'package:diamond_club/site/site_chrome.dart';
 import 'package:diamond_club/site/site_theme.dart';
 import 'package:diamond_club/site/site_widgets.dart';
 import 'package:diamond_club/widgets/app_back_button.dart';
@@ -42,7 +42,7 @@ class SignInScreen extends GetView<SignInController> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const _BrandLockup(),
+                      SiteBrand(Get.arguments == 'guettaway' ? SiteBrandKind.guettaway : SiteBrandKind.diamondClub),
                       const SizedBox(height: 28),
                       Text('Login', style: AppText.serif(size: 30, weight: FontWeight.w400, color: SiteColors.ink)),
                       const SizedBox(height: 8),
@@ -85,42 +85,6 @@ class SignInScreen extends GetView<SignInController> {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// Logo · gold divider · "DIAMOND CLUB / VACATIONS" (.dcv-login-brand-dc).
-class _BrandLockup extends StatelessWidget {
-  const _BrandLockup();
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          width: 36,
-          height: 36,
-          decoration: const BoxDecoration(
-            shape: BoxShape.circle,
-            boxShadow: [BoxShadow(color: Color(0x14000000), blurRadius: 12, offset: Offset(0, 4))],
-          ),
-          child: ClipOval(child: Image.asset(ImagesLink.logo, fit: BoxFit.contain)),
-        ),
-        const SizedBox(width: 16),
-        Container(width: 1.5, height: 24, color: const Color(0xFFCAA055)),
-        const SizedBox(width: 16),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('DIAMOND CLUB',
-                style: AppText.serif(size: 15, weight: FontWeight.w700, color: const Color(0xFF111111), letterSpacing: 0.9, height: 1.1)),
-            const SizedBox(height: 4),
-            Text('VACATIONS',
-                style: AppText.sans(size: 7.5, weight: FontWeight.w600, color: const Color(0xFFB87F23), letterSpacing: 2.1, height: 1.1)),
-          ],
-        ),
-      ],
     );
   }
 }

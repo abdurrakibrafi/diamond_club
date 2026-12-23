@@ -39,7 +39,8 @@ Widget buildBlock(Json b, BlockHost host) {
     case 'img':
       return _Gallery(images: [b['src'] as String], contain: b['contain'] == true);
     case 'btn':
-      return _ButtonRow(items: [b], host: host);
+      final row = _ButtonRow(items: [b], host: host);
+      return b['center'] == true ? Center(child: row) : row;
     case 'buttons':
       return _ButtonRow(items: (b['items'] as List).cast<Json>(), host: host);
     case 'chips':

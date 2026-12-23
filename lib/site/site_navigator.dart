@@ -49,6 +49,19 @@ class SiteNavigator {
       await launchUrl(Uri.parse(h), mode: LaunchMode.externalApplication);
       return;
     }
+    if (h.startsWith('reserve:')) {
+      // Table booking on OpenTable (the website embeds the same restaurant's widget).
+      final rid = h.substring('reserve:'.length);
+      await launchUrl(
+        Uri.parse('https://www.opentable.com.mx/restref/client/?rid=$rid&restref=$rid&lang=en-US'),
+        mode: LaunchMode.inAppBrowserView,
+      );
+      return;
+    }
+    if (h.startsWith('/login')) {
+      Get.toNamed(AppRoutes.SIGNIN, arguments: Uri.parse(h).queryParameters['brand']);
+      return;
+    }
     if (h.startsWith('/inquire')) {
       final q = Uri.parse(h).queryParameters;
       Get.to(() => InquireScreen(destination: q['destination'], resort: q['resort']), preventDuplicates: false);
@@ -88,9 +101,6 @@ class SiteNavigator {
         return;
       case '/about':
         Get.toNamed(AppRoutes.ABOUT);
-        return;
-      case '/login':
-        Get.toNamed(AppRoutes.SIGNIN);
         return;
     }
     showComingSoon();

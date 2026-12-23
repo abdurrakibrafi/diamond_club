@@ -7,7 +7,7 @@ typedef Json = Map<String, dynamic>;
 /// One page of website content, as a list of typed blocks
 /// (generated from the website; see assets/data/pages.json).
 class SitePage {
-  SitePage(this.path, this.title, this.blocks, {this.inquire, this.float, this.menu});
+  SitePage(this.path, this.title, this.blocks, {this.inquire, this.float, this.menu, this.reserve});
 
   final String path;
   final String title;
@@ -21,6 +21,9 @@ class SitePage {
 
   /// Restaurant menu shown by "View menu" (website menu modal), if any.
   final Json? menu;
+
+  /// Restaurants listed by the Dining page's "Book your table", if any.
+  final List<Json>? reserve;
 
   /// Best label for the app bar: page title, else hero title / logo alt.
   String get displayTitle {
@@ -50,6 +53,7 @@ class SiteRepository {
         inquire: v['inquire'] as String?,
         float: v['float'] as Json?,
         menu: v['menu'] as Json?,
+        reserve: (v['reserve'] as List?)?.cast<Json>(),
       );
     });
   }

@@ -1,5 +1,7 @@
 import 'package:diamond_club/config/imagesUrl.dart';
 import 'package:diamond_club/feature/explore/explore_controller.dart';
+import 'package:diamond_club/site/site_chrome.dart';
+import 'package:diamond_club/site/site_navigator.dart';
 import 'package:diamond_club/site/site_theme.dart';
 import 'package:diamond_club/site/site_widgets.dart';
 import 'package:flutter/material.dart';
@@ -7,34 +9,83 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 /// Website home page (diamond-club-main.vercel.app/).
-class ExploreScreen extends GetView<ExploreController> {
+class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
+
+  @override
+  State<ExploreScreen> createState() => _ExploreScreenState();
+}
+
+class _ExploreScreenState extends State<ExploreScreen> {
+  final ExploreController controller = Get.find();
+  final ScrollController _scroll = ScrollController();
+
+  /// Hero scrolled away: show a cream strip and dark icons behind the clock, like the other pages.
+  bool _pastHero = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(() {
+      final past = _scroll.offset >= _HomeHero.height - MediaQuery.of(context).padding.top;
+      if (past != _pastHero) setState(() => _pastHero = past);
+    });
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  static final SiteChrome _chrome = SiteChrome(SitePaths.home);
 
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: _pastHero ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
       child: Scaffold(
         backgroundColor: SiteColors.cream,
-        body: ListView(
-          padding: EdgeInsets.zero,
-          children: [
-            const _HomeHero(),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
-              child: Column(
+        body: Stack(children: [
+          ListView(
+            controller: _scroll,
+            padding: EdgeInsets.zero,
+            children: [
+              Stack(
                 children: [
-                  for (final s in controller.services)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 16),
-                      child: _ServiceCard(service: s, onTap: () => controller.onServiceTap(s)),
-                    ),
+                  const _HomeHero(),
+                  Positioned(
+                    top: MediaQuery.of(context).padding.top + 8,
+                    right: 16,
+                    child: SiteMenuButton(chrome: _chrome, onOpen: controller.open),
+                  ),
                 ],
               ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
+                child: Column(
+                  children: [
+                    for (final s in controller.services)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 16),
+                        child: _ServiceCard(service: s, onTap: () => controller.onServiceTap(s)),
+                      ),
+                  ],
+                ),
+              ),
+              const _Welcome(),
+              SiteFooter(chrome: _chrome, onOpen: controller.open),
+            ],
+          ),
+          if (_pastHero)
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: MediaQuery.of(context).padding.top,
+              child: const ColoredBox(color: SiteColors.cream),
             ),
-            const _Welcome(),
-          ],
-        ),
+        ]),
       ),
     );
   }
@@ -43,10 +94,12 @@ class ExploreScreen extends GetView<ExploreController> {
 class _HomeHero extends StatelessWidget {
   const _HomeHero();
 
+  static const double height = 480;
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 480,
+      height: height,
       child: Stack(
         fit: StackFit.expand,
         children: [

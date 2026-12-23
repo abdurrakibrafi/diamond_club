@@ -7,9 +7,11 @@ import 'package:get/get.dart';
 class NavigationBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<NavigationController>(() => NavigationController());
-    Get.lazyPut<ExploreController>(() => ExploreController());
-    Get.lazyPut<EventsController>(() => EventsController());
-    Get.lazyPut<ProfileController>(() => ProfileController());
+    // Permanent: the tabs live as long as the app. Otherwise GetX can tie them to a
+    // page opened on top and delete them with it, leaving the tabs and cards dead.
+    Get.put<NavigationController>(NavigationController(), permanent: true);
+    Get.put<ExploreController>(ExploreController(), permanent: true);
+    Get.put<EventsController>(EventsController(), permanent: true);
+    Get.put<ProfileController>(ProfileController(), permanent: true);
   }
 }

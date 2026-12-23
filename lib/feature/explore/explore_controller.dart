@@ -49,7 +49,7 @@ class ExploreController extends GetxController {
     ),
   ];
 
-  void onServiceTap(HomeService service) {
-    SiteNavigator.open(service.href, currentPath: SitePaths.home);
-  }
+  void onServiceTap(HomeService service) => open(service.href);
+
+  void open(String? href) => SiteNavigator.open(href, currentPath: SitePaths.home);
 }

@@ -1,4 +1,5 @@
 import 'package:diamond_club/site/site_blocks.dart';
+import 'package:diamond_club/site/site_chrome.dart';
 import 'package:diamond_club/site/site_extra_blocks.dart';
 import 'package:diamond_club/site/site_forms.dart';
 import 'package:diamond_club/site/site_navigator.dart';
@@ -46,10 +47,21 @@ class _SitePageViewState extends State<SitePageView> {
   final Map<String, GlobalKey> _anchors = {};
   late final SitePage? _page = SiteRepository.instance.page(widget.path);
 
+  /// Hero scrolled away: the clock sits on cream and needs dark icons.
+  bool _pastHero = false;
+
+  void _onScroll() {
+    final hero = _page?.blocks.where((b) => b['t'] == 'hero').firstOrNull;
+    if (hero == null) return;
+    final past = _scroll.offset >= SiteHero.heightFor(hero) - MediaQuery.of(context).padding.top - 1;
+    if (past != _pastHero) setState(() => _pastHero = past);
+  }
+
   @override
   void initState() {
     super.initState();
     SiteNavigator.register(widget.path, scrollToAnchor);
+    _scroll.addListener(_onScroll);
     if (widget.initialAnchor != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) => scrollToAnchor(widget.initialAnchor!, animate: false));
     }
@@ -91,6 +103,7 @@ class _SitePageViewState extends State<SitePageView> {
       return;
     }
     if (href == 'proposal:') return openProposalForm(context);
+    if (href == 'reserve-list:') return openReserveList(context, _page?.reserve ?? const [], _open);
     SiteNavigator.open(href, currentPath: widget.path, scrollTo: scrollToAnchor);
   }
 
@@ -108,12 +121,13 @@ class _SitePageViewState extends State<SitePageView> {
 
     final inquire = page.inquire;
     final float = page.float;
+    final overlay = hero == null || _pastHero ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: overlay,
       child: Stack(
         children: [
-          _buildScroll(page, host, hero, subnav, body, top, bottomGap: inquire != null || float != null ? 84 : 40),
+          _buildScroll(page, host, hero, subnav, body, top, overlay: overlay, bottomGap: inquire != null || float != null ? 44 : 0),
           if (float != null)
             Positioned(
               left: 16,
@@ -163,8 +177,10 @@ class _SitePageViewState extends State<SitePageView> {
     Json? subnav,
     List<Json> body,
     double top, {
+    required SystemUiOverlayStyle overlay,
     required double bottomGap,
   }) {
+    final chrome = SiteChrome(page.path, inquire: page.inquire);
     return CustomScrollView(
       controller: _scroll,
       slivers: [
@@ -174,18 +190,18 @@ class _SitePageViewState extends State<SitePageView> {
             pinned: true,
             automaticallyImplyLeading: false,
             toolbarHeight: 0,
-            expandedHeight: SiteHero.height - top,
+            expandedHeight: SiteHero.heightFor(hero) - top,
             backgroundColor: SiteColors.cream,
             surfaceTintColor: Colors.transparent,
-            systemOverlayStyle: SystemUiOverlayStyle.light,
+            systemOverlayStyle: overlay,
             flexibleSpace: FlexibleSpaceBar(
               collapseMode: CollapseMode.pin,
-              background: SiteHero(hero: hero, showBack: widget.showBack, onOpen: _open),
+              background: SiteHero(hero: hero, showBack: widget.showBack, onOpen: _open, chrome: chrome),
             ),
           )
         else
           SliverToBoxAdapter(
-            child: _PlainHeader(title: page.displayTitle, showBack: widget.showBack),
+            child: _PlainHeader(title: page.displayTitle, showBack: widget.showBack, onOpen: _open, chrome: chrome),
           ),
         if (subnav != null)
           SliverPersistentHeader(
@@ -199,26 +215,32 @@ class _SitePageViewState extends State<SitePageView> {
           ),
         SliverToBoxAdapter(
           child: Padding(
-            padding: EdgeInsets.fromLTRB(20, 8, 20, bottomGap),
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [for (final b in body) buildBlock(b, host)],
             ),
           ),
         ),
+        SliverToBoxAdapter(child: SiteFooter(chrome: chrome, onOpen: _open, bottomGap: bottomGap)),
       ],
     );
   }
 }
 
 class SiteHero extends StatelessWidget {
-  const SiteHero({super.key, required this.hero, required this.showBack, required this.onOpen});
+  const SiteHero({super.key, required this.hero, required this.showBack, required this.onOpen, required this.chrome});
 
   final Json hero;
   final bool showBack;
   final void Function(String? href) onOpen;
+  final SiteChrome chrome;
 
-  static const double height = 460;
+  /// Taller when a note and two buttons have to fit (e.g. the Shabbat page).
+  static double heightFor(Json hero) {
+    final busy = ((hero['lines'] ?? const []) as List).isNotEmpty && ((hero['actions'] ?? const []) as List).length > 1;
+    return busy ? 540 : 460;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -229,7 +251,7 @@ class SiteHero extends StatelessWidget {
     final title = hero['title'] as String?;
 
     return SizedBox(
-      height: height,
+      height: heightFor(hero),
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -322,6 +344,11 @@ class SiteHero extends StatelessWidget {
               left: 16,
               child: AppBackButton(onTap: Get.back),
             ),
+          Positioned(
+            top: MediaQuery.of(context).padding.top + 8,
+            right: 16,
+            child: SiteMenuButton(chrome: chrome, onOpen: onOpen),
+          ),
         ],
       ),
     );
@@ -329,10 +356,12 @@ class SiteHero extends StatelessWidget {
 }
 
 class _PlainHeader extends StatelessWidget {
-  const _PlainHeader({required this.title, required this.showBack});
+  const _PlainHeader({required this.title, required this.showBack, required this.onOpen, required this.chrome});
 
   final String title;
   final bool showBack;
+  final void Function(String? href) onOpen;
+  final SiteChrome chrome;
 
   @override
   Widget build(BuildContext context) {
@@ -342,6 +371,8 @@ class _PlainHeader extends StatelessWidget {
         children: [
           if (showBack) ...[const AppBackButton(), const SizedBox(width: 12)],
           Expanded(child: Text(title, style: SiteText.title(26))),
+          const SizedBox(width: 12),
+          SiteMenuButton(chrome: chrome, onOpen: onOpen),
         ],
       ),
     );
